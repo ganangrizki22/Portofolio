@@ -30,6 +30,17 @@
     "company": "Indonetwork.co.id"
   },
   {
+    "id": 7,
+    "title": "Ovelia Toys — Company Profile Mainan Rakit",
+    "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel.",
+    "tags": ["React", "TypeScript", "Vite", "Next.js"],
+    "secondtags": ["Neon PostgreSQL", "REST API", "Vercel"],
+    "image": "/assets/projects/ovelia-toys-app.webp",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": "https://ovelia-toys.vercel.app"
+  },
+  {
     "id": 6,
     "title": "Toko Online Ovelia — Busana Muslim",
     "description": "Platform e-commerce full-stack untuk busana muslim & perlengkapan ibadah: autentikasi akun dengan verifikasi email, wishlist dan keranjang belanja tersimpan per akun, checkout terintegrasi Midtrans (Virtual Account & QRIS), serta ongkos kirim real-time lewat RajaOngkir.",
