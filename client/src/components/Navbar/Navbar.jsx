@@ -13,6 +13,31 @@ const navLinks = [
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
 
+// Bootstrap memanggil preventDefault() pada <a data-bs-dismiss>, sehingga
+// tautan "#section" di dalam offcanvas tidak pernah melompat ke tujuannya
+// (dan panel kadang tidak menutup). Jadi penutupan dan scroll ditangani
+// manual: tutup panel dulu, lalu scroll setelah panel benar-benar tertutup
+// (saat itu kunci scroll body dari offcanvas sudah dilepas).
+function goToSection(event, href) {
+  event.preventDefault();
+  const panel = document.getElementById("mainNav");
+  const scrollToTarget = () => {
+    document.querySelector(href)?.scrollIntoView();
+    window.history.replaceState(null, "", href);
+  };
+
+  // Tutup lewat tombol "Tutup" bawaan panel (ditangani Bootstrap dari
+  // bootstrap.bundle di main.jsx). Sengaja tidak memakai `import { Offcanvas }`
+  // karena itu salinan modul terpisah dengan registri instance sendiri.
+  const closeButton = panel?.querySelector('[data-bs-dismiss="offcanvas"]');
+  if (!closeButton || !panel.classList.contains("show")) {
+    scrollToTarget();
+    return;
+  }
+  panel.addEventListener("hidden.bs.offcanvas", scrollToTarget, { once: true });
+  closeButton.click();
+}
+
 function Navbar() {
   const { data: profile } = useFetch(getProfile, []);
   const activeId = useActiveSection(sectionIds);
@@ -89,7 +114,7 @@ function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    data-bs-dismiss="offcanvas"
+                    onClick={(e) => goToSection(e, link.href)}
                     className={isActive ? "active" : undefined}
                     aria-current={isActive ? "true" : undefined}
                   >
