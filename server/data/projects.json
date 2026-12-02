@@ -30,6 +30,17 @@
     "company": "Indonetwork.co.id"
   },
   {
+    "id": 8,
+    "title": "Ovelia Admin — Dashboard Pengelola Toko Online",
+    "description": "Dashboard admin untuk toko online Ovelia: kelola produk (tambah, edit, hapus, sortir, filter kategori, dan unggah gambar ke Cloudinary), proses pesanan sampai resi pengiriman, serta notifikasi pesanan real-time lewat Web Push. Sidebar bisa diciutkan, mendukung tema gelap dan terang, dan responsif sampai layar ponsel.",
+    "tags": ["React", "Vite", "SCSS", "Bootstrap"],
+    "secondtags": ["Node.js", "Express", "PostgreSQL", "Cloudinary", "Web Push", "Vercel"],
+    "image": "/assets/projects/ovelia-admin-app.webp",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": ""
+  },
+  {
     "id": 7,
     "title": "Ovelia Toys — Company Profile Mainan Rakit",
     "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel.",
