@@ -33,14 +33,23 @@ export default function useReveal() {
       return;
     }
 
+    // Elemen yang sangat tinggi (mis. section Proyek berisi banyak panel,
+    // terutama di layar mobile) tidak akan pernah terlihat 15% sekaligus di
+    // viewport, sehingga rasio saja tidak cukup. Maka elemen dianggap
+    // "masuk" kalau 15% dirinya ATAU 15% tinggi viewport sudah terlihat.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (!entry.isIntersecting) return;
+        const viewportHeight = entry.rootBounds?.height || window.innerHeight;
+        if (
+          entry.intersectionRatio >= 0.15 ||
+          entry.intersectionRect.height >= viewportHeight * 0.15
+        ) {
           node.classList.add("is-visible");
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+      { threshold: [0, 0.05, 0.15, 0.3], rootMargin: "0px 0px -60px 0px" }
     );
 
     observer.observe(node);
