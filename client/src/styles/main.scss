@@ -17,7 +17,7 @@
 @import "abstracts/theme-vars";
 
 // 2. Bootstrap (memakai variabel yang sudah kita override di atas)
-@import "bootstrap/scss/bootstrap";
+@import "bootstrap";
 
 // 3. Base
 @import "base/reset";
