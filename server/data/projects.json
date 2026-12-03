@@ -30,6 +30,28 @@
     "company": "Indonetwork.co.id"
   },
   {
+    "id": 10,
+    "title": "Ovelia Lounge Kasir/Admin",
+    "description": "Dasbor kasir untuk Ovelia Lounge: login dengan kata sandi, pesanan hari ini muncul otomatis dengan bunyi notifikasi saat pesanan baru dibayar, lalu diproses lewat alur Baru, Diproses, Siap diantar, dan Selesai. Dilengkapi ringkasan pendapatan, penanda \"N pesanan baru masuk\", reset harian pukul 00:00 (data tetap tersimpan), tema terang/gelap, dan responsif sampai layar ponsel.",
+    "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
+    "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Web Audio", "Vercel"],
+    "image": "/assets/projects/ovelia-lounge-admin-app.webp",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": "https://ovelia-lounge-admin.vercel.app/"
+  },
+  {
+    "id": 9,
+    "title": "Ovelia Lounge — Sistem Order F&B",
+    "description": "Sistem pemesanan makanan dan minuman lewat QR meja: pelanggan scan barcode, memesan tanpa akun, lalu membayar dengan QRIS atau Virtual Account (Midtrans) dan mengikuti status pesanan sampai diantar. Dilengkapi dasbor kasir dengan bunyi notifikasi pesanan masuk, alur Baru sampai Selesai, dan tema terang/gelap.",
+    "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
+    "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Midtrans", "Cloudinary", "jsPDF", "Vercel"],
+    "image": "/assets/projects/ovelia-lounge-app.webp",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": "https://ovelia-lounge.vercel.app/"
+  },
+  {
     "id": 7,
     "title": "Ovelia Toys — Company Profile Mainan Rakit",
     "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel.",
