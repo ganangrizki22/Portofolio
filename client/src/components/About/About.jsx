@@ -1,6 +1,7 @@
 import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile } from "../../services/api.js";
+import FlipCard from "../FlipCard/FlipCard.jsx";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 
 function About() {
@@ -37,10 +38,33 @@ function About() {
           <div className="row align-items-center g-4 my-3">
             {profile.aboutPhoto && (
               <div className="col-lg-4 d-flex justify-content-center">
-                <img
-                  src={profile.aboutPhoto}
-                  alt={profile.name}
-                  className="about-avatar img-fluid mx-auto"
+                <FlipCard
+                  className="about-flip"
+                  front={
+                    <img
+                      src={profile.aboutPhoto}
+                      alt={profile.name}
+                      className="about-flip-img"
+                      draggable={false}
+                    />
+                  }
+                  back={
+                    <img
+                      src={profile.aboutPhotoBack || profile.aboutPhoto}
+                      alt={`${profile.name} (foto kedua)`}
+                      className="about-flip-img"
+                      draggable={false}
+                      loading="lazy"
+                    />
+                  }
+                  axis="y"
+                  width={300}
+                  height={381}
+                  radius={20}
+                  tiltMax={10}
+                  glareOpacity={0.2}
+                  background="#18181b"
+                  ariaLabel="Balik kartu foto"
                 />
               </div>
             )}

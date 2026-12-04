@@ -36,23 +36,27 @@
 // --surface-alt dilapiskan di atas warna dasar --surface. Selektor
 // ganda (.scroll-stack-card.project-panel) mengalahkan gaya bawaan
 // ScrollStack tanpa bergantung urutan CSS.
+// Cangkang ScrollStack dibuat transparan: tampilan kartu (warna opak,
+// border, glow) diurus BorderGlow di dalamnya.
 .scroll-stack-card.project-panel {
+  height: auto;
+  padding: 0;
+  border-radius: 1.25rem;
+  background: none;
+  color: var(--text-body);
+  box-shadow: none;
+}
+
+.project-panel-glow {
+  width: 100%;
+  color: var(--text-body);
+}
+
+.project-panel-inner {
   display: flex;
   align-items: stretch;
   gap: 2rem;
-  height: auto;
   padding: 2rem;
-  border-radius: 1.25rem;
-  background-color: var(--surface);
-  background-image: linear-gradient(var(--surface-alt), var(--surface-alt));
-  color: var(--text-body);
-  box-shadow: 0 0 0 1px var(--border-subtle),
-    0 -10px 30px -18px rgba(0, 0, 0, 0.35),
-    0 22px 44px -26px rgba(0, 0, 0, 0.4);
-
-  &.project-panel-alt {
-    background-image: linear-gradient(var(--surface-alt-2), var(--surface-alt-2));
-  }
 
   @media (max-width: 767.98px) {
     flex-direction: column;

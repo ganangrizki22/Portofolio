@@ -13,11 +13,3 @@
     padding-bottom: $section-padding-y;
   }
 }
-
-// Mixin flex-center singkat, dipakai berulang di beberapa komponen
-@mixin flex-center($direction: row) {
-  display: flex;
-  flex-direction: $direction;
-  align-items: center;
-  justify-content: center;
-}

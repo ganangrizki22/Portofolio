@@ -17,15 +17,9 @@
   animation: skeleton-shimmer 1.4s ease infinite;
 
   // Ukuran default: satu baris teks. Override lewat style inline atau
-  // class tambahan (skeleton-title, skeleton-circle, dst.) sesuai kebutuhan.
+  // class tambahan (skeleton-text, skeleton-card, dst.) sesuai kebutuhan.
   width: 100%;
   height: 1em;
-}
-
-.skeleton-title {
-  height: 2.2rem;
-  max-width: 320px;
-  margin-bottom: 0.75rem;
 }
 
 .skeleton-text {
