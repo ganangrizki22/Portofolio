@@ -6,10 +6,6 @@
   @include section-spacing;
 }
 
-.about-section,
-.experience-section,
-.skills-section,
-.projects-section,
-.contact-section {
-  background-color: var(--surface);
-}
+// Latar section dibiarkan transparan: latar halaman satu lapis tetap
+// (fixed) di body::before (lihat base/_reset.scss), jadi tidak ikut
+// fade/slide saat .reveal berjalan dan scroll terasa mulus.

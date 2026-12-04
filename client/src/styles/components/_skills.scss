@@ -1,40 +1,26 @@
 // =========================================
 // SKILLS / TOOLKIT SECTION
-// Grid pill icon+label sederhana, mengikuti gaya "My Toolkit" pada
-// referensi -- lebih ringan daripada kartu kategori + progress bar.
+// Dua baris LogoLoop (logo + label) yang bergerak berlawanan arah.
 // =========================================
 
 .skills-hint {
   color: var(--text-muted);
 }
 
-.skills-grid {
+.skills-loops {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-}
+  flex-direction: column;
+  gap: 1.5rem;
+  // Tarik ke tepi container supaya fade-out kiri/kanan terlihat penuh
+  // dan loop terasa melebar sampai ujung layar di ponsel.
+  margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
 
-.skill-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  background-color: var(--surface-alt);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  font-weight: 500;
-  color: var(--text-body);
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
-
-  i {
-    color: var(--text-body);
-    font-size: 1.05rem;
+  @include media-breakpoint-up(md) {
+    gap: 2rem;
+    margin-inline: 0;
   }
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  .logoloop {
+    color: var(--text-body);
   }
 }

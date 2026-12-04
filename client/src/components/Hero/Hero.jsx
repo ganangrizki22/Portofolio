@@ -3,6 +3,7 @@ import useFetch from "../../hooks/useFetch.js";
 import { getProfile } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 import Toast from "../Toast/Toast.jsx";
+import TechText from "../TechText/TechText.jsx";
 
 // Lama spinner tampil sebelum toast konfirmasi muncul. Ini murni feedback
 // UI (bukan hasil pantauan progres jaringan yang sebenarnya) -- unduhan
@@ -11,8 +12,29 @@ import Toast from "../Toast/Toast.jsx";
 // pengguna, bukan cuma kedip sekilas.
 const DOWNLOAD_FEEDBACK_MS = 900;
 
+// Breakpoint "lg" Bootstrap: di atas ini layout Hero rata kiri, di bawahnya
+// rata tengah (lihat class text-center text-lg-start). Dipakai supaya nama
+// TechText (canvas) mengikuti perataan yang sama.
+const DESKTOP_QUERY = "(min-width: 992px)";
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia(DESKTOP_QUERY).matches
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (e) => setIsDesktop(e.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  return isDesktop;
+}
+
 function Hero() {
   const { data: profile, loading } = useFetch(getProfile, []);
+  const isDesktop = useIsDesktop();
   const [isDownloading, setIsDownloading] = useState(false);
   const [toast, setToast] = useState({ show: false, tone: "success", message: "" });
   const feedbackTimerRef = useRef(null);
@@ -65,7 +87,25 @@ function Hero() {
             ) : (
               <>
                 <p className="hero-eyebrow mb-2">Halo, perkenalkan saya</p>
-                <h1 className="hero-title mb-3">{profile?.name}</h1>
+                <h1 className="hero-title mb-3">
+                  <TechText
+                    text={profile?.name ?? ""}
+                    className="hero-title-tech"
+                    fontWeight={800}
+                    fontSize={56}
+                    letterSpacing={-0.02}
+                    align={isDesktop ? "left" : "center"}
+                    reveal="letter"
+                    dashLength={2}
+                    dashGap={2}
+                    specks={32}
+                    intro="assemble"
+                    introDuration={2.2}
+                    clickKick
+                    guides={false}
+                    strokeWidth={1}
+                  />
+                </h1>
                 <h2 className="hero-subtitle mb-4">
                   <span className="hero-subtitle-highlight">
                     {profile?.title}

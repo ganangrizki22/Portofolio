@@ -7,10 +7,10 @@
 // =========================================
 
 .highlights {
-  background-color: $color-dark;
-  color: $color-light;
+  // Transparan: latar halaman tampil di sini.
+  color: var(--text-body);
   padding: 2rem 0;
-  border-top: 1px solid rgba($color-light, 0.08);
+  border-top: 1px solid rgba(var(--text-rgb), 0.08);
 }
 
 .highlights-grid {
@@ -45,7 +45,7 @@
 
 .highlight-label {
   font-size: 0.85rem;
-  color: rgba($color-light, 0.65);
+  color: rgba(var(--text-rgb), 0.65);
 }
 
 @media (max-width: 575.98px) {

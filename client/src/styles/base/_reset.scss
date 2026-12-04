@@ -9,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -18,9 +19,22 @@ html {
 }
 
 body {
-  background-color: var(--surface);
+  // Transparan supaya lapisan latar fixed di bawah ini terlihat.
+  background-color: transparent;
   color: var(--text-body);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: color 0.25s ease;
+}
+
+// Latar seluruh halaman: satu lapisan fixed seukuran viewport, di belakang
+// semua konten. Terang = Top Slate Radial, gelap = Cosmic Aurora.
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--page-bg);
+  box-shadow: var(--page-bg-shadow);
 }
 
 img {

@@ -7,11 +7,9 @@
   min-height: 100vh;
   padding-top: 6.5rem;
   padding-bottom: 3rem;
-  // background: linear-gradient(135deg, $color-dark 0%, #262626 100%);
-  background-image: url(/public/assets/background-hero.jpg);
-  background-position: center;
-  background-repeat: no-repeat;
-  color: $color-light;
+  // Tanpa gambar/latar sendiri: latar halaman (body::before) tampil
+  // utuh sampai ke Hero. Warna teks ikut tema.
+  color: var(--text-body);
 
   @media (max-width: 991.98px) {
     min-height: auto;
@@ -19,8 +17,7 @@
     padding-bottom: 3rem;
   }
 
-  .hero-eyebrow {
-    color: $color-secondary;
+  .hero-eyebrow { 
     letter-spacing: 0.05em;
     text-transform: uppercase;
     font-size: 0.9rem;
@@ -30,6 +27,18 @@
   .hero-title {
     font-size: clamp(2.25rem, 4vw, 3.5rem);
     font-weight: 800;
+  }
+
+  // Wadah canvas TechText: tinggi tetap supaya layout tidak loncat; teks
+  // di dalamnya otomatis mengecil mengikuti lebar kontainer.
+  .hero-title-tech {
+    height: 7rem;
+
+    // Hanya desktop (rata kiri): imbangi margin internal 5% TechText.
+    // Di bawah lg nama rata tengah, jadi tidak perlu offset.
+    @include media-breakpoint-up(lg) {
+      margin-left: -5%;
+    }
   }
 
   .hero-subtitle {
@@ -46,7 +55,7 @@
 
   .hero-tagline {
     max-width: 40rem;
-    color: rgba($color-light, 0.7);
+    color: rgba(var(--text-rgb), 0.7);
   }
 
   // Lingkaran dekoratif di belakang avatar, mengikuti gaya ilustrasi
@@ -64,7 +73,7 @@
       background: radial-gradient(
         circle,
         rgba($color-secondary, 0.35),
-        rgba($color-light, 0.06)
+        rgba(var(--text-rgb), 0.06)
       );
     }
   }
@@ -78,7 +87,7 @@
     object-fit: cover;
     border-radius: 50%;
     border: 4px solid rgba($color-secondary, 0.6);
-    box-shadow: 0 0 0 8px rgba($color-light, 0.05);
+    box-shadow: 0 0 0 8px rgba(var(--text-rgb), 0.05);
 
     @media (max-width: 575.98px) {
       max-width: 170px;
@@ -115,7 +124,7 @@
         currentColor 158deg,
         transparent 0
       )
-      rgba($color-light, 0.25);
+      rgba(var(--text-rgb), 0.25);
     animation: heroDownloadSpin 0.8s linear infinite;
 
     @supports (background-clip: border-area) {
@@ -149,7 +158,7 @@
     transform: translateX(-50%);
     align-items: center;
     justify-content: center;
-    color: rgba($color-light, 0.6);
+    color: rgba(var(--text-rgb), 0.6);
     font-size: 1.4rem;
     animation: heroScrollBounce 1.8s ease-in-out infinite;
 
@@ -178,5 +187,32 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-download-spinner {
     animation-duration: 2.4s;
+  }
+}
+
+// Tombol Hero dulu selalu di atas latar gelap (btn-light / outline-light).
+// Karena latar sekarang ikut tema, warnanya dibalik mengikuti tema.
+.hero {
+  .btn-light {
+    --bs-btn-color: var(--surface);
+    --bs-btn-bg: var(--text-body);
+    --bs-btn-border-color: var(--text-body);
+    --bs-btn-hover-color: var(--surface);
+    --bs-btn-hover-bg: rgba(var(--text-rgb), 0.8);
+    --bs-btn-hover-border-color: rgba(var(--text-rgb), 0.8);
+    --bs-btn-active-color: var(--surface);
+    --bs-btn-active-bg: rgba(var(--text-rgb), 0.8);
+    --bs-btn-active-border-color: rgba(var(--text-rgb), 0.8);
+  }
+
+  .btn-outline-light {
+    --bs-btn-color: var(--text-body);
+    --bs-btn-border-color: rgba(var(--text-rgb), 0.5);
+    --bs-btn-hover-color: var(--surface);
+    --bs-btn-hover-bg: var(--text-body);
+    --bs-btn-hover-border-color: var(--text-body);
+    --bs-btn-active-color: var(--surface);
+    --bs-btn-active-bg: var(--text-body);
+    --bs-btn-active-border-color: var(--text-body);
   }
 }
