@@ -18,30 +18,40 @@
   }
 }
 
-.projects-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+// Wadah ScrollStack: padding bawaannya dihapus supaya kartu selebar
+// .container. Jangan beri overflow:hidden pada induknya -- itu mematikan
+// efek sticky/pin kartu.
+.projects-stack .scroll-stack__inner {
+  padding-inline: 0;
 }
 
-.project-panel {
-  position: relative;
+// Mode ponsel: daftar biasa tanpa efek tumpukan.
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// Kartu ScrollStack harus OPAK (kartu saling menimpa), jadi warna tint
+// --surface-alt dilapiskan di atas warna dasar --surface. Selektor
+// ganda (.scroll-stack-card.project-panel) mengalahkan gaya bawaan
+// ScrollStack tanpa bergantung urutan CSS.
+.scroll-stack-card.project-panel {
   display: flex;
   align-items: stretch;
   gap: 2rem;
+  height: auto;
   padding: 2rem;
   border-radius: 1.25rem;
-  background-color: var(--surface-alt);
-  transition: transform 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-  }
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--surface-alt), var(--surface-alt));
+  color: var(--text-body);
+  box-shadow: 0 0 0 1px var(--border-subtle),
+    0 -10px 30px -18px rgba(0, 0, 0, 0.35),
+    0 22px 44px -26px rgba(0, 0, 0, 0.4);
 
   &.project-panel-alt {
-    background-color: var(--surface-alt-2);
+    background-image: linear-gradient(var(--surface-alt-2), var(--surface-alt-2));
   }
 
   @media (max-width: 767.98px) {

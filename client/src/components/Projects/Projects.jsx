@@ -1,14 +1,14 @@
+import { useEffect, useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProjects } from "../../services/api.js";
+import ScrollStack, { ScrollStackItem } from "../ScrollStack/ScrollStack.jsx";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 
-// Dipisah jadi komponen sendiri (bukan langsung di dalam .map di Projects)
-// supaya tiap panel bisa punya IntersectionObserver-nya masing-masing lewat
-// useReveal, tanpa melanggar Rules of Hooks React (jumlah item proyek baru
-// diketahui setelah data selesai di-fetch).
+// Tiap proyek jadi satu kartu ScrollStack: kartu menempel di atas saat
+// di-scroll dan kartu berikutnya menumpuk di atasnya. Animasi masuknya
+// diurus ScrollStack sendiri, jadi panel tidak memakai class "reveal".
 function ProjectPanel({ project, index }) {
-  const revealRef = useReveal();
   const hasLinks = project.demoUrl || project.repoUrl;
   // internalUrl biasanya halaman demo di situs sendiri (mis. /todo.html),
   // tapi bisa juga link keluar (mis. https://ovelia.my.id) -- kalau bentuknya
@@ -17,12 +17,10 @@ function ProjectPanel({ project, index }) {
   const isExternalInternalUrl = /^https?:\/\//.test(project.internalUrl || "");
 
   return (
-    <article
-      className={`project-panel reveal${
+    <ScrollStackItem
+      itemClassName={`project-panel${
         index % 2 === 1 ? " project-panel-alt" : ""
       }`}
-      ref={revealRef}
-      style={{ "--reveal-delay": `${Math.min(index * 90, 400)}ms` }}
     >
       <div className="project-panel-visual">
         {project.image ? (
@@ -128,13 +126,37 @@ function ProjectPanel({ project, index }) {
           )}
         </div>
       </div>
-    </article>
+    </ScrollStackItem>
   );
+}
+
+// Efek tumpukan hanya dipakai di layar >= 768px. Di ponsel kartu menjadi
+// satu kolom dan tingginya bisa melebihi layar (sampai ~770px), sehingga
+// kartu yang menempel di atas akan terpotong dan tombolnya tak terjangkau.
+// Karena itu di ponsel proyek tampil sebagai daftar biasa.
+// Posisi pin harus di bawah navbar fixed.
+const STACK_QUERY = "(min-width: 768px)";
+const stackSettings = { stackPosition: 96, itemStackDistance: 18, itemDistance: 64 };
+
+function useStackEnabled() {
+  const [isWide, setIsWide] = useState(
+    () => window.matchMedia(STACK_QUERY).matches
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(STACK_QUERY);
+    const onChange = (e) => setIsWide(e.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  return isWide;
 }
 
 function Projects() {
   const { data: projects, loading, error } = useFetch(getProjects, []);
   const revealRef = useReveal();
+  const stackEnabled = useStackEnabled();
 
   return (
     <section
@@ -156,11 +178,29 @@ function Projects() {
         )}
         {error && <p className="text-danger">Gagal memuat data proyek.</p>}
 
-        <div className="projects-stack">
-          {projects?.map((project, index) => (
-            <ProjectPanel project={project} index={index} key={project.id} />
+        {projects?.length > 0 &&
+          (stackEnabled ? (
+            <ScrollStack
+              className="projects-stack"
+              useWindowScroll
+              smoothScroll={false}
+              itemScale={0.04}
+              baseScale={0.88}
+              dimAmount={0.22}
+              holdDistance={80}
+              {...stackSettings}
+            >
+              {projects.map((project, index) => (
+                <ProjectPanel project={project} index={index} key={project.id} />
+              ))}
+            </ScrollStack>
+          ) : (
+            <div className="projects-list">
+              {projects.map((project, index) => (
+                <ProjectPanel project={project} index={index} key={project.id} />
+              ))}
+            </div>
           ))}
-        </div>
       </div>
     </section>
   );
