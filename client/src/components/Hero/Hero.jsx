@@ -65,7 +65,7 @@ function Hero() {
   }
 
   return (
-    <section id="hero" className="hero d-flex align-items-center">
+    <section id="hero" className="hero position-relative d-flex align-items-center">
       <div className="container text-center text-lg-start">
         <div className="row align-items-center">
           <div className="col-lg-8 order-2 order-lg-1">
@@ -86,7 +86,7 @@ function Hero() {
               </div>
             ) : (
               <>
-                <p className="hero-eyebrow mb-2">Halo, perkenalkan saya</p>
+                <p className="hero-eyebrow text-uppercase fw-semibold small mb-2">Halo, perkenalkan saya</p>
                 <h1 className="hero-title mb-3">
                   <TechText
                     text={profile?.name ?? ""}
@@ -107,11 +107,11 @@ function Hero() {
                   />
                 </h1>
                 <h2 className="hero-subtitle mb-4">
-                  <span className="hero-subtitle-highlight">
+                  <span className="hero-subtitle-highlight d-inline-block px-3 py-2 rounded-pill">
                     {profile?.title}
                   </span>
                 </h2>
-                <p className="hero-tagline mb-4">{profile?.tagline}</p>
+                <p className="hero-tagline text-body-secondary mb-4">{profile?.tagline}</p>
                 <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
                   <a href="#projects" className="btn btn-light btn-lg">
                     <i className="bi bi-kanban me-2"></i>
@@ -124,8 +124,8 @@ function Hero() {
                   {profile?.resumeUrl && (
                     <a
                       href={profile.resumeUrl}
-                      className={`btn btn-outline-light btn-lg hero-download-btn${
-                        isDownloading ? " is-loading" : ""
+                      className={`btn btn-outline-light btn-lg${
+                        isDownloading ? " disabled" : ""
                       }`}
                       download={`Resume ${profile.name}.pdf`}
                       onClick={handleDownloadResume}
@@ -134,10 +134,11 @@ function Hero() {
                     >
                       {isDownloading ? (
                         <>
-                          <progress
-                            className="hero-download-spinner me-2"
+                          <span
+                            className="spinner-border spinner-border-sm me-2"
+                            role="status"
                             aria-label="Sedang memproses unduhan CV"
-                          ></progress>
+                          ></span>
                           Menyiapkan CV...
                         </>
                       ) : (
@@ -155,7 +156,7 @@ function Hero() {
 
           {loading && (
             <div className="col-lg-4 order-1 order-lg-2 d-flex justify-content-center mb-4 mb-lg-0">
-              <div className="hero-avatar-wrap">
+              <div className="hero-avatar-wrap position-relative d-inline-flex">
                 <Skeleton className="hero-avatar skeleton-circle" />
               </div>
             </div>
@@ -163,11 +164,11 @@ function Hero() {
 
           {!loading && profile?.avatar && (
             <div className="col-lg-4 order-1 order-lg-2 d-flex justify-content-center mb-4 mb-lg-0">
-              <div className="hero-avatar-wrap">
+              <div className="hero-avatar-wrap position-relative d-inline-flex">
                 <img
                   src={profile.avatar}
                   alt={profile.name}
-                  className="hero-avatar img-fluid mx-auto"
+                  className="hero-avatar position-relative rounded-circle object-fit-cover mx-auto"
                 />
               </div>
             </div>
@@ -177,7 +178,7 @@ function Hero() {
 
       <a
         href="#about"
-        className="hero-scroll-cue d-none d-lg-inline-flex"
+        className="hero-scroll-cue position-absolute start-50 bottom-0 mb-4 d-none d-lg-inline-flex align-items-center justify-content-center"
         aria-label="Gulir ke bawah"
       >
         <i className="bi bi-chevron-down"></i>

@@ -44,28 +44,28 @@ function Navbar() {
 
   return (
     <>
-      <header className="app-navbar">
+      <header className="app-navbar fixed-top py-3">
         <div className="container d-flex align-items-center justify-content-between">
           <a className="navbar-brand d-flex align-items-center" href="#hero">
             {profile?.avatar ? (
               <img
                 src={profile.avatar}
                 alt={profile.name || "Portofolio"}
-                className="navbar-avatar"
+                className="navbar-avatar rounded-circle object-fit-cover border border-2"
               />
             ) : (
               <span className="fw-bold">{profile?.name || "Portofolio"}</span>
             )}
           </a>
 
-          <ul className="app-navbar-links d-none d-xl-flex align-items-center list-unstyled mb-0">
+          <ul className="app-navbar-links d-none d-xl-flex align-items-center gap-4 list-unstyled mb-0">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.slice(1);
               return (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className={isActive ? "active" : undefined}
+                    className={`position-relative d-flex align-items-center text-decoration-none fw-medium${isActive ? " active" : ""}`}
                     aria-current={isActive ? "true" : undefined}
                   >
                     <i className={`bi ${link.icon} me-2`}></i>
@@ -77,7 +77,7 @@ function Navbar() {
           </ul>
 
           <button
-            className="navbar-menu-toggle d-xl-none"
+            className="navbar-menu-toggle d-xl-none d-flex align-items-center justify-content-center rounded-circle border-0 fs-4"
             type="button"
             data-bs-toggle="offcanvas"
             data-bs-target="#mainNav"
@@ -96,7 +96,7 @@ function Navbar() {
         aria-labelledby="mainNavLabel"
       >
         <div className="offcanvas-header">
-          <span className="offcanvas-title" id="mainNavLabel">
+          <span className="offcanvas-title fw-bold fs-5" id="mainNavLabel">
             {profile?.name || "Menu"}
           </span>
           <button
@@ -107,7 +107,7 @@ function Navbar() {
           ></button>
         </div>
         <div className="offcanvas-body">
-          <ul className="offcanvas-nav list-unstyled">
+          <ul className="offcanvas-nav d-flex flex-column gap-1 list-unstyled">
             {navLinks.map((link) => {
               const isActive = activeId === link.href.slice(1);
               return (
@@ -115,7 +115,7 @@ function Navbar() {
                   <a
                     href={link.href}
                     onClick={(e) => goToSection(e, link.href)}
-                    className={isActive ? "active" : undefined}
+                    className={`d-flex align-items-center py-3 text-decoration-none fw-medium border-bottom${isActive ? " active" : ""}`}
                     aria-current={isActive ? "true" : undefined}
                   >
                     <i className={`bi ${link.icon} me-2`}></i>

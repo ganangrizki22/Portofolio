@@ -55,13 +55,13 @@ function Toast({ show, tone = "success", message, onClose }) {
       className={`app-toast app-toast-${tone}${show ? " is-visible" : ""}`}
     >
       <i
-        className={`bi ${TONE_ICON[tone] || TONE_ICON.success} app-toast-icon`}
+        className={`bi ${TONE_ICON[tone] || TONE_ICON.success} app-toast-icon flex-shrink-0 fs-5`}
         aria-hidden="true"
       ></i>
-      <span className="app-toast-message">{message}</span>
+      <span className="app-toast-message flex-grow-1 small lh-sm">{message}</span>
       <button
         type="button"
-        className="app-toast-close"
+        className="app-toast-close d-flex align-items-center justify-content-center flex-shrink-0 border-0 rounded-circle bg-transparent"
         aria-label="Tutup notifikasi"
         onClick={onClose}
       >
