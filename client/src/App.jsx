@@ -11,6 +11,7 @@ import Contact from "./components/Contact/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import ScrollProgress from "./components/ScrollProgress/ScrollProgress.jsx";
 import BackToTop from "./components/BackToTop/BackToTop.jsx";
+import FloatingActions from "./components/FloatingActions/FloatingActions.jsx";
 
 function App() {
   return (
@@ -28,10 +29,10 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <div className="floating-actions position-fixed bottom-0 end-0 d-flex flex-column align-items-end gap-2 m-3 m-sm-4">
+      <FloatingActions>
         <BackToTop />
         <ThemeToggle />
-      </div>
+      </FloatingActions>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ThemeToggle from "../../components/ThemeToggle/ThemeToggle.jsx";
+import FloatingActions from "../../components/FloatingActions/FloatingActions.jsx";
 
 const STORAGE_KEY = "portfolio-todo-tasks";
 
@@ -79,23 +80,23 @@ function TodoApp() {
   const remainingCount = tasks.filter((task) => !task.completed).length;
 
   return (
-    <div className="todo-page">
-      <div className="container">
-        <header className="todo-header">
-          <a href="/#projects" className="todo-back-link">
+    <div className="demo-page min-vh-100 py-5">
+      <div className="container todo-container">
+        <header className="mb-4">
+          <a href="/#projects" className="demo-back-link d-inline-flex align-items-center text-decoration-none text-body-secondary fw-medium small mb-4">
             <i className="bi bi-arrow-left me-2"></i>
             Kembali ke Portofolio
           </a>
           <div>
-            <h1 className="todo-title">To-Do List</h1>
-            <p className="todo-subtitle">
+            <h1 className="demo-title mb-2">To-Do List</h1>
+            <p className="todo-subtitle text-body-secondary">
               Aplikasi manajemen tugas sederhana -- kategori, prioritas, dan
               filter status, tersimpan langsung di browser kamu.
             </p>
           </div>
         </header>
 
-        <form className="todo-form" onSubmit={handleSubmit}>
+        <form className="todo-form d-flex flex-column flex-sm-row flex-wrap gap-3 mb-4" onSubmit={handleSubmit}>
           <input
             type="text"
             className="form-control todo-input"
@@ -131,24 +132,24 @@ function TodoApp() {
             ))}
           </select>
 
-          <button type="submit" className="btn btn-primary todo-add-btn">
+          <button type="submit" className="btn btn-primary">
             <i className="bi bi-plus-lg me-1"></i>
             Tambah
           </button>
         </form>
 
-        <div className="todo-toolbar">
-          <div className="todo-filters" role="tablist">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div className="d-flex gap-2" role="tablist">
             <button
               type="button"
-              className={`todo-filter-btn${filter === "all" ? " active" : ""}`}
+              className={`filter-pill${filter === "all" ? " active" : ""}`}
               onClick={() => setFilter("all")}
             >
               Semua
             </button>
             <button
               type="button"
-              className={`todo-filter-btn${
+              className={`filter-pill${
                 filter === "active" ? " active" : ""
               }`}
               onClick={() => setFilter("active")}
@@ -157,7 +158,7 @@ function TodoApp() {
             </button>
             <button
               type="button"
-              className={`todo-filter-btn${
+              className={`filter-pill${
                 filter === "completed" ? " active" : ""
               }`}
               onClick={() => setFilter("completed")}
@@ -166,25 +167,27 @@ function TodoApp() {
             </button>
           </div>
 
-          <span className="todo-count">
+          <span className="small text-body-secondary">
             {remainingCount} tugas tersisa
           </span>
         </div>
 
         {filteredTasks.length === 0 ? (
-          <p className="todo-empty">
+          <p className="text-center text-body-secondary py-5">
             {tasks.length === 0
               ? "Belum ada tugas. Tambahkan satu di atas."
               : "Tidak ada tugas pada filter ini."}
           </p>
         ) : (
-          <ul className="todo-list list-unstyled">
+          <ul className="d-flex flex-column gap-2 mb-0 list-unstyled">
             {filteredTasks.map((task) => (
               <li
                 key={task.id}
-                className={`todo-item${task.completed ? " completed" : ""}`}
+                className={`todo-item d-flex flex-column flex-sm-row flex-wrap align-items-start align-items-sm-center justify-content-sm-between gap-3 px-3 py-3 rounded-3${
+                  task.completed ? " completed" : ""
+                }`}
               >
-                <label className="todo-item-check">
+                <label className="todo-item-check d-flex align-items-center gap-2">
                   <input
                     type="checkbox"
                     checked={task.completed}
@@ -193,18 +196,18 @@ function TodoApp() {
                   <span className="todo-item-text">{task.text}</span>
                 </label>
 
-                <div className="todo-item-meta">
-                  <span className="badge todo-badge">
+                <div className="todo-item-meta d-flex align-items-center gap-2 flex-shrink-0">
+                  <span className="badge soft-badge text-nowrap">
                     <i className="bi bi-tag-fill me-1"></i>
                     {task.category}
                   </span>
-                  <span className="badge todo-badge">
+                  <span className="badge soft-badge text-nowrap">
                     <i className={`bi ${PRIORITY_ICON[task.priority]} me-1`}></i>
                     {task.priority}
                   </span>
                   <button
                     type="button"
-                    className="todo-delete-btn"
+                    className="icon-btn d-flex align-items-center justify-content-center border-0 rounded-circle bg-transparent text-body-secondary"
                     onClick={() => deleteTask(task.id)}
                     aria-label={`Hapus tugas ${task.text}`}
                   >
@@ -217,7 +220,7 @@ function TodoApp() {
         )}
 
         {tasks.some((task) => task.completed) && (
-          <div className="todo-footer-actions">
+          <div className="mt-4 text-center">
             <button
               type="button"
               className="btn btn-outline-secondary btn-sm"
@@ -229,7 +232,9 @@ function TodoApp() {
         )}
       </div>
 
-      <ThemeToggle />
+      <FloatingActions>
+        <ThemeToggle />
+      </FloatingActions>
     </div>
   );
 }

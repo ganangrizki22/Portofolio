@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
 import { getStoreProducts } from "../../services/api.js";
 import ThemeToggle from "../../components/ThemeToggle/ThemeToggle.jsx";
+import FloatingActions from "../../components/FloatingActions/FloatingActions.jsx";
 
 const CART_STORAGE_KEY = "portfolio-toko-cart";
 
@@ -94,18 +95,18 @@ function TokoApp() {
   };
 
   return (
-    <div className="toko-page">
+    <div className="demo-page min-vh-100 py-5">
       <div className="container">
-        <header className="toko-header">
-          <a href="/#projects" className="toko-back-link">
+        <header className="mb-4">
+          <a href="/#projects" className="demo-back-link d-inline-flex align-items-center text-decoration-none text-body-secondary fw-medium small mb-4">
             <i className="bi bi-arrow-left me-2"></i>
             Kembali ke Portofolio
           </a>
 
-          <div className="toko-header-row">
+          <div className="d-flex flex-column flex-sm-row flex-wrap align-items-sm-start justify-content-between gap-3">
             <div>
-              <h1 className="toko-title">Toko Online Sederhana</h1>
-              <p className="toko-subtitle">
+              <h1 className="demo-title mb-2">Toko Online Sederhana</h1>
+              <p className="toko-subtitle text-body-secondary">
                 Katalog produk dengan keranjang belanja sisi klien, data
                 produk diambil dari API Node.js/Express.
               </p>
@@ -113,7 +114,7 @@ function TokoApp() {
 
             <button
               type="button"
-              className="btn btn-primary toko-cart-btn"
+              className="btn btn-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center"
               data-bs-toggle="offcanvas"
               data-bs-target="#cartOffcanvas"
               aria-controls="cartOffcanvas"
@@ -130,18 +131,18 @@ function TokoApp() {
         </header>
 
         {checkoutMessage && (
-          <div className="toko-checkout-alert" role="status">
+          <div className="toko-checkout-alert d-flex align-items-center px-3 py-3 rounded-3 mb-4 small" role="status">
             <i className="bi bi-check-circle-fill me-2"></i>
             {checkoutMessage}
           </div>
         )}
 
-        <div className="toko-categories">
+        <div className="d-flex flex-wrap gap-2 mb-4">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
-              className={`toko-filter-btn${
+              className={`filter-pill${
                 category === cat ? " active" : ""
               }`}
               onClick={() => setCategory(cat)}
@@ -159,19 +160,20 @@ function TokoApp() {
         )}
 
         {!loading && !error && (
-          <div className="toko-grid">
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
             {filteredProducts.map((product) => (
-              <div className="toko-product-card" key={product.id}>
-                <div className="toko-product-icon">
+              <div className="col" key={product.id}>
+              <div className="toko-product-card d-flex flex-column h-100 p-4 rounded-4">
+                <div className="toko-product-icon d-flex align-items-center justify-content-center rounded-3 mb-3 fs-3">
                   <i className={`bi ${product.icon}`}></i>
                 </div>
-                <span className="badge toko-badge toko-product-category">
+                <span className="badge soft-badge text-body-secondary align-self-start mb-2">
                   {product.category}
                 </span>
-                <h3 className="toko-product-name">{product.name}</h3>
-                <p className="toko-product-desc">{product.description}</p>
-                <div className="toko-product-footer">
-                  <span className="toko-product-price">
+                <h3 className="h6 fw-bold mb-2">{product.name}</h3>
+                <p className="small text-body-secondary flex-grow-1 mb-3">{product.description}</p>
+                <div className="d-flex align-items-center justify-content-between gap-2">
+                  <span className="fw-bold">
                     {formatRupiah(product.price)}
                   </span>
                   <button
@@ -183,11 +185,12 @@ function TokoApp() {
                     Keranjang
                   </button>
                 </div>
+                </div>
               </div>
             ))}
 
             {filteredProducts.length === 0 && (
-              <p className="toko-empty">Tidak ada produk pada kategori ini.</p>
+              <p className="col-12 text-center text-body-secondary py-5">Tidak ada produk pada kategori ini.</p>
             )}
           </div>
         )}
@@ -201,7 +204,7 @@ function TokoApp() {
         aria-labelledby="cartOffcanvasLabel"
       >
         <div className="offcanvas-header">
-          <span className="offcanvas-title" id="cartOffcanvasLabel">
+          <span className="offcanvas-title fw-bold fs-5" id="cartOffcanvasLabel">
             Keranjang Belanja
           </span>
           <button
@@ -213,28 +216,30 @@ function TokoApp() {
         </div>
         <div className="offcanvas-body d-flex flex-column">
           {cart.length === 0 ? (
-            <p className="toko-empty">Keranjang kamu masih kosong.</p>
+            <p className="text-center text-body-secondary py-5">Keranjang kamu masih kosong.</p>
           ) : (
-            <ul className="toko-cart-list list-unstyled flex-grow-1">
+            <ul className="d-flex flex-column gap-2 mb-3 list-unstyled flex-grow-1">
               {cart.map((item) => (
-                <li className="toko-cart-item" key={item.id}>
-                  <div className="toko-cart-item-info">
-                    <span className="toko-cart-item-name">{item.name}</span>
-                    <span className="toko-cart-item-price">
+                <li className="toko-cart-item d-flex align-items-center gap-2 p-2 rounded-3" key={item.id}>
+                  <div className="toko-cart-item-info d-flex flex-column flex-grow-1">
+                    <span className="fw-semibold small text-break">{item.name}</span>
+                    <span className="small text-body-secondary">
                       {formatRupiah(item.price)}
                     </span>
                   </div>
-                  <div className="toko-cart-item-qty">
+                  <div className="toko-cart-item-qty d-flex align-items-center gap-1 flex-shrink-0">
                     <button
                       type="button"
+                      className="d-flex align-items-center justify-content-center rounded-circle bg-transparent border"
                       onClick={() => changeQty(item.id, -1)}
                       aria-label={`Kurangi ${item.name}`}
                     >
                       <i className="bi bi-dash"></i>
                     </button>
-                    <span>{item.qty}</span>
+                    <span className="text-center small">{item.qty}</span>
                     <button
                       type="button"
+                      className="d-flex align-items-center justify-content-center rounded-circle bg-transparent border"
                       onClick={() => changeQty(item.id, 1)}
                       aria-label={`Tambah ${item.name}`}
                     >
@@ -243,7 +248,7 @@ function TokoApp() {
                   </div>
                   <button
                     type="button"
-                    className="toko-cart-remove"
+                    className="icon-btn flex-shrink-0 d-flex align-items-center justify-content-center border-0 rounded-circle bg-transparent text-body-secondary"
                     onClick={() => removeFromCart(item.id)}
                     aria-label={`Hapus ${item.name}`}
                   >
@@ -254,7 +259,7 @@ function TokoApp() {
             </ul>
           )}
 
-          <div className="toko-cart-total">
+          <div className="d-flex align-items-center justify-content-between py-3 border-top mb-3">
             <span>Total</span>
             <strong>{formatRupiah(cartTotal)}</strong>
           </div>
@@ -271,7 +276,9 @@ function TokoApp() {
         </div>
       </div>
 
-      <ThemeToggle />
+      <FloatingActions>
+        <ThemeToggle />
+      </FloatingActions>
     </div>
   );
 }
