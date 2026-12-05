@@ -253,11 +253,11 @@ export default function FlipCard({
         />
       ) : null}
       <motion.div className="flip-card__rotor" style={reduce ? undefined : rotorStyle}>
-        <div className="flip-card__face flip-card__face--front" aria-hidden={shown} inert={shown}>
+        <div className="flip-card__face flip-card__face--front" aria-hidden={shown} inert={shown ? '' : undefined}>
           {front}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}
         </div>
-        <div className="flip-card__face flip-card__face--back" aria-hidden={!shown} inert={!shown}>
+        <div className="flip-card__face flip-card__face--back" aria-hidden={!shown} inert={!shown ? '' : undefined}>
           {back}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}
         </div>

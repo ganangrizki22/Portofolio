@@ -5,6 +5,14 @@
 // memang tidak ada demo publik) di satu sisi, detail teks di sisi lain.
 // =========================================
 
+// Lapisan glow BorderGlow (.edge-light) sengaja keluar dari tepi kartu
+// beberapa piksel; di layar sempit itu melebarkan halaman dan memunculkan
+// scroll horizontal. `clip` memotong kelebihannya tanpa membuat scroll
+// container, jadi sticky ScrollStack tetap bekerja (beda dengan `hidden`).
+.projects-section {
+  overflow-x: clip;
+}
+
 .projects-hint {
   display: flex;
   align-items: center;
