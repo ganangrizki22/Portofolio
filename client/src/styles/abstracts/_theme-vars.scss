@@ -22,6 +22,12 @@
   --ink-soft: rgba(24, 24, 27, 0.1);
   --border-subtle: rgba(24, 24, 27, 0.08);
 
+  // Petakan variabel Bootstrap ke tema kita, supaya utility seperti
+  // .text-body-secondary dan .border otomatis mengikuti terang/gelap.
+  --bs-body-color: var(--text-body);
+  --bs-secondary-color: var(--text-muted);
+  --bs-border-color: var(--border-subtle);
+
   // Latar halaman terang: Top Slate Radial (patterncraft.store).
   --page-bg: radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #475569 100%);
   --page-bg-shadow: none;
@@ -37,6 +43,9 @@
   --ink-faint: rgba(255, 255, 255, 0.18);
   --ink-soft: rgba(255, 255, 255, 0.12);
   --border-subtle: rgba(255, 255, 255, 0.1);
+  --bs-body-color: var(--text-body);
+  --bs-secondary-color: var(--text-muted);
+  --bs-border-color: var(--border-subtle);
   // Latar halaman gelap: Cosmic Aurora (patterncraft.store).
   --page-bg:
     radial-gradient(ellipse at 20% 30%, rgba(56, 189, 248, 0.4) 0%, transparent 60%),

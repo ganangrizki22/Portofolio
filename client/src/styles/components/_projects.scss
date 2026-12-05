@@ -33,13 +33,6 @@
   padding-inline: 0;
 }
 
-// Mode ponsel: daftar biasa tanpa efek tumpukan.
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
 // Kartu ScrollStack harus OPAK (kartu saling menimpa), jadi warna tint
 // --surface-alt dilapiskan di atas warna dasar --surface. Selektor
 // ganda (.scroll-stack-card.project-panel) mengalahkan gaya bawaan
@@ -199,22 +192,7 @@
 }
 
 .project-panel-index {
-  font-size: 0.8rem;
-  font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-
-.project-panel-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-}
-
-.project-panel-desc {
-  color: var(--text-muted);
-  margin-bottom: 1rem;
 }
 
 .project-panel-internal-badge {
@@ -226,4 +204,11 @@
   color: var(--text-muted);
   font-weight: 500;
   font-size: 0.85rem;
+}
+
+// Badge tag proyek.
+.project-badge {
+  background-color: var(--ink-soft);
+  color: var(--text-body);
+  font-weight: 500;
 }

@@ -86,14 +86,14 @@ function ProjectPanel({ project, index }) {
           </div>
 
           <div className="project-panel-body">
-            <div className="project-panel-index">
+            <div className="project-panel-index small fw-bold text-body-secondary mb-2">
               {String(index + 1).padStart(2, "0")}
             </div>
-            <h3 className="project-panel-title">
+            <h3 className="h4 fw-bold mb-3">
               <i className="bi bi-folder2-open me-2"></i>
               {project.title}
             </h3>
-            <p className="project-panel-desc">{project.description}</p>
+            <p className="text-body-secondary mb-3">{project.description}</p>
             <div className="project-panel-tags">
               {project.tags.map((tag) => (
                 <span className="badge project-badge me-1" key={tag}>
@@ -215,7 +215,7 @@ function Projects() {
               ))}
             </ScrollStack>
           ) : (
-            <div className="projects-list">
+            <div className="d-flex flex-column gap-4">
               {projects.map((project, index) => (
                 <ProjectPanel project={project} index={index} key={project.id} />
               ))}

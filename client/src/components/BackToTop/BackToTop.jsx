@@ -30,7 +30,7 @@ function BackToTop() {
   return (
     <button
       type="button"
-      className="back-to-top"
+      className="floating-btn"
       onClick={scrollToTop}
       aria-label="Kembali ke atas halaman"
       title="Kembali ke atas"

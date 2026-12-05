@@ -2,11 +2,13 @@ import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile } from "../../services/api.js";
 import FlipCard from "../FlipCard/FlipCard.jsx";
+import useAutoFlip from "../../hooks/useAutoFlip.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 
 function About() {
   const { data: profile, loading, error } = useFetch(getProfile, []);
   const revealRef = useReveal();
+  const { flipped, setFlipped, pauseProps } = useAutoFlip(2000);
 
   return (
     <section id="about" className="section about-section reveal" ref={revealRef}>
@@ -38,8 +40,10 @@ function About() {
           <div className="row align-items-center g-4 my-3">
             {profile.aboutPhoto && (
               <div className="col-lg-4 d-flex justify-content-center">
+                <div {...pauseProps}>
                 <FlipCard
-                  className="about-flip"
+                  flipped={flipped}
+                  onFlipChange={setFlipped}
                   front={
                     <img
                       src={profile.aboutPhoto}
@@ -66,24 +70,25 @@ function About() {
                   background="#18181b"
                   ariaLabel="Balik kartu foto"
                 />
+                </div>
               </div>
             )}
             <div className={profile.aboutPhoto ? "col-lg-8" : "col-lg-12"}>
               <p className="about-text">{profile.about}</p>
-              <ul className="list-unstyled about-meta">
-                <li>
+              <ul className="list-unstyled icon-list">
+                <li className="d-flex align-items-baseline gap-2 mb-2">
                   <i className="bi bi-geo-alt-fill"></i>
                   <strong>Lokasi:</strong> {profile.location}
                 </li>
                 {profile.email && (
-                  <li>
+                  <li className="d-flex align-items-baseline gap-2 mb-2">
                     <i className="bi bi-envelope-fill"></i>
                     <strong>Email:</strong>{" "}
                     <a href={`mailto:${profile.email}`}>{profile.email}</a>
                   </li>
                 )}
                 {profile.phone && (
-                  <li>
+                  <li className="d-flex align-items-baseline gap-2 mb-2">
                     <i className="bi bi-telephone-fill"></i>
                     <strong>Telepon:</strong>{" "}
                     <a href={`tel:${profile.phone.replace(/[\s-]/g, "")}`}>
@@ -98,7 +103,7 @@ function About() {
 
         {profile &&
           (profile.education?.length > 0 || profile.languages?.length > 0) && (
-            <div className="row g-4 mt-1 about-extra">
+            <div className="row g-4 mt-4 pt-4 border-top">
               {profile.education?.length > 0 && (
                 <div className="col-md-6">
                   <h3 className="h5 mb-3">
@@ -106,7 +111,7 @@ function About() {
                     Pendidikan
                   </h3>
                   {profile.education.map((edu) => (
-                    <div className="education-item mb-2" key={edu.school}>
+                    <div className="d-flex align-items-center gap-3 mb-2" key={edu.school}>
                       {edu.logo && (
                         <img
                           src={edu.logo}
@@ -116,7 +121,7 @@ function About() {
                       )}
                       <div>
                         <p className="mb-0 fw-semibold">{edu.school}</p>
-                        <p className="mb-0 text-muted">
+                        <p className="mb-0 text-body-secondary">
                           {edu.degree} ({edu.period})
                         </p>
                       </div>
@@ -131,9 +136,9 @@ function About() {
                     <i className="bi bi-translate me-2"></i>
                     Bahasa
                   </h3>
-                  <ul className="list-unstyled about-meta">
+                  <ul className="list-unstyled icon-list">
                     {profile.languages.map((lang) => (
-                      <li key={lang.name}>
+                      <li className="d-flex align-items-baseline gap-2 mb-2" key={lang.name}>
                         <i className="bi bi-check-circle-fill"></i>
                         {lang.name} – {lang.level}
                       </li>

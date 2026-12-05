@@ -45,18 +45,20 @@ function Highlights() {
 
   return (
     <section
-      className="highlights reveal"
+      className="highlights reveal border-top py-4"
       ref={revealRef}
       aria-label="Ringkasan singkat"
     >
       <div className="container">
-        <div className="highlights-grid">
+        <div className="row g-4">
           {stats.map((stat) => (
-            <div className="highlight-item" key={stat.label}>
-              <i className={`bi ${stat.icon}`}></i>
-              <div>
-                <span className="highlight-value">{stat.value}</span>
-                <span className="highlight-label">{stat.label}</span>
+            <div className="col-12 col-sm-4" key={stat.label}>
+              <div className="d-flex align-items-center justify-content-sm-center gap-3">
+              <i className={`bi ${stat.icon} fs-2 text-secondary flex-shrink-0`}></i>
+              <div className="d-flex flex-column lh-sm">
+                <span className="fs-4 fw-bolder">{stat.value}</span>
+                <span className="small opacity-75">{stat.label}</span>
+              </div>
               </div>
             </div>
           ))}

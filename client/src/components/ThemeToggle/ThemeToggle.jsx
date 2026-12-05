@@ -39,7 +39,7 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="floating-btn theme-toggle"
       onClick={toggleTheme}
       aria-label={isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
       title={isDark ? "Tema terang" : "Tema gelap"}

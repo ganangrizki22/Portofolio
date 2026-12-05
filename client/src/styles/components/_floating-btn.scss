@@ -1,0 +1,48 @@
+// =========================================
+// TOMBOL MENGAMBANG (kembali ke atas + toggle tema)
+// Ditumpuk di kanan bawah oleh wadah .floating-actions (lihat App.jsx).
+// =========================================
+
+// z-index di atas navbar fixed, tapi di bawah offcanvas/backdrop-nya.
+.floating-actions {
+  z-index: 1040;
+}
+
+.floating-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text-body);
+  font-size: 1.05rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+
+  @include media-breakpoint-up(sm) {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-body);
+    outline-offset: 2px;
+  }
+}
+
+.theme-toggle i {
+  transition: transform 0.35s ease;
+}
+
+.theme-toggle:hover i {
+  transform: rotate(18deg);
+}

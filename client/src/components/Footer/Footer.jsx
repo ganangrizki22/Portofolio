@@ -7,7 +7,7 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="app-footer">
+    <footer className="bg-dark text-light">
       <div className="container text-center py-4 d-flex flex-column align-items-center">
         <Spotify />
         <p className="mb-0 small">

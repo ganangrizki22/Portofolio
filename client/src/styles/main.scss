@@ -14,10 +14,13 @@
 // 1. Abstracts (variabel & mixin kustom)
 @import "abstracts/variables";
 @import "abstracts/mixins";
-@import "abstracts/theme-vars";
 
 // 2. Bootstrap (memakai variabel yang sudah kita override di atas)
 @import "bootstrap";
+
+// 2b. Variabel tema gelap/terang -- SETELAH Bootstrap supaya bisa menimpa
+// variabel --bs-* miliknya (warna teks, border) dengan nilai tema kita.
+@import "abstracts/theme-vars";
 
 // 3. Base
 @import "base/reset";
@@ -25,23 +28,20 @@
 
 // 4. Layout
 @import "layout/navbar";
-@import "layout/footer";
 @import "layout/sections";
 
 // 5. Components
 @import "components/hero";
-@import "components/highlights";
 @import "components/about";
 @import "components/experience";
 @import "components/testimonials";
 @import "components/skills";
 @import "components/projects";
-@import "components/cards";
 @import "components/buttons";
 @import "components/forms";
 @import "components/spotify";
-@import "components/theme-toggle";
-@import "components/back-to-top";
+@import "components/floating-btn";
+@import "components/icon-list";
 @import "components/scroll-progress";
 @import "components/skeleton";
 @import "components/toast";

@@ -1,0 +1,20 @@
+// =========================================
+// DAFTAR BERIKON (info lokasi/email/telepon di About & Kontak, bahasa)
+// Tata letak baris lewat utility Bootstrap di JSX; di sini hanya lebar
+// ikon dan gaya tautan.
+// =========================================
+
+.icon-list {
+  i {
+    width: 1.1rem;
+  }
+
+  a {
+    color: var(--text-body);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

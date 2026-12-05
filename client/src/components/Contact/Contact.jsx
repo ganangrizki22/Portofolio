@@ -79,7 +79,7 @@ function Contact() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="contact-social-link"
+                className="contact-social-link d-inline-flex align-items-center justify-content-center rounded-circle"
                 aria-label={platform}
                 title={platform}
               >
@@ -90,16 +90,16 @@ function Contact() {
         )}
 
         {profile && (
-          <ul className="list-unstyled contact-info mb-4">
+          <ul className="list-unstyled icon-list mb-4">
             {profile.email && (
-              <li>
+              <li className="d-flex align-items-baseline gap-2 mb-2">
                 <i className="bi bi-envelope-fill"></i>
                 <strong>Email:</strong>{" "}
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
             )}
             {profile.phone && (
-              <li>
+              <li className="d-flex align-items-baseline gap-2 mb-2">
                 <i className="bi bi-telephone-fill"></i>
                 <strong>Telepon:</strong>{" "}
                 <a href={`tel:${profile.phone.replace(/[\s-]/g, "")}`}>

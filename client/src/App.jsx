@@ -28,8 +28,10 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <ThemeToggle />
-      <BackToTop />
+      <div className="floating-actions position-fixed bottom-0 end-0 d-flex flex-column align-items-end gap-2 m-3 m-sm-4">
+        <BackToTop />
+        <ThemeToggle />
+      </div>
     </>
   );
 }

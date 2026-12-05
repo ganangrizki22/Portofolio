@@ -134,7 +134,7 @@ function Skills() {
     <section id="skills" className="section skills-section reveal" ref={revealRef}>
       <div className="container">
         <h2 className="section-title mb-2">Toolkit Saya</h2>
-        <p className="skills-hint mb-4">
+        <p className="text-body-secondary mb-4">
           Kumpulan bahasa, framework dan tools yang biasa saya pakai
           sehari-hari.
         </p>
@@ -149,7 +149,7 @@ function Skills() {
         {error && <p className="text-danger">Gagal memuat data skill.</p>}
 
         {hasSkills && (
-          <div className="skills-loops">
+          <div className="skills-loops d-flex flex-column gap-3 gap-md-4">
             <LogoLoop
               logos={topLogos}
               speed={size.speed}

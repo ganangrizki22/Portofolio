@@ -28,19 +28,19 @@ function Experience() {
         <div className="experience-timeline">
           {experience?.map((item) => (
             <div className="experience-item" key={item.id}>
-              <div className="experience-item-header">
+              <div className="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
                 <h3 className="h5 mb-1">
                   <i className="bi bi-briefcase-fill me-2"></i>
                   {item.role}
                 </h3>
-                <span className="experience-period">
+                <span className="small fw-medium text-body-secondary">
                   <i className="bi bi-calendar3 me-1"></i>
                   {item.period}
                 </span>
               </div>
-              <p className="experience-company mb-2">
+              <p className="d-flex flex-wrap align-items-center gap-2 fw-semibold mb-2">
                 {item.companyLogo ? (
-                  <span className="experience-company-logo-plate">
+                  <span className="experience-company-logo-plate d-inline-flex align-items-center flex-shrink-0">
                     <img
                       src={item.companyLogo}
                       alt={item.company}
@@ -55,10 +55,10 @@ function Experience() {
                 )}
                 {item.company}
               </p>
-              <ul className="experience-points">
+              <ul className="list-unstyled mb-0 text-body-secondary">
                 {item.points.map((point) => (
-                  <li key={point}>
-                    <i className="bi bi-check2-circle"></i>
+                  <li className="d-flex align-items-start gap-2 mb-1" key={point}>
+                    <i className="bi bi-check2-circle flex-shrink-0 mt-1"></i>
                     {point}
                   </li>
                 ))}

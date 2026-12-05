@@ -3,10 +3,6 @@
 // Bootstrap sudah bawa reboot, ini hanya penyesuaian tambahan.
 // =========================================
 
-* {
-  box-sizing: border-box;
-}
-
 html {
   scroll-behavior: smooth;
   background-color: var(--surface);
@@ -21,7 +17,6 @@ html {
 body {
   // Transparan supaya lapisan latar fixed di bawah ini terlihat.
   background-color: transparent;
-  color: var(--text-body);
   transition: color 0.25s ease;
 }
 

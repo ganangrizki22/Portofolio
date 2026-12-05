@@ -3,20 +3,12 @@
 // Dua baris LogoLoop (logo + label) yang bergerak berlawanan arah.
 // =========================================
 
-.skills-hint {
-  color: var(--text-muted);
-}
-
 .skills-loops {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
   // Tarik ke tepi container supaya fade-out kiri/kanan terlihat penuh
   // dan loop terasa melebar sampai ujung layar di ponsel.
   margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
 
   @include media-breakpoint-up(md) {
-    gap: 2rem;
     margin-inline: 0;
   }
 
