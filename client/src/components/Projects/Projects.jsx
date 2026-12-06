@@ -22,10 +22,9 @@ function ProjectPanel({ project, index }) {
   const theme = useSiteTheme();
   const cardBg = CARD_BG[theme][index % 2];
   const hasLinks = project.demoUrl || project.repoUrl;
-  // internalUrl biasanya halaman demo di situs sendiri (mis. /todo.html),
-  // tapi bisa juga link keluar (mis. https://ovelia.my.id) -- kalau bentuknya
-  // URL lengkap, buka di tab baru supaya pengunjung tidak "kelempar" keluar
-  // dari portofolio tanpa sadar.
+  // internalUrl bisa berupa halaman di situs sendiri atau link keluar (mis.
+  // https://ovelia.my.id) -- kalau bentuknya URL lengkap, buka di tab baru
+  // supaya pengunjung tidak "kelempar" keluar dari portofolio tanpa sadar.
   const isExternalInternalUrl = /^https?:\/\//.test(project.internalUrl || "");
 
   return (
@@ -89,11 +88,11 @@ function ProjectPanel({ project, index }) {
             <div className="project-panel-index small fw-bold text-body-secondary mb-2">
               {String(index + 1).padStart(2, "0")}
             </div>
-            <h3 className="h4 fw-bold mb-3">
-              <i className="bi bi-folder2-open me-2"></i>
-              {project.title}
+            <h3 className="h4 fw-bold d-flex align-items-start gap-2 mb-3">
+              <i className="bi bi-folder2-open flex-shrink-0"></i>
+              <span>{project.title}</span>
             </h3>
-            <p className="text-body-secondary mb-3">{project.description}</p>
+            <p className="project-panel-desc text-body-secondary mb-3">{project.description}</p>
             <div className="project-panel-tags">
               {project.tags.map((tag) => (
                 <span className="badge project-badge me-1" key={tag}>
@@ -150,21 +149,23 @@ function ProjectPanel({ project, index }) {
   );
 }
 
-// Efek tumpukan hanya dipakai di layar >= 768px. Di ponsel kartu menjadi
-// satu kolom dan tingginya bisa melebihi layar (sampai ~770px), sehingga
-// kartu yang menempel di atas akan terpotong dan tombolnya tak terjangkau.
-// Karena itu di ponsel proyek tampil sebagai daftar biasa.
+// Efek tumpukan dipakai di semua lebar layar. Di ponsel kartu dipendekkan
+// lewat CSS (gambar lebih rendah, deskripsi dipotong 3 baris, padding kecil)
+// supaya tingginya muat di layar dan tombolnya tetap terjangkau.
 // Posisi pin harus di bawah navbar fixed.
-const STACK_QUERY = "(min-width: 768px)";
-const stackSettings = { stackPosition: 96, itemStackDistance: 18, itemDistance: 64 };
+const WIDE_QUERY = "(min-width: 768px)";
+const stackSettings = {
+  wide: { stackPosition: 96, itemStackDistance: 18, itemDistance: 64 },
+  narrow: { stackPosition: 80, itemStackDistance: 10, itemDistance: 40 },
+};
 
-function useStackEnabled() {
+function useIsWide() {
   const [isWide, setIsWide] = useState(
-    () => window.matchMedia(STACK_QUERY).matches
+    () => window.matchMedia(WIDE_QUERY).matches
   );
 
   useEffect(() => {
-    const query = window.matchMedia(STACK_QUERY);
+    const query = window.matchMedia(WIDE_QUERY);
     const onChange = (e) => setIsWide(e.matches);
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
@@ -176,7 +177,7 @@ function useStackEnabled() {
 function Projects() {
   const { data: projects, loading, error } = useFetch(getProjects, []);
   const revealRef = useReveal();
-  const stackEnabled = useStackEnabled();
+  const isWide = useIsWide();
 
   return (
     <section
@@ -198,29 +199,22 @@ function Projects() {
         )}
         {error && <p className="text-danger">Gagal memuat data proyek.</p>}
 
-        {projects?.length > 0 &&
-          (stackEnabled ? (
-            <ScrollStack
-              className="projects-stack"
-              useWindowScroll
-              smoothScroll={false}
-              itemScale={0.04}
-              baseScale={0.88}
-              dimAmount={0.22}
-              holdDistance={80}
-              {...stackSettings}
-            >
-              {projects.map((project, index) => (
-                <ProjectPanel project={project} index={index} key={project.id} />
-              ))}
-            </ScrollStack>
-          ) : (
-            <div className="d-flex flex-column gap-4">
-              {projects.map((project, index) => (
-                <ProjectPanel project={project} index={index} key={project.id} />
-              ))}
-            </div>
-          ))}
+        {projects?.length > 0 && (
+          <ScrollStack
+            className="projects-stack"
+            useWindowScroll
+            smoothScroll={false}
+            itemScale={0.04}
+            baseScale={0.88}
+            dimAmount={0.22}
+            holdDistance={80}
+            {...stackSettings[isWide ? "wide" : "narrow"]}
+          >
+            {projects.map((project, index) => (
+              <ProjectPanel project={project} index={index} key={project.id} />
+            ))}
+          </ScrollStack>
+        )}
       </div>
     </section>
   );

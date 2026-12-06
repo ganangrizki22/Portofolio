@@ -61,8 +61,8 @@
 
   @media (max-width: 767.98px) {
     flex-direction: column;
-    padding: 1.5rem;
-    gap: 1.25rem;
+    padding: 1rem;
+    gap: 0.9rem;
   }
 }
 
@@ -104,6 +104,21 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
+
+  // Ponsel: gambar lebih rendah supaya seluruh kartu muat di layar
+  @media (max-width: 767.98px) {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+// Ponsel: deskripsi dipotong 3 baris agar tinggi kartu terkendali
+.project-panel-desc {
+  @media (max-width: 767.98px) {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 // Overlay "Pergi Ke ..." yang muncul menimpa screenshot saat di-hover,
@@ -162,6 +177,11 @@
   aspect-ratio: 16 / 10;
   border-radius: 0.85rem;
   padding: 1.5rem;
+
+  @media (max-width: 767.98px) {
+    aspect-ratio: 16 / 6;
+    padding: 0.75rem;
+  }
   text-align: center;
   color: rgba($color-light, 0.85);
   background-image: repeating-linear-gradient(
@@ -197,6 +217,8 @@
 
 .project-panel-internal-badge {
   display: inline-flex;
+  white-space: normal; // boleh turun baris di layar sempit
+  text-align: start;
   align-items: center;
   padding: 0.5rem 0.9rem;
   border-radius: 0.5rem;

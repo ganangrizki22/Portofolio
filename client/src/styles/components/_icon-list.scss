@@ -11,6 +11,7 @@
 
   a {
     color: var(--text-body);
+    overflow-wrap: anywhere; // email panjang tidak melebarkan halaman di layar sempit
     text-decoration: none;
 
     &:hover {

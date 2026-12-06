@@ -12,14 +12,9 @@ export default defineConfig({
     port: 5173,
   },
   build: {
-    // Multi-page: halaman utama (index.html) + aplikasi to-do list
-    // terpisah (todo.html), supaya "Pergi Ke" di card Proyek bisa
-    // membuka halaman sungguhan, bukan cuma link kosong.
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        todo: resolve(__dirname, "todo.html"),
-        toko: resolve(__dirname, "toko.html"),
       },
     },
   },

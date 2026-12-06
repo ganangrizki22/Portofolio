@@ -11,7 +11,6 @@ const testimonialsRoutes = require("./routes/testimonials.routes");
 const projectsRoutes = require("./routes/projects.routes");
 const contactRoutes = require("./routes/contact.routes");
 const spotifyRoutes = require("./routes/spotify.routes");
-const storeProductsRoutes = require("./routes/products.routes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -85,7 +84,6 @@ app.use("/api/testimonials", testimonialsRoutes);
 app.use("/api/projects", projectsRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/spotify", spotifyRoutes);
-app.use("/api/products", storeProductsRoutes);
 
 // --- Error handling (harus paling bawah) ---
 app.use(notFoundHandler);
