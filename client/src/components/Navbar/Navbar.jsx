@@ -35,6 +35,7 @@ function Navbar() {
             {profile?.avatar ? (
               <LazyImage
                 eager
+                spinner
                 src={profile.avatar}
                 alt={profile.name || "Portofolio"}
                 className="navbar-avatar rounded-circle object-fit-cover border border-2"
@@ -91,6 +92,7 @@ function Navbar() {
             {profile?.avatar && (
               <LazyImage
                 eager
+                spinner
                 src={profile.avatar}
                 alt=""
                 className="app-offcanvas-avatar rounded-circle object-fit-cover flex-shrink-0"

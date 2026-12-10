@@ -9,8 +9,9 @@ export const MIN_LOADING_MS = 500;
 // _lazy-image.scss) sampai gambar benar-benar siap dirender: sudah selesai
 // diunduh, sudah di-decode, dan animasi sudah tampil minimal MIN_LOADING_MS.
 // Untuk gambar di atas lipatan layar (avatar hero, navbar) pakai prop
-// `eager` agar tetap dimuat langsung.
-function LazyImage({ className = "", eager = false, onLoad, onError, ...props }) {
+// `eager` agar tetap dimuat langsung. Gambar kecil (avatar) pakai prop
+// `spinner` agar yang tampil lingkaran berputar, bukan ilustrasi + teks.
+function LazyImage({ className = "", eager = false, spinner = false, onLoad, onError, ...props }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false); // sudah diunduh & di-decode
   const [loaded, setLoaded] = useState(false); // boleh ditampilkan
@@ -63,7 +64,7 @@ function LazyImage({ className = "", eager = false, onLoad, onError, ...props })
       ref={ref}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      className={`lazy-img${loaded ? " is-loaded" : ""} ${className}`.trim()}
+      className={`lazy-img${spinner ? " lazy-spinner" : ""}${loaded ? " is-loaded" : ""} ${className}`.trim()}
       onLoad={(e) => {
         markReady(e.currentTarget);
         onLoad?.(e);

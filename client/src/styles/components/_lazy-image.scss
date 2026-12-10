@@ -49,10 +49,19 @@ $lazy-art-dark: lazy-art("%23d4d4d8", "%23fafafa");
   // di gambar besar maupun terlalu kecil di thumbnail
   background-size: clamp(34px, 52%, 200px) auto;
   color: transparent; // sembunyikan teks alt selama memuat
+  font-size: 0;
+}
+
+// Gambar kecil (avatar): lingkaran berputar (spinner) menggantikan ilustrasi.
+// Selalu berwarna terang karena avatar berada di navbar/panel yang gelap.
+.lazy-img.lazy-spinner:not(.is-loaded) {
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='20' fill='none' stroke='%23f4f4f5' stroke-opacity='.25' stroke-width='5'/%3E%3Cpath d='M45 25a20 20 0 0 0-20-20' fill='none' stroke='%23f4f4f5' stroke-width='5' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 25 25' to='360 25 25' dur='0.8s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+  background-size: 50% 50%;
 }
 
 [data-bs-theme="dark"] {
-  .lazy-img:not(.is-loaded),
+  .lazy-img:not(.is-loaded):not(.lazy-spinner),
   .lazy-placeholder {
     background-image: $lazy-art-dark;
   }

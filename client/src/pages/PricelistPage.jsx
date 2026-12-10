@@ -3,7 +3,7 @@ import usePageTitle from "../hooks/usePageTitle.js";
 
 // Halaman jasa pembuatan website (/pricelist).
 function PricelistPage() {
-  usePageTitle("Jasa & Harga Pembuatan Website — Ganang Rizki Haryadi");
+  usePageTitle("Jasa & Harga Pembuatan Website — Ganang Rizki Haryadi", "/pricelist");
   return <Pricelist />;
 }
 

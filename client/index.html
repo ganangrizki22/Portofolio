@@ -18,10 +18,12 @@
       content="Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif dengan React, Vue.js, dan Node.js."
     />
     <meta name="theme-color" content="#121212" />
-    <!-- TODO: setelah situs ini di-hosting di domain publik, tambahkan di sini:
-         <link rel="canonical" href="https://domain-kamu.com" />
-         <meta property="og:url" content="https://domain-kamu.com" />
-         supaya search engine & preview link menunjuk ke URL yang benar. -->
+    <!-- Alamat dasar untuk halaman utama; halaman lain (mis. /pricelist)
+         memperbaruinya lewat hooks/usePageTitle.js saat dibuka. -->
+    <link rel="canonical" href="https://ganangrizkiharyadi.my.id/" />
+    <meta property="og:url" content="https://ganangrizkiharyadi.my.id/" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Ganang Rizki Haryadi" />
 
     <!-- Open Graph (preview saat link dibagikan di WhatsApp, LinkedIn, dll.) -->
     <meta property="og:type" content="website" />
@@ -30,7 +32,7 @@
       property="og:description"
       content="Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif dengan React, Vue.js, dan Node.js."
     />
-    <meta property="og:image" content="/assets/og-banner.jpg" />
+    <meta property="og:image" content="https://ganangrizkiharyadi.my.id/assets/og-banner.jpg" />
 
     <!-- Twitter/X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -39,7 +41,7 @@
       name="twitter:description"
       content="Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif."
     />
-    <meta name="twitter:image" content="/assets/og-banner.jpg" />
+    <meta name="twitter:image" content="https://ganangrizkiharyadi.my.id/assets/og-banner.jpg" />
 
     <!-- Ikon (bootstrap-icons) dan font (Poppins) di-bundle
          secara lokal lewat main.jsx (paket npm), bukan lewat CDN jsDelivr /
@@ -55,6 +57,7 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "url": "https://ganangrizkiharyadi.my.id/",
         "name": "Ganang Rizki Haryadi",
         "jobTitle": "Website Developer",
         "description": "Website Developer berpengalaman membangun website modern dan responsif dengan React, Vue.js, dan Node.js.",
