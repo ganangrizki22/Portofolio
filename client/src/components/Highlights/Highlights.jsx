@@ -2,15 +2,28 @@ import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getExperience, getProjects, getSkills } from "../../services/api.js";
 
-// Mengambil tahun pertama dari string periode seperti "Nov 2019 – Jul 2026"
-// atau "2019 - Sekarang", lalu menghitung sudah berapa tahun berjalan sejak
-// itu. Dibuat sesederhana mungkin (cari 4 digit angka pertama) supaya tidak
-// perlu format tanggal yang kaku di data JSON.
+const MONTHS = ["jan", "feb", "mar", "apr", "mei|may", "jun", "jul", "agu|aug", "sep", "okt|oct", "nov", "des|dec"];
+
+// Mengubah teks seperti "Nov 2019" / "2019" menjadi nomor bulan sejak tahun 0
+// (tahun * 12 + bulan). Bulan boleh singkatan Indonesia atau Inggris; kalau
+// bulan tidak ada, dianggap Januari.
+function toMonths(text) {
+  const year = text?.match(/\d{4}/)?.[0];
+  if (!year) return null;
+  const month = MONTHS.findIndex((m) => new RegExp(`\\b(${m})`, "i").test(text));
+  return Number(year) * 12 + Math.max(month, 0);
+}
+
+// Lama pengalaman dalam TAHUN PENUH dari string periode seperti
+// "Nov 2019 – Jul 2026" (selesai di Jul 2026 -> 6 tahun 8 bulan -> 6) atau
+// "Nov 2019 – Sekarang" (dihitung sampai hari ini).
 function yearsSince(periodText) {
-  const match = periodText?.match(/\d{4}/);
-  if (!match) return null;
-  const startYear = Number(match[0]);
-  const years = new Date().getFullYear() - startYear;
+  const [startText, endText] = (periodText ?? "").split(/\s[–-]\s/);
+  const start = toMonths(startText);
+  if (start === null) return null;
+  const now = new Date();
+  const end = toMonths(endText) ?? now.getFullYear() * 12 + now.getMonth();
+  const years = Math.floor((end - start) / 12);
   return years > 0 ? years : 1;
 }
 
