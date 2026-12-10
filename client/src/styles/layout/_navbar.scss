@@ -6,9 +6,22 @@
 // ukuran, dan efek.
 // =========================================
 
+// Navbar melayang berbentuk pill: tidak menempel ke tepi layar, lebarnya
+// dibatasi seperti .container, kaca gelap dengan blur dan bayangan lembut.
 .app-navbar {
-  background-color: rgba($color-dark, 0.85);
-  backdrop-filter: blur(6px);
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  z-index: $zindex-fixed;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: 0.4rem 0.6rem 0.4rem 0.5rem;
+  border: 1px solid rgba($color-light, 0.14);
+  border-radius: 999px;
+  background-color: rgba($color-dark, 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 
   .navbar-avatar {
     width: 42px;
@@ -68,32 +81,151 @@
   }
 }
 
-// Panel navigasi yang muncul dari kanan saat tombol hamburger diklik
+// Panel menu (ponsel & tablet): kartu kaca melayang yang meluncur dari kanan,
+// dengan item yang muncul bergantian (stagger). Komponen dasarnya tetap
+// offcanvas Bootstrap, jadi fokus, Esc, dan aksesibilitas ditangani Bootstrap.
+$menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+.app-offcanvas.offcanvas-end {
+  --bs-offcanvas-width: min(88vw, 340px);
+  --bs-offcanvas-color: #{$color-light};
+  --bs-offcanvas-border-width: 0;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  height: auto;
+  border: 1px solid rgba($color-light, 0.14);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(139, 92, 246, 0.28), transparent 60%),
+    radial-gradient(100% 50% at 0% 100%, rgba(56, 189, 248, 0.18), transparent 60%),
+    rgba(14, 14, 20, 0.88);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform: translateX(calc(100% + 1.5rem));
+  transition: transform 0.55s $menu-ease;
+}
+
+// Latar gelap di belakang panel ikut diburamkan.
+.offcanvas-backdrop {
+  backdrop-filter: blur(5px);
+  transition: opacity 0.4s ease;
+}
+
 .app-offcanvas {
-  background-color: $color-dark;
-  color: $color-light;
-  max-width: 320px;
-  width: 85vw;
+  .app-offcanvas-avatar {
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba($color-light, 0.25);
+  }
 
-  .offcanvas-nav a {
-    padding-inline: 0.25rem;
-    color: rgba($color-light, 0.85);
-    font-size: 1.05rem;
-    border-bottom-color: rgba($color-light, 0.08) !important;
-    transition: color 0.2s ease, padding-left 0.2s ease;
+  .app-offcanvas-subtitle,
+  .app-offcanvas-note {
+    color: rgba($color-light, 0.6);
+  }
 
-    i {
-      color: $color-secondary;
+  .app-offcanvas-label {
+    color: rgba($color-light, 0.45);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+
+  .app-offcanvas-close {
+    width: 40px;
+    height: 40px;
+    background-color: rgba($color-light, 0.08);
+    color: $color-light;
+    transition: background-color 0.25s ease, transform 0.35s $menu-ease;
+
+    &:hover {
+      background-color: rgba($color-light, 0.16);
+      transform: rotate(90deg);
     }
+  }
+
+  .offcanvas-link {
+    position: relative;
+    border: 1px solid transparent;
+    color: rgba($color-light, 0.85);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease,
+      transform 0.35s $menu-ease;
 
     &:hover,
-    &.active {
-      color: $color-secondary;
-      padding-left: 0.5rem;
+    &:focus-visible {
+      background-color: rgba($color-light, 0.07);
+      color: $color-light;
+      transform: translateX(4px);
+
+      .offcanvas-link-arrow {
+        opacity: 1;
+        transform: translateX(2px);
+      }
     }
 
     &.active {
-      border-bottom-color: rgba($color-secondary, 0.35) !important;
+      border-color: rgba($color-light, 0.16);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.26), rgba(56, 189, 248, 0.18));
+      color: $color-light;
+
+      .offcanvas-link-icon {
+        background: linear-gradient(135deg, #a78bfa, #38bdf8);
+        color: #fff;
+      }
+
+      .offcanvas-link-arrow {
+        opacity: 1;
+      }
     }
+  }
+
+  .offcanvas-link-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 0.9rem;
+    background-color: rgba($color-light, 0.08);
+    color: $color-light;
+    font-size: 1.1rem;
+    transition: background 0.25s ease;
+  }
+
+  .offcanvas-link-arrow {
+    font-size: 0.8rem;
+    opacity: 0.4;
+    transition: opacity 0.25s ease, transform 0.3s $menu-ease;
+  }
+
+  // Item muncul bergantian setelah panel terbuka.
+  &.show {
+    .offcanvas-nav li,
+    .offcanvas-footer,
+    .app-offcanvas-label {
+      animation: menuItemIn 0.6s $menu-ease both;
+      animation-delay: calc(0.18s + var(--i, 0) * 0.07s);
+    }
+
+    .offcanvas-footer {
+      animation-delay: 0.38s;
+    }
+  }
+}
+
+@keyframes menuItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-offcanvas.offcanvas-end,
+  .app-offcanvas .offcanvas-link,
+  .app-offcanvas .app-offcanvas-close {
+    transition: none;
+  }
+
+  .app-offcanvas.show .offcanvas-nav li,
+  .app-offcanvas.show .offcanvas-footer,
+  .app-offcanvas.show .app-offcanvas-label {
+    animation: none;
   }
 }

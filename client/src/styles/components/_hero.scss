@@ -3,12 +3,11 @@
 // =========================================
 
 .hero {
-  // Latar foto di ::before (lapisan gradien gelap supaya teks terbaca,
-  // memudar di bawah agar menyatu dengan latar halaman). Karena latarnya
-  // selalu gelap, teks Hero selalu terang di tema apa pun.
+  // Latar foto di ::before; memudar di bawah agar menyatu dengan latar
+  // halaman. Desktop: foto dilapisi gradien gelap, jadi teks selalu putih.
+  // Ponsel/tablet: foto memudar ke warna tema, jadi teks mengikuti tema.
   position: relative;
   isolation: isolate;
-  color: #fff;
   padding-top: 6.5rem;
   padding-bottom: 3rem;
 
@@ -50,6 +49,7 @@
 
   .hero-tagline {
     max-width: 40rem;
+    color: rgba(var(--text-rgb), 0.85) !important; // lebih kontras dari text-body-secondary
   }
 
   &::before {
@@ -65,40 +65,43 @@
     mask-image: linear-gradient(#000 82%, transparent);
 
     // Ponsel/tablet: foto versi crop persegi (hero-bg-mobile) dengan Anda
-    // tepat di tengah, tampil di atas di bawah navbar; bagian bawahnya
-    // memudar gelap ke arah teks.
+    // tepat di tengah, di belakang navbar melayang. Bagian bawahnya memudar menjadi
+    // transparan sehingga latar halaman (mengikuti tema) yang terlihat.
     @include media-breakpoint-down(lg) {
-      background:
-        linear-gradient(
-            #080810 0%,
-            rgba(8, 8, 16, 0.25) 14%,
-            rgba(8, 8, 16, 0) 30%,
-            rgba(8, 8, 16, 0) 52%,
-            #080810 96%
-          )
-          center 4.5rem / 100% 100vw no-repeat,
-        url("/assets/hero-bg-mobile.webp") center 4.5rem / 100% auto no-repeat,
-        #080810;
-      -webkit-mask-image: none;
-      mask-image: none;
+      background: url("/assets/hero-bg-mobile.webp") center top / 100% auto no-repeat;
+      -webkit-mask-image: linear-gradient(#000 45vw, transparent 100vw);
+      mask-image: linear-gradient(#000 45vw, transparent 100vw);
     }
   }
 
-  // Ponsel/tablet: foto terlihat di atas, teks menempel di bagian bawah.
+  // Ponsel/tablet: foto terlihat di atas, teks di bawahnya.
   @include media-breakpoint-down(lg) {
     align-items: flex-end !important;
     min-height: 92svh;
-    padding-top: calc(100vw - 2.5rem);
+    padding-top: calc(100vw - 6rem);
   }
 
-  .hero-eyebrow,
-  .hero-title,
-  .hero-subtitle {
+  .hero-subtitle-highlight {
+    background-color: rgba(var(--text-rgb), 0.1);
+  }
+
+  // Desktop: teks di atas foto gelap -> selalu putih.
+  @include media-breakpoint-up(lg) {
     color: #fff;
-  }
 
-  .hero-tagline {
-    color: rgba(255, 255, 255, 0.82) !important;
+    .hero-eyebrow,
+    .hero-title,
+    .hero-subtitle {
+      color: #fff;
+    }
+
+    .hero-tagline {
+      color: rgba(255, 255, 255, 0.82) !important;
+    }
+
+    .hero-subtitle-highlight {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
   }
 
   // Penanda "gulir ke bawah", hanya tampil di layar besar
@@ -125,28 +128,54 @@
   }
 }
 
-// Tombol Hero berada di atas foto gelap: selalu putih / outline putih.
+// Tombol Hero: ponsel/tablet mengikuti tema; desktop (di atas foto gelap)
+// selalu putih / outline putih.
 .hero {
   .btn-light {
-    --bs-btn-color: #111;
-    --bs-btn-bg: #fff;
-    --bs-btn-border-color: #fff;
-    --bs-btn-hover-color: #111;
-    --bs-btn-hover-bg: rgba(255, 255, 255, 0.85);
-    --bs-btn-hover-border-color: rgba(255, 255, 255, 0.85);
-    --bs-btn-active-color: #111;
-    --bs-btn-active-bg: rgba(255, 255, 255, 0.85);
-    --bs-btn-active-border-color: rgba(255, 255, 255, 0.85);
+    --bs-btn-color: var(--surface);
+    --bs-btn-bg: var(--text-body);
+    --bs-btn-border-color: var(--text-body);
+    --bs-btn-hover-color: var(--surface);
+    --bs-btn-hover-bg: rgba(var(--text-rgb), 0.8);
+    --bs-btn-hover-border-color: rgba(var(--text-rgb), 0.8);
+    --bs-btn-active-color: var(--surface);
+    --bs-btn-active-bg: rgba(var(--text-rgb), 0.8);
+    --bs-btn-active-border-color: rgba(var(--text-rgb), 0.8);
   }
 
   .btn-outline-light {
-    --bs-btn-color: #fff;
-    --bs-btn-border-color: rgba(255, 255, 255, 0.6);
-    --bs-btn-hover-color: #111;
-    --bs-btn-hover-bg: #fff;
-    --bs-btn-hover-border-color: #fff;
-    --bs-btn-active-color: #111;
-    --bs-btn-active-bg: #fff;
-    --bs-btn-active-border-color: #fff;
+    --bs-btn-color: var(--text-body);
+    --bs-btn-border-color: rgba(var(--text-rgb), 0.5);
+    --bs-btn-hover-color: var(--surface);
+    --bs-btn-hover-bg: var(--text-body);
+    --bs-btn-hover-border-color: var(--text-body);
+    --bs-btn-active-color: var(--surface);
+    --bs-btn-active-bg: var(--text-body);
+    --bs-btn-active-border-color: var(--text-body);
+  }
+
+  @include media-breakpoint-up(lg) {
+    .btn-light {
+      --bs-btn-color: #111;
+      --bs-btn-bg: #fff;
+      --bs-btn-border-color: #fff;
+      --bs-btn-hover-color: #111;
+      --bs-btn-hover-bg: rgba(255, 255, 255, 0.85);
+      --bs-btn-hover-border-color: rgba(255, 255, 255, 0.85);
+      --bs-btn-active-color: #111;
+      --bs-btn-active-bg: rgba(255, 255, 255, 0.85);
+      --bs-btn-active-border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-outline-light {
+      --bs-btn-color: #fff;
+      --bs-btn-border-color: rgba(255, 255, 255, 0.6);
+      --bs-btn-hover-color: #111;
+      --bs-btn-hover-bg: #fff;
+      --bs-btn-hover-border-color: #fff;
+      --bs-btn-active-color: #111;
+      --bs-btn-active-bg: #fff;
+      --bs-btn-active-border-color: #fff;
+    }
   }
 }

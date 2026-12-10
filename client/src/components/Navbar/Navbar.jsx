@@ -29,8 +29,8 @@ function Navbar() {
 
   return (
     <>
-      <header className="app-navbar fixed-top py-3">
-        <div className="container d-flex align-items-center justify-content-between gap-3">
+      <header className="app-navbar">
+        <div className="d-flex align-items-center justify-content-between gap-3">
           <Link className="navbar-brand d-flex align-items-center" to="/" aria-label="Ke halaman portfolio">
             {profile?.avatar ? (
               <LazyImage
@@ -44,7 +44,7 @@ function Navbar() {
             )}
           </Link>
 
-          <nav className="d-none d-md-flex align-items-center gap-4 ms-auto" aria-label="Menu utama">
+          <nav className="d-none d-lg-flex align-items-center gap-4 ms-auto" aria-label="Menu utama">
             <ul className="app-navbar-links d-flex align-items-center gap-4 list-unstyled mb-0">
               {navLinks.map((link) => (
                 <li key={link.to}>
@@ -68,7 +68,7 @@ function Navbar() {
           </nav>
 
           <button
-            className="navbar-menu-toggle d-md-none d-flex align-items-center justify-content-center rounded-circle border-0 fs-4"
+            className="navbar-menu-toggle d-lg-none d-flex align-items-center justify-content-center rounded-circle border-0 fs-4"
             type="button"
             data-bs-toggle="offcanvas"
             data-bs-target="#mainNav"
@@ -86,45 +86,67 @@ function Navbar() {
         id="mainNav"
         aria-labelledby="mainNavLabel"
       >
-        <div className="offcanvas-header">
-          <span className="offcanvas-title fw-bold fs-5" id="mainNavLabel">
-            {profile?.name || "Menu"}
-          </span>
+        <div className="offcanvas-header align-items-center gap-3 p-4 pb-3">
+          <div className="d-flex align-items-center gap-3 flex-grow-1 overflow-hidden">
+            {profile?.avatar && (
+              <LazyImage
+                eager
+                src={profile.avatar}
+                alt=""
+                className="app-offcanvas-avatar rounded-circle object-fit-cover flex-shrink-0"
+              />
+            )}
+            <div className="overflow-hidden">
+              <span className="offcanvas-title d-block fw-bold lh-sm text-truncate" id="mainNavLabel">
+                {profile?.name || "Menu"}
+              </span>
+              <small className="app-offcanvas-subtitle">{profile?.title}</small>
+            </div>
+          </div>
           <button
             type="button"
-            className="btn-close btn-close-white"
+            className="app-offcanvas-close d-flex align-items-center justify-content-center rounded-circle border-0 flex-shrink-0"
             data-bs-dismiss="offcanvas"
-            aria-label="Tutup"
-          ></button>
+            aria-label="Tutup menu"
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
         </div>
-        <div className="offcanvas-body">
-          <ul className="offcanvas-nav d-flex flex-column gap-1 list-unstyled">
-            {navLinks.map((link) => (
-              <li key={link.to}>
+
+        <div className="offcanvas-body d-flex flex-column px-4 pb-4 pt-2">
+          <p className="app-offcanvas-label text-uppercase fw-semibold mb-2">Menu</p>
+          <ul className="offcanvas-nav d-flex flex-column gap-2 list-unstyled mb-0">
+            {navLinks.map((link, index) => (
+              <li key={link.to} style={{ "--i": index }}>
                 <NavLink
                   to={link.to}
                   end={link.end}
                   onClick={closeMenu}
-                  className={({ isActive }) =>
-                    `d-flex align-items-center py-3 text-decoration-none fw-medium border-bottom${isActive ? " active" : ""}`
-                  }
+                  className="offcanvas-link d-flex align-items-center gap-3 text-decoration-none rounded-4 p-2 pe-3"
                 >
-                  <i className={`bi ${link.icon} me-2`}></i>
-                  {link.label}
+                  <span className="offcanvas-link-icon d-flex align-items-center justify-content-center flex-shrink-0">
+                    <i className={`bi ${link.icon}`}></i>
+                  </span>
+                  <span className="flex-grow-1 fw-semibold">{link.label}</span>
+                  <i className="bi bi-chevron-right offcanvas-link-arrow"></i>
                 </NavLink>
               </li>
             ))}
           </ul>
-          <a
-            className="cta-btn cta-btn-whatsapp cta-btn-lg w-100 justify-content-center mt-3"
-            href={waLink(CONSULT_MESSAGE)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className="bi bi-whatsapp"></i>
-            <span>Hubungi Saya</span>
-            <i className="bi bi-arrow-right cta-btn-arrow"></i>
-          </a>
+
+          <div className="offcanvas-footer mt-auto pt-4">
+            <p className="app-offcanvas-note small mb-3">Punya ide website? Ceritakan, kita diskusikan gratis.</p>
+            <a
+              className="cta-btn cta-btn-whatsapp cta-btn-lg w-100 justify-content-center"
+              href={waLink(CONSULT_MESSAGE)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i className="bi bi-whatsapp"></i>
+              <span>Hubungi Saya</span>
+              <i className="bi bi-arrow-right cta-btn-arrow"></i>
+            </a>
+          </div>
         </div>
       </div>
     </>
