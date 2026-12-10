@@ -101,8 +101,8 @@ function Pricelist() {
     <div className="pricelist">
       <section className="py-5 reveal" ref={heroRef}>
         <div className="container text-center">
-          <span className="badge rounded-pill bg-body border text-body px-3 py-2 text-uppercase">
-            <i className="bi bi-window-fullscreen icon-gradient me-2"></i>
+          <span className="badge rounded-pill bg-body border text-body px-4 py-2 fs-6 text-uppercase">
+            <i className="bi bi-window-fullscreen icon-gradient fs-4 align-middle me-2"></i>
             {PRICELIST_HERO.eyebrow}
           </span>
           <div className="row justify-content-center">
@@ -113,8 +113,8 @@ function Pricelist() {
           </div>
           <div className="d-flex flex-wrap justify-content-center gap-2">
             {PRICELIST_HERO.highlights.map((h) => (
-              <span key={h.text} className="badge rounded-pill bg-body border text-body fw-semibold px-3 py-2">
-                <i className={`bi ${h.icon} icon-gradient me-2`}></i>
+              <span key={h.text} className="badge rounded-pill bg-body border text-body fw-semibold px-4 py-2 fs-6">
+                <i className={`bi ${h.icon} icon-gradient fs-4 align-middle me-2`}></i>
                 {h.text}
               </span>
             ))}
