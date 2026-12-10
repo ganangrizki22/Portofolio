@@ -14,7 +14,7 @@ function SectionHead({ title, text }) {
     <div className="row justify-content-center mb-4 mb-lg-5">
       <div className="col-lg-7 text-center">
         <h2 className="fw-bold">{title}</h2>
-        {text && <p className="text-secondary mb-0">{text}</p>}
+        {text && <p className="text-body mb-0">{text}</p>}
       </div>
     </div>
   );
@@ -31,8 +31,8 @@ function PlanCard({ category }) {
             <i className={`bi ${category.icon}`}></i>
           </span>
           <h3 className="h5 fw-bold">{category.label}</h3>
-          <p className="text-secondary small">{category.description}</p>
-          <small className="text-secondary fw-semibold">mulai dari</small>
+          <p className="text-body small">{category.description}</p>
+          <small className="text-body fw-semibold">mulai dari</small>
           <p className="fs-2 fw-bold mb-3">{formatRupiah(plan.price)}</p>
           <ul className="list-unstyled border-top pt-3 mb-4 flex-grow-1">
             {plan.features.map((feature) => (
@@ -81,7 +81,7 @@ function Faq() {
             className={`accordion-collapse collapse${index === 0 ? " show" : ""}`}
             data-bs-parent="#faqAccordion"
           >
-            <div className="accordion-body text-secondary">{item.a}</div>
+            <div className="accordion-body text-body">{item.a}</div>
           </div>
         </div>
       ))}
@@ -108,7 +108,7 @@ function Pricelist() {
           <div className="row justify-content-center">
             <div className="col-lg-9 col-xl-8">
               <h1 className="display-5 fw-bold my-4">{PRICELIST_HERO.title}</h1>
-              <p className="lead text-secondary mb-4">{PRICELIST_HERO.text}</p>
+              <p className="lead text-body mb-4">{PRICELIST_HERO.text}</p>
             </div>
           </div>
           <div className="d-flex flex-wrap justify-content-center gap-2">
@@ -126,7 +126,7 @@ function Pricelist() {
         <div className="container">
           <SectionHead
             title="Pilih jenis website Anda"
-            text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Harga belum termasuk domain dan hosting, dan biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
+            text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Hosting sudah termasuk; domain .com / .id dibayar terpisah. Biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
           />
           <div className="row row-cols-1 row-cols-lg-3 g-4">
             {CATEGORIES.map((category) => (
@@ -151,7 +151,7 @@ function Pricelist() {
                       <i className={`bi ${item.icon}`}></i>
                     </span>
                     <h3 className="h6 fw-bold">{item.title}</h3>
-                    <p className="text-secondary small mb-0">{item.text}</p>
+                    <p className="text-body small mb-0">{item.text}</p>
                   </div>
                 </div>
               </div>
@@ -175,7 +175,7 @@ function Pricelist() {
                       <i className={`bi ${step.icon}`}></i>
                     </span>
                     <h3 className="h6 fw-bold">{step.title}</h3>
-                    <p className="text-secondary small mb-0">{step.text}</p>
+                    <p className="text-body small mb-0">{step.text}</p>
                   </div>
                 </div>
               </li>
@@ -199,7 +199,7 @@ function Pricelist() {
         <div className="container">
           <div className="pl-cta card rounded-5 text-center p-4 p-md-5">
             <h2 className="fw-bold">Belum yakin paket mana yang cocok?</h2>
-            <p className="text-secondary mx-auto mb-4">
+            <p className="text-body mx-auto mb-4">
               Ceritakan sedikit tentang bisnis Anda dan apa yang ingin dicapai lewat website. Saya bantu pilihkan
               paket dan fitur yang sesuai.
             </p>
