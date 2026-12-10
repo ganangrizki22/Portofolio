@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import useReveal from "../../hooks/useReveal.js";
 import { waLink } from "../../data/contact.js";
-import { CATEGORIES, FAQ, INCLUDED, PRICELIST_HERO, STEPS } from "../../data/pricelist.js";
+import { CATEGORIES, FAQ, INCLUDED, PRICELIST_HERO, TERMS } from "../../data/pricelist.js";
 
 const formatRupiah = (value) => `Rp${value.toLocaleString("id-ID")}`;
 
@@ -81,7 +81,59 @@ function Faq() {
             className={`accordion-collapse collapse${index === 0 ? " show" : ""}`}
             data-bs-parent="#faqAccordion"
           >
-            <div className="accordion-body text-body">{item.a}</div>
+            <div className="accordion-body text-body">
+              <p className={item.list || item.note ? "mb-2" : "mb-0"}>{item.a}</p>
+              {item.list && (
+                <ul className="list-unstyled mb-2">
+                  {item.list.map((entry) => (
+                    <li key={entry} className="d-flex gap-2 mb-2">
+                      <i className="bi bi-check2 icon-gradient"></i>
+                      <span>{entry}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {item.note && <p className="mb-0">{item.note}</p>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Hanya satu item terbuka: data-bs-parent menutup item lain saat satu dibuka.
+function TermsAccordion() {
+  return (
+    <div className="accordion" id="termsAccordion">
+      {TERMS.map((group, index) => (
+        <div className="accordion-item" key={group.title}>
+          <h3 className="accordion-header">
+            <button
+              className={`accordion-button${index === 0 ? "" : " collapsed"}`}
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target={`#terms-${index}`}
+              aria-expanded={index === 0}
+              aria-controls={`terms-${index}`}
+            >
+              <i className={`bi ${group.icon} icon-gradient fs-5 me-3`}></i>
+              {group.title}
+            </button>
+          </h3>
+          <div
+            id={`terms-${index}`}
+            className={`accordion-collapse collapse${index === 0 ? " show" : ""}`}
+            data-bs-parent="#termsAccordion"
+          >
+            <ul className="accordion-body list-unstyled text-body mb-0">
+              {group.items.map((item) => (
+                <li key={item} className="d-flex gap-2 mb-2">
+                  <i className="bi bi-check2 icon-gradient"></i>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       ))}
@@ -93,7 +145,7 @@ function Pricelist() {
   const heroRef = useReveal();
   const plansRef = useReveal();
   const includedRef = useReveal();
-  const stepsRef = useReveal();
+  const termsRef = useReveal();
   const faqRef = useReveal();
   const ctaRef = useReveal();
 
@@ -126,7 +178,7 @@ function Pricelist() {
         <div className="container">
           <SectionHead
             title="Pilih jenis website Anda"
-            text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Hosting sudah termasuk; domain .com / .id dibayar terpisah. Biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
+            text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Biaya pembuatan dibayar sekali. Domain dan hosting atas nama Anda sendiri dan dibayar langsung ke penyedianya (hosting gratis tersedia untuk website kecil). Biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
           />
           <div className="row row-cols-1 row-cols-lg-3 g-4">
             {CATEGORIES.map((category) => (
@@ -160,27 +212,20 @@ function Pricelist() {
         </div>
       </section>
 
-      <section className="py-5 reveal" ref={stepsRef}>
+      <section className="py-5 reveal" id="syarat" ref={termsRef}>
         <div className="container">
-          <SectionHead title="Bagaimana prosesnya" text="Empat langkah sederhana dari ide sampai website Anda online." />
-          <ol className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0">
-            {STEPS.map((step, index) => (
-              <li className="col" key={step.title}>
-                <div className="card h-100 rounded-4 position-relative">
-                  <div className="card-body p-4">
-                    <span className="position-absolute top-0 end-0 p-3 fs-2 fw-bold text-body-tertiary lh-1">
-                      {index + 1}
-                    </span>
-                    <span className="icon-box mb-3">
-                      <i className={`bi ${step.icon}`}></i>
-                    </span>
-                    <h3 className="h6 fw-bold">{step.title}</h3>
-                    <p className="text-body small mb-0">{step.text}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <SectionHead
+            title="Syarat & ketentuan bertransaksi"
+            text="Dibuat singkat dan jelas agar kita sama-sama paham sebelum pengerjaan dimulai. Detail proyek Anda dituangkan di penawaran."
+          />
+          <div className="row justify-content-center">
+            <div className="col-lg-8">
+              <TermsAccordion />
+            </div>
+          </div>
+          <p className="text-body small text-center mt-4 mb-0">
+            Dengan memulai pengerjaan (membayar uang muka), Anda menyatakan telah membaca dan menyetujui ketentuan ini.
+          </p>
         </div>
       </section>
 

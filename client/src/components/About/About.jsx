@@ -1,4 +1,3 @@
-import { useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile } from "../../services/api.js";
@@ -11,7 +10,6 @@ function About() {
   const { data: profile, loading, error } = useFetch(getProfile, []);
   const revealRef = useReveal();
   const { flipped, setFlipped, pauseProps } = useAutoFlip(2000);
-  const [open, setOpen] = useState(false);
 
   return (
     <section id="about" className="section about-section reveal" ref={revealRef}>
@@ -39,35 +37,6 @@ function About() {
           </p>
         )}
 
-        {profile && (
-          <div className="about-accordion-wrap" data-open={open}>
-            <button
-              type="button"
-              className="about-accordion-trigger"
-              aria-expanded={open}
-              aria-controls="about-accordion-panel"
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span className="about-accordion-icon">
-                <i className="bi bi-person-lines-fill"></i>
-              </span>
-              <span className="about-accordion-label">
-                <span className="about-accordion-title">Informasi tentang saya</span>
-                <span className="about-accordion-hint">
-                  Profil, kontak, pendidikan &amp; bahasa
-                </span>
-              </span>
-              <i className="bi bi-chevron-down about-accordion-chevron"></i>
-            </button>
-            <div
-              id="about-accordion-panel"
-              className="about-accordion-panel"
-              role="region"
-              aria-hidden={!open}
-              {...(open ? {} : { inert: "" })}
-            >
-              <div className="about-accordion-panel-inner">
-                <div className="about-accordion-content">
         {profile && (
           <div className="row align-items-center g-4 my-3">
             {profile.aboutPhoto && (
@@ -179,11 +148,6 @@ function About() {
               )}
             </div>
           )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
