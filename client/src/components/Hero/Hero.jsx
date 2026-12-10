@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
 import { getProfile } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
+import LazyImage from "../LazyImage/LazyImage.jsx";
 import Toast from "../Toast/Toast.jsx";
 import TechText from "../TechText/TechText.jsx";
 
@@ -68,7 +69,7 @@ function Hero() {
     <section id="hero" className="hero position-relative d-flex align-items-center">
       <div className="container text-center text-lg-start">
         <div className="row align-items-center">
-          <div className="col-lg-8 order-2 order-lg-1">
+          <div className="col-lg-7">
             {loading ? (
               <div
                 className="hero-skeleton mx-auto mx-lg-0"
@@ -154,25 +155,6 @@ function Hero() {
             )}
           </div>
 
-          {loading && (
-            <div className="col-lg-4 order-1 order-lg-2 d-flex justify-content-center mb-4 mb-lg-0">
-              <div className="hero-avatar-wrap position-relative d-inline-flex">
-                <Skeleton className="hero-avatar skeleton-circle" />
-              </div>
-            </div>
-          )}
-
-          {!loading && profile?.avatar && (
-            <div className="col-lg-4 order-1 order-lg-2 d-flex justify-content-center mb-4 mb-lg-0">
-              <div className="hero-avatar-wrap position-relative d-inline-flex">
-                <img
-                  src={profile.avatar}
-                  alt={profile.name}
-                  className="hero-avatar position-relative rounded-circle object-fit-cover mx-auto"
-                />
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

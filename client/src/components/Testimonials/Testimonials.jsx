@@ -62,14 +62,14 @@ function Testimonials() {
       ref={revealRef}
     >
       <div className="container">
-        <h2 className="section-title mb-2">Testimoni</h2>
+        <h2 className="section-title mb-2">Kesan dari Rekan</h2>
         <p className="text-body-secondary col-lg-8 px-0 mb-4">
           Rekomendasi asli dari rekan dan atasan yang pernah bekerja langsung
           dengan saya, diambil dari profil LinkedIn saya.
         </p>
 
         {loading && (
-          <div className="row g-4" aria-busy="true" aria-label="Memuat testimoni">
+          <div className="row g-4" aria-busy="true" aria-label="Memuat kesan dari rekan">
             <div className="col-md-6">
               <Skeleton className="skeleton-card" />
             </div>
@@ -78,7 +78,7 @@ function Testimonials() {
             </div>
           </div>
         )}
-        {error && <p className="text-danger">Gagal memuat data testimoni.</p>}
+        {error && <p className="text-danger">Gagal memuat kesan dari rekan.</p>}
 
         <div className="row g-4">
           {testimonials?.map((testimonial, index) => (

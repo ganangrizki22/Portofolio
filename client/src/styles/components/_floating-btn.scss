@@ -46,3 +46,13 @@
 .theme-toggle:hover i {
   transform: rotate(18deg);
 }
+
+// Tombol berupa <a> (WhatsApp) tidak boleh bergaris bawah.
+a.floating-btn {
+  text-decoration: none;
+  color: var(--text-body);
+
+  &:hover {
+    color: var(--text-body);
+  }
+}

@@ -1,7 +1,18 @@
 [
   {
+    "id": 2,
+    "title": "Company Website Indonetwork",
+    "description": "Mengelola dan mengembangkan UI website perusahaan Indonetwork.co.id menggunakan C#, .NET dan integrasi API, memastikan tampilan tetap responsif dan konsisten di seluruh halaman.",
+    "tags": ["C#", ".NET", "API"],
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/indonetwork-home",
+    "demoUrl": "",
+    "repoUrl": "",
+    "company": "Indonetwork.co.id",
+    "internalUrl": "https://www.indonetwork.co.id/"
+  },
+  {
     "id": 1,
-    "title": "Dashboard Admin",
+    "title": "Dashboard Indonetwork",
     "description": "Dashboard admin untuk para member Indonetwork, dibangun dengan Vue.js dan terintegrasi ke REST API lewat axios untuk menampilkan dan mengelola data member secara real-time.",
     "tags": ["Vue.js", "Axios", "REST API"],
     "image": "",
@@ -10,18 +21,8 @@
     "company": "Indonetwork.co.id"
   },
   {
-    "id": 2,
-    "title": "Company Website Indonetwork",
-    "description": "Mengelola dan mengembangkan UI website perusahaan Indonetwork.co.id menggunakan C#, .NET dan integrasi API, memastikan tampilan tetap responsif dan konsisten di seluruh halaman.",
-    "tags": ["C#", ".NET", "API"],
-    "image": "",
-    "demoUrl": "",
-    "repoUrl": "",
-    "company": "Indonetwork.co.id"
-  },
-  {
     "id": 3,
-    "title": "Tema Personal Website Member",
+    "title": "Tema Personal Website Member Indonetwork",
     "description": "Merancang dan mengelola tema Personal Website untuk member premium Indonetwork, dibangun dengan C#, .NET dan API sehingga tiap member bisa punya halaman profil sendiri yang bisa dikustomisasi.",
     "tags": ["C#", ".NET", "API"],
     "image": "",
@@ -35,10 +36,19 @@
     "description": "Dasbor kasir untuk Ovelia Lounge: login dengan kata sandi, pesanan hari ini muncul otomatis dengan bunyi notifikasi saat pesanan baru dibayar, lalu diproses lewat alur Baru, Diproses, Siap diantar, dan Selesai. Dilengkapi ringkasan pendapatan, penanda \"N pesanan baru masuk\", reset harian pukul 00:00 (data tetap tersimpan), tema terang/gelap, dan responsif sampai layar ponsel.",
     "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
     "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Web Audio", "Vercel"],
-    "image": "/assets/projects/ovelia-lounge-admin-app.webp",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-lounge-admin",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-lounge-admin.vercel.app/"
+    "snapshots": [
+      { "id": "portfolio/ovelia-lounge-admin/login-desktop", "device": "desktop", "caption": "Halaman masuk kasir", "v": 1796879321 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-kosong-desktop", "device": "desktop", "caption": "Dasbor saat belum ada pesanan", "v": 1796879323 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-masuk-desktop", "device": "desktop", "caption": "Pesanan baru masuk dan siap diproses", "v": 1796879325 },
+      { "id": "portfolio/ovelia-lounge-admin/login-tablet", "device": "tablet", "caption": "Halaman masuk kasir di tablet", "v": 1796879322 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-kosong-tablet", "device": "tablet", "caption": "Dasbor kosong di tablet", "v": 1796879324 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-baru-tablet", "device": "tablet", "caption": "Tab Baru: pesanan yang baru dibayar", "v": 1796879322 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-diproses-tablet", "device": "tablet", "caption": "Tab Diproses: pesanan yang sedang dibuat", "v": 1796879323 },
+      { "id": "portfolio/ovelia-lounge-admin/pesanan-siap-tablet", "device": "tablet", "caption": "Tab Siap diantar: menunggu diantar ke meja", "v": 1796879326 }
+    ]
   },
   {
     "id": 9,
@@ -46,7 +56,7 @@
     "description": "Sistem pemesanan makanan dan minuman lewat QR meja: pelanggan scan barcode, memesan tanpa akun, lalu membayar dengan QRIS atau Virtual Account (Midtrans) dan mengikuti status pesanan sampai diantar. Dilengkapi dasbor kasir dengan bunyi notifikasi pesanan masuk, alur Baru sampai Selesai, dan tema terang/gelap.",
     "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
     "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Midtrans", "Cloudinary", "jsPDF", "Vercel"],
-    "image": "/assets/projects/ovelia-lounge-app.webp",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-lounge",
     "demoUrl": "",
     "repoUrl": "",
     "internalUrl": "https://ovelia-lounge.vercel.app/meja/1-49575bae52b7"
@@ -57,7 +67,7 @@
     "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel.",
     "tags": ["React", "TypeScript", "Vite", "Next.js"],
     "secondtags": ["Neon PostgreSQL", "REST API", "Vercel"],
-    "image": "/assets/projects/ovelia-toys-app.webp",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-toys",
     "demoUrl": "",
     "repoUrl": "",
     "internalUrl": "https://ovelia-toys.vercel.app"
@@ -68,7 +78,7 @@
     "description": "Platform e-commerce full-stack untuk busana muslim & perlengkapan ibadah: autentikasi akun dengan verifikasi email, wishlist dan keranjang belanja tersimpan per akun, checkout terintegrasi Midtrans (Virtual Account & QRIS), serta ongkos kirim real-time lewat RajaOngkir.",
     "tags": ["React", "Node.js", "Express", "PostgreSQL"],
     "secondtags": ["Midtrans", "Rajaongkir", "SMTP", "Fonnte"],
-    "image": "/assets/projects/ovelia-app.jpg",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-store",
     "demoUrl": "",
     "repoUrl": "",
     "internalUrl": "https://ovelia.my.id"
@@ -79,9 +89,31 @@
     "description": "Dashboard admin untuk toko online Ovelia: kelola produk (tambah, edit, hapus, sortir, filter kategori, dan unggah gambar ke Cloudinary), proses pesanan sampai resi pengiriman, serta notifikasi pesanan real-time lewat Web Push. Sidebar bisa diciutkan, mendukung tema gelap dan terang, dan responsif sampai layar ponsel.",
     "tags": ["React", "Vite", "SCSS", "Bootstrap"],
     "secondtags": ["Node.js", "Express", "PostgreSQL", "Cloudinary", "Web Push", "Vercel"],
-    "image": "/assets/projects/ovelia-admin-login.webp",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-admin",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-admin.vercel.app"
+    "snapshots": [
+      { "id": "portfolio/ovelia-admin/login-desktop", "device": "desktop", "caption": "Halaman masuk dashboard admin", "v": 1796879302 },
+      { "id": "portfolio/ovelia-admin/pesanan-desktop", "device": "desktop", "caption": "Kelola pesanan: tandai dikemas atau batalkan", "v": 1796879308 },
+      { "id": "portfolio/ovelia-admin/pesanan-dikemas-desktop", "device": "desktop", "caption": "Pesanan dikemas: isi nomor resi dan kurir", "v": 1796879309 },
+      { "id": "portfolio/ovelia-admin/produk-desktop", "device": "desktop", "caption": "Daftar produk dengan filter dan sortir", "v": 1796879313 },
+      { "id": "portfolio/ovelia-admin/tambah-produk-desktop", "device": "desktop", "caption": "Formulir tambah produk", "v": 1796879317 },
+      { "id": "portfolio/ovelia-admin/login-tablet", "device": "tablet", "caption": "Halaman masuk di tablet", "v": 1796881691 },
+      { "id": "portfolio/ovelia-admin/pesanan-tablet", "device": "tablet", "caption": "Pesanan di layar tablet", "v": 1796881705 },
+      { "id": "portfolio/ovelia-admin/menu-samping-tablet", "device": "tablet", "caption": "Menu samping yang bisa dibuka-tutup", "v": 1796881693 },
+      { "id": "portfolio/ovelia-admin/pesanan-sidebar-ringkas-tablet", "device": "tablet", "caption": "Sidebar diciutkan jadi ikon", "v": 1796881704 },
+      { "id": "portfolio/ovelia-admin/produk-tablet", "device": "tablet", "caption": "Kelola produk di tablet", "v": 1796881711 },
+      { "id": "portfolio/ovelia-admin/produk-sidebar-ringkas-tablet", "device": "tablet", "caption": "Daftar produk dengan sidebar ringkas", "v": 1796879315 },
+      { "id": "portfolio/ovelia-admin/pencarian-kosong-tablet", "device": "tablet", "caption": "Tampilan saat pencarian tidak ditemukan", "v": 1796881697 },
+      { "id": "portfolio/ovelia-admin/tambah-produk-tablet", "device": "tablet", "caption": "Formulir tambah produk", "v": 1796881715 },
+      { "id": "portfolio/ovelia-admin/tambah-produk-tablet-2", "device": "tablet", "caption": "Formulir tambah produk (tablet kecil)", "v": 1796881714 },
+      { "id": "portfolio/ovelia-admin/login-mobile", "device": "mobile", "caption": "Halaman masuk di ponsel", "v": 1796881690 },
+      { "id": "portfolio/ovelia-admin/pesanan-mobile", "device": "mobile", "caption": "Kelola pesanan di ponsel", "v": 1796879310 },
+      { "id": "portfolio/ovelia-admin/pesanan-dikemas-mobile", "device": "mobile", "caption": "Pesanan dikemas: isi nomor resi", "v": 1796879309 },
+      { "id": "portfolio/ovelia-admin/menu-mobile", "device": "mobile", "caption": "Menu navigasi di ponsel", "v": 1796879304 },
+      { "id": "portfolio/ovelia-admin/produk-mobile", "device": "mobile", "caption": "Daftar produk di ponsel", "v": 1796879314 },
+      { "id": "portfolio/ovelia-admin/pencarian-kosong-mobile", "device": "mobile", "caption": "Pencarian produk tidak ditemukan", "v": 1796879306 },
+      { "id": "portfolio/ovelia-admin/tambah-produk-mobile", "device": "mobile", "caption": "Formulir tambah produk di ponsel", "v": 1796879318 }
+    ]
   }
 ]

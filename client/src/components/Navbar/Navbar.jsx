@@ -1,54 +1,40 @@
+import { Link, NavLink } from "react-router-dom";
 import useFetch from "../../hooks/useFetch.js";
-import useActiveSection from "../../hooks/useActiveSection.js";
 import { getProfile } from "../../services/api.js";
+import { waLink } from "../../data/contact.js";
+import LazyImage from "../LazyImage/LazyImage.jsx";
 
+// Dua halaman: portofolio dan jasa pembuatan website (pricelist).
 const navLinks = [
-  { href: "#about", label: "Tentang", icon: "bi-person-fill" },
-  { href: "#experience", label: "Pengalaman", icon: "bi-briefcase-fill" },
-  { href: "#testimonials", label: "Testimoni", icon: "bi-chat-quote-fill" },
-  { href: "#skills", label: "Skill", icon: "bi-tools" },
-  { href: "#projects", label: "Proyek", icon: "bi-kanban-fill" },
-  { href: "#contact", label: "Kontak", icon: "bi-envelope-fill" },
+  { to: "/", label: "Portfolio", icon: "bi-kanban-fill", end: true },
+  { to: "/pricelist", label: "Jasa & Harga", icon: "bi-tags-fill" },
 ];
 
-const sectionIds = navLinks.map((link) => link.href.slice(1));
+const CONSULT_MESSAGE = "Halo Ganang, saya ingin berkonsultasi soal pembuatan website.";
 
-// Bootstrap memanggil preventDefault() pada <a data-bs-dismiss>, sehingga
-// tautan "#section" di dalam offcanvas tidak pernah melompat ke tujuannya
-// (dan panel kadang tidak menutup). Jadi penutupan dan scroll ditangani
-// manual: tutup panel dulu, lalu scroll setelah panel benar-benar tertutup
-// (saat itu kunci scroll body dari offcanvas sudah dilepas).
-function goToSection(event, href) {
-  event.preventDefault();
+// Tutup panel menu (offcanvas) lewat tombol "Tutup" bawaannya (ditangani
+// Bootstrap dari bootstrap.bundle di main.jsx), lalu biarkan router yang
+// berpindah halaman.
+function closeMenu() {
   const panel = document.getElementById("mainNav");
-  const scrollToTarget = () => {
-    document.querySelector(href)?.scrollIntoView();
-    window.history.replaceState(null, "", href);
-  };
-
-  // Tutup lewat tombol "Tutup" bawaan panel (ditangani Bootstrap dari
-  // bootstrap.bundle di main.jsx). Sengaja tidak memakai `import { Offcanvas }`
-  // karena itu salinan modul terpisah dengan registri instance sendiri.
-  const closeButton = panel?.querySelector('[data-bs-dismiss="offcanvas"]');
-  if (!closeButton || !panel.classList.contains("show")) {
-    scrollToTarget();
-    return;
-  }
-  panel.addEventListener("hidden.bs.offcanvas", scrollToTarget, { once: true });
-  closeButton.click();
+  if (!panel?.classList.contains("show")) return;
+  panel.querySelector('[data-bs-dismiss="offcanvas"]')?.click();
 }
+
+const linkClass = ({ isActive }) =>
+  `position-relative d-flex align-items-center text-decoration-none fw-medium${isActive ? " active" : ""}`;
 
 function Navbar() {
   const { data: profile } = useFetch(getProfile, []);
-  const activeId = useActiveSection(sectionIds);
 
   return (
     <>
       <header className="app-navbar fixed-top py-3">
-        <div className="container d-flex align-items-center justify-content-between">
-          <a className="navbar-brand d-flex align-items-center" href="#hero">
+        <div className="container d-flex align-items-center justify-content-between gap-3">
+          <Link className="navbar-brand d-flex align-items-center" to="/" aria-label="Ke halaman portfolio">
             {profile?.avatar ? (
-              <img
+              <LazyImage
+                eager
                 src={profile.avatar}
                 alt={profile.name || "Portofolio"}
                 className="navbar-avatar rounded-circle object-fit-cover border border-2"
@@ -56,28 +42,32 @@ function Navbar() {
             ) : (
               <span className="fw-bold">{profile?.name || "Portofolio"}</span>
             )}
-          </a>
+          </Link>
 
-          <ul className="app-navbar-links d-none d-xl-flex align-items-center gap-4 list-unstyled mb-0">
-            {navLinks.map((link) => {
-              const isActive = activeId === link.href.slice(1);
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className={`position-relative d-flex align-items-center text-decoration-none fw-medium${isActive ? " active" : ""}`}
-                    aria-current={isActive ? "true" : undefined}
-                  >
+          <nav className="d-none d-md-flex align-items-center gap-4 ms-auto" aria-label="Menu utama">
+            <ul className="app-navbar-links d-flex align-items-center gap-4 list-unstyled mb-0">
+              {navLinks.map((link) => (
+                <li key={link.to}>
+                  <NavLink to={link.to} end={link.end} className={linkClass}>
                     <i className={`bi ${link.icon} me-2`}></i>
                     {link.label}
-                  </a>
+                  </NavLink>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+            <a
+              className="btn btn-light btn-sm app-navbar-cta"
+              href={waLink(CONSULT_MESSAGE)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <i className="bi bi-whatsapp me-2"></i>
+              Konsultasi
+            </a>
+          </nav>
 
           <button
-            className="navbar-menu-toggle d-xl-none d-flex align-items-center justify-content-center rounded-circle border-0 fs-4"
+            className="navbar-menu-toggle d-md-none d-flex align-items-center justify-content-center rounded-circle border-0 fs-4"
             type="button"
             data-bs-toggle="offcanvas"
             data-bs-target="#mainNav"
@@ -108,23 +98,31 @@ function Navbar() {
         </div>
         <div className="offcanvas-body">
           <ul className="offcanvas-nav d-flex flex-column gap-1 list-unstyled">
-            {navLinks.map((link) => {
-              const isActive = activeId === link.href.slice(1);
-              return (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => goToSection(e, link.href)}
-                    className={`d-flex align-items-center py-3 text-decoration-none fw-medium border-bottom${isActive ? " active" : ""}`}
-                    aria-current={isActive ? "true" : undefined}
-                  >
-                    <i className={`bi ${link.icon} me-2`}></i>
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.end}
+                  onClick={closeMenu}
+                  className={({ isActive }) =>
+                    `d-flex align-items-center py-3 text-decoration-none fw-medium border-bottom${isActive ? " active" : ""}`
+                  }
+                >
+                  <i className={`bi ${link.icon} me-2`}></i>
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
+          <a
+            className="btn btn-light w-100 mt-3"
+            href={waLink(CONSULT_MESSAGE)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i className="bi bi-whatsapp me-2"></i>
+            Konsultasi via WhatsApp
+          </a>
         </div>
       </div>
     </>
