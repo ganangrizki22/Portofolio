@@ -23,6 +23,7 @@ export const CATEGORIES = [
   {
     key: "company",
     label: "Company Profile",
+    cta: "Konsultasi Company Profile",
     icon: "bi-building",
     description:
       "Perkenalkan bisnis, layanan, dan portfolio Anda lewat website yang profesional dan mudah ditemukan calon pelanggan.",
@@ -47,12 +48,14 @@ export const CATEGORIES = [
   {
     key: "store",
     label: "Toko Online",
+    cta: "Konsultasi Toko Online",
     icon: "bi-bag-heart",
     description:
       "Tampilkan produk dan terima pesanan lewat toko online milik Anda sendiri, lengkap dengan dashboard untuk mengelolanya.",
     plans: [
       {
         name: "Toko Online Basic",
+        tab: "Basic",
         price: 2000000,
         features: [
           "Katalog hingga 30 produk dengan kategori",
@@ -66,11 +69,31 @@ export const CATEGORIES = [
           "Garansi perbaikan bug 14 hari setelah serah terima",
         ],
       },
+      {
+        name: "Toko Online Lengkap",
+        tab: "Lengkap",
+        price: 4000000,
+        features: [
+          "Katalog hingga 100 produk dengan kategori",
+          "Pencarian produk dan keranjang belanja",
+          "Akun pembeli (daftar, masuk, riwayat pesanan)",
+          "Ongkos kirim otomatis lewat RajaOngkir",
+          "Pembayaran online lewat Midtrans (QRIS, transfer, e-wallet)",
+          "Email konfirmasi pesanan otomatis",
+          "Panel admin untuk kelola produk dan pesanan",
+          "Integrasi memakai akun RajaOngkir dan Midtrans milik Anda",
+          "2x revisi desain",
+          "Setup & online di akun hosting milik Anda",
+          "Serah terima kode, akun, dan panduan penggunaan",
+          "Garansi perbaikan bug 14 hari setelah serah terima",
+        ],
+      },
     ],
   },
   {
     key: "webapp",
     label: "Web App & Dashboard",
+    cta: "Konsultasi Web App",
     icon: "bi-window-sidebar",
     description:
       "Dashboard admin dan sistem berbasis web untuk membantu operasional bisnis Anda berjalan lebih rapi.",
@@ -93,6 +116,99 @@ export const CATEGORIES = [
     ],
   },
 ];
+
+// Biaya pihak ketiga: dibayar klien langsung ke penyedia (bukan ke saya).
+// Angka sengaja berupa perkiraan; harga resmi bisa berubah, jadi cek di penyedianya.
+export const THIRD_PARTY = {
+  eyebrow: "Hal yang harus diketahui sebelum bertransaksi",
+  title: "Biaya di luar paket, tanpa kejutan",
+  text: "Biaya pembuatan website dibayar ke saya sekali. Beberapa layanan pendukung dibayar langsung ke penyedianya atas nama Anda, tanpa selisih harga atau keuntungan untuk saya. Perkiraannya saya tulis di penawaran sebelum Anda memutuskan.",
+  toMe: {
+    label: "Dibayar ke saya",
+    price: "Sekali bayar",
+    text: "Biaya pembuatan sesuai paket yang Anda pilih.",
+    points: ["Desain dan pengembangan website", "Setup online di akun milik Anda", "Serah terima dan panduan penggunaan", "Garansi bug 14 hari"],
+  },
+  toProvider: {
+    label: "Dibayar ke penyedia",
+    price: "Sesuai layanan",
+    text: "Layanan pendukung yang dipakai website Anda.",
+    points: ["Domain (tahunan)", "Hosting, database, dan gambar sesuai kebutuhan", "Ongkir, pembayaran online, dan email (paket Lengkap)", "Atas nama Anda, tanpa tambahan biaya dari saya"],
+  },
+  note: "Angka di atas hanya perkiraan. Tarif resmi ditentukan penyedia dan bisa berubah.",
+  items: [
+    {
+      icon: "bi-globe2",
+      title: "Domain",
+      purpose: "Alamat website Anda, misalnya namabisnis.com.",
+      price: "Rp150–300 rb",
+      unit: "/ tahun",
+      detail: "Dibayar sekali tiap tahun, bisa diperpanjang kapan saja.",
+      tag: "Selalu ada",
+      needs: ["Company Profile", "Toko Online", "Web App"],
+    },
+    {
+      icon: "bi-hdd-network",
+      title: "Hosting",
+      purpose: "Tempat website 'tinggal' agar bisa dibuka siapa saja.",
+      price: "Gratis",
+      unit: "untuk website kecil",
+      detail: "Jika pengunjung ramai, paket berbayar umumnya mulai puluhan ribu rupiah per bulan.",
+      tag: "Selalu ada",
+      needs: ["Company Profile", "Toko Online", "Web App"],
+    },
+    {
+      icon: "bi-database",
+      title: "Database",
+      purpose: "Menyimpan data produk, akun, dan transaksi.",
+      price: "Gratis",
+      unit: "untuk data kecil",
+      detail: "Berbayar jika datanya besar atau Anda butuh layanan yang lebih stabil.",
+      tag: "Sesuai fitur",
+      needs: ["Toko Online", "Web App"],
+    },
+    {
+      icon: "bi-images",
+      title: "Penyimpanan gambar",
+      purpose: "Menyimpan dan mempercepat tampilan foto produk.",
+      price: "Gratis",
+      unit: "untuk kebutuhan awal",
+      detail: "Berbayar jika jumlah foto dan pengunjung sangat banyak.",
+      tag: "Sesuai fitur",
+      needs: ["Toko Online"],
+    },
+    {
+      icon: "bi-truck",
+      title: "Ongkos kirim",
+      purpose: "Menghitung ongkir otomatis saat pembeli checkout (RajaOngkir).",
+      price: "Sesuai paket API",
+      unit: "dari penyedia",
+      detail: "Tersedia paket awal yang terbatas. Berbayar jika permintaan cek ongkir banyak. Cek tarif terbaru di penyedia.",
+      tag: "Paket Lengkap",
+      needs: ["Toko Online Lengkap"],
+    },
+    {
+      icon: "bi-envelope-paper",
+      title: "Email pesanan",
+      purpose: "Mengirim email otomatis, misalnya konfirmasi pesanan.",
+      price: "Gratis",
+      unit: "untuk volume kecil",
+      detail: "Berbayar jika email yang dikirim sangat banyak.",
+      tag: "Sesuai fitur",
+      needs: ["Toko Online Lengkap", "Web App"],
+    },
+    {
+      icon: "bi-credit-card-2-front",
+      title: "Pembayaran online",
+      purpose: "Terima pembayaran otomatis (QRIS, transfer, e-wallet).",
+      price: "Per transaksi",
+      unit: "sesuai tarif penyedia",
+      detail: "Pemasangannya termasuk di paket Toko Online Lengkap. Biaya per transaksi dipotong langsung oleh penyedia.",
+      tag: "Paket Lengkap",
+      needs: ["Toko Online Lengkap"],
+    },
+  ],
+};
 
 export const INCLUDED = [
   { icon: "bi-phone", title: "Responsif", text: "Tampil rapi di ponsel, tablet, dan desktop." },

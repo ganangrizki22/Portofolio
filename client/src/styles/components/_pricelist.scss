@@ -71,6 +71,100 @@
   }
 }
 
+// Segmented control pilihan paket: thumb bergeser mulus ke tombol aktif.
+.plan-switch {
+  --plan-pad: 4px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--plan-count), 1fr);
+  padding: var(--plan-pad);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--ink-soft);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--plan-pad) auto var(--plan-pad) var(--plan-pad);
+    width: calc((100% - var(--plan-pad) * 2) / var(--plan-count));
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transform: translateX(calc(var(--plan-index) * 100%));
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.plan-switch-btn {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+
+  &:hover,
+  &.is-active {
+    color: var(--text-body);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-body);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-switch::before {
+    transition: none;
+  }
+}
+
+// Slider biaya pihak ketiga: scroll-snap horizontal, 1 / 2 / 3 kartu per layar.
+.cost-slider {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0.25rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-body);
+    outline-offset: 2px;
+    border-radius: 1rem;
+  }
+}
+
+.cost-slide {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+
+  @media (min-width: 768px) {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+
+  @media (min-width: 992px) {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+.cost-slider-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hover-lift {
     transition: none;
