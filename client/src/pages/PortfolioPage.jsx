@@ -10,7 +10,11 @@ import usePageTitle from "../hooks/usePageTitle.js";
 
 // Halaman utama (/): portofolio.
 function PortfolioPage() {
-  usePageTitle("Ganang Rizki Haryadi — Website Developer", "/");
+  usePageTitle(
+    "Ganang Rizki Haryadi — Website Developer",
+    "Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif dengan React, Vue.js, dan Node.js.",
+    "/",
+  );
   return (
     <>
       <Hero />
