@@ -5,8 +5,7 @@
 //
 // PENTING: harga & isi paket di bawah masih CONTOH (template awal).
 // Ganti dengan harga dan ruang lingkup asli sebelum dipublikasikan.
-//   price: angka rupiah, atau null untuk "Penawaran sesuai kebutuhan".
-//   popular: true untuk menyorot satu paket per kategori.
+//   price: angka rupiah.
 // =========================================
 
 export const PRICELIST_HERO = {
@@ -25,48 +24,19 @@ export const CATEGORIES = [
     key: "company",
     label: "Company Profile",
     icon: "bi-building",
-    title: "Paket Website Company Profile",
     description:
       "Perkenalkan bisnis, layanan, dan portfolio Anda lewat website yang profesional dan mudah ditemukan calon pelanggan.",
     plans: [
       {
-        name: "Landing Page",
+        name: "Company Profile Basic",
         price: 1500000,
-        priceNote: "sekali bayar",
-        description: "Satu halaman fokus untuk memperkenalkan bisnis dan mengarahkan pengunjung menghubungi Anda.",
         features: [
-          "1 halaman panjang (hero, layanan, kontak)",
-          "Desain responsif desktop & mobile",
-          "Tombol WhatsApp dan peta lokasi",
-          "Pengaturan SEO dasar",
-          "Integrasi media sosial",
-        ],
-      },
-      {
-        name: "Company Profile",
-        price: 3000000,
-        priceNote: "sekali bayar",
-        popular: true,
-        description: "Website multi-halaman lengkap: tentang, layanan, portfolio, dan formulir kontak.",
-        features: [
-          "Hingga 8 halaman",
-          "Galeri portfolio / proyek",
-          "Formulir kontak",
-          "SEO dasar dan Google Search Console",
-          "Animasi halus dan performa cepat",
-          "Integrasi media sosial dan WhatsApp",
-        ],
-      },
-      {
-        name: "Business",
-        price: null,
-        description: "Untuk perusahaan dengan struktur halaman lebih kompleks atau fitur khusus.",
-        features: [
-          "Jumlah halaman sesuai kebutuhan",
-          "Katalog produk dengan filter dan pencarian",
-          "Panel admin untuk kelola konten",
-          "Integrasi API / sistem yang sudah ada",
-          "Desain khusus sesuai identitas brand",
+          "Hingga 5 halaman (Beranda, Tentang, Layanan, Galeri, Kontak)",
+          "Desain responsif ponsel, tablet, dan desktop",
+          "Formulir kontak dan tombol WhatsApp",
+          "Peta lokasi dan tautan media sosial",
+          "SEO dasar (judul, deskripsi, sitemap)",
+          "2x revisi desain",
         ],
       },
     ],
@@ -75,47 +45,19 @@ export const CATEGORIES = [
     key: "store",
     label: "Toko Online",
     icon: "bi-bag-heart",
-    title: "Paket Website Toko Online",
     description:
       "Tampilkan produk dan terima pesanan lewat toko online milik Anda sendiri, lengkap dengan dashboard untuk mengelolanya.",
     plans: [
       {
-        name: "Katalog + WhatsApp",
-        price: 4500000,
-        priceNote: "sekali bayar",
-        description: "Katalog produk yang rapi, pembeli memesan lewat WhatsApp.",
+        name: "Toko Online Basic",
+        price: 1500000,
         features: [
-          "Katalog produk dengan kategori dan pencarian",
+          "Katalog hingga 30 produk dengan kategori",
+          "Pencarian produk",
           "Keranjang belanja",
-          "Checkout via WhatsApp",
-          "Dashboard kelola produk dan stok",
-          "Desain responsif",
-        ],
-      },
-      {
-        name: "Toko Online Lengkap",
-        price: 8500000,
-        priceNote: "sekali bayar",
-        popular: true,
-        description: "Toko online penuh dengan pembayaran otomatis dan ongkos kirim real-time.",
-        features: [
-          "Akun pelanggan dengan verifikasi email",
-          "Wishlist dan keranjang tersimpan per akun",
-          "Pembayaran otomatis (Virtual Account & QRIS)",
-          "Ongkos kirim real-time",
-          "Dashboard admin: produk, pesanan, nomor resi",
-          "Notifikasi pesanan real-time",
-        ],
-      },
-      {
-        name: "Toko Custom",
-        price: null,
-        description: "Untuk kebutuhan khusus seperti multi-gudang, marketplace, atau integrasi sistem lain.",
-        features: [
-          "Alur pesanan sesuai proses bisnis Anda",
-          "Integrasi payment gateway dan kurir pilihan",
-          "Laporan penjualan",
-          "Hak akses beberapa admin",
+          "Checkout lewat WhatsApp",
+          "Panel admin untuk kelola produk",
+          "2x revisi desain",
         ],
       },
     ],
@@ -124,46 +66,19 @@ export const CATEGORIES = [
     key: "webapp",
     label: "Web App & Dashboard",
     icon: "bi-window-sidebar",
-    title: "Paket Aplikasi Web & Dashboard",
     description:
       "Dashboard admin dan sistem berbasis web untuk membantu operasional bisnis Anda berjalan lebih rapi.",
     plans: [
       {
-        name: "Dashboard Admin",
-        price: 6000000,
-        priceNote: "mulai dari",
-        description: "Dashboard untuk melihat dan mengelola data bisnis Anda.",
+        name: "Web App Basic",
+        price: 1500000,
         features: [
-          "Login dan hak akses admin",
-          "Tabel data dengan pencarian, filter, dan sortir",
-          "Integrasi REST API",
-          "Tema terang dan gelap",
+          "Login admin",
+          "1 modul data (tambah, ubah, hapus)",
+          "Tabel dengan pencarian, filter, dan urutan",
+          "Ringkasan angka sederhana",
           "Responsif sampai layar ponsel",
-        ],
-      },
-      {
-        name: "Sistem Pemesanan",
-        price: 9500000,
-        priceNote: "mulai dari",
-        popular: true,
-        description: "Pelanggan memesan lewat QR atau website, kasir memproses lewat dashboard.",
-        features: [
-          "Pesan lewat QR meja tanpa akun",
-          "Pembayaran QRIS / Virtual Account",
-          "Dashboard kasir dengan bunyi notifikasi",
-          "Alur status pesanan sampai selesai",
-          "Ringkasan pendapatan harian",
-        ],
-      },
-      {
-        name: "Aplikasi Custom",
-        price: null,
-        description: "Aplikasi web sesuai alur kerja unik bisnis Anda, dari nol.",
-        features: [
-          "Analisis kebutuhan dan rancangan alur",
-          "Backend, database, dan API khusus",
-          "Integrasi layanan pihak ketiga",
-          "Dokumentasi dan serah terima",
+          "2x revisi desain",
         ],
       },
     ],

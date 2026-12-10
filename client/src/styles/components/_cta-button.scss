@@ -1,0 +1,118 @@
+// =========================================
+// TOMBOL CTA ala SaaS (.cta-btn): pill bergradien dengan glow, kilau yang
+// menyapu, dan panah yang bergeser saat hover. Warna lewat modifier:
+//   .cta-btn-whatsapp (hijau WhatsApp)  .cta-btn-brand (ungu muda -> biru)
+// Lebar penuh: tambah utility Bootstrap `w-100 justify-content-center`.
+// =========================================
+.cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: var(--cta-bg);
+  box-shadow:
+    0 6px 18px rgba(var(--cta-glow), 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+  animation: ctaGlow 2.8s ease-in-out infinite;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+
+  // Kilau diagonal
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    animation: ctaShine 3.6s ease-in-out infinite;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 28px rgba(var(--cta-glow), 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    filter: brightness(1.06);
+
+    &::before {
+      left: 130%;
+    }
+
+    .cta-btn-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  i,
+  span {
+    position: relative;
+  }
+
+  .cta-btn-arrow {
+    font-size: 0.85rem;
+    transition: transform 0.25s ease;
+  }
+}
+
+.cta-btn-whatsapp {
+  --cta-bg: linear-gradient(135deg, #128c7e 0%, #25d366 55%, #5af08f 100%);
+  --cta-glow: 37, 211, 102;
+}
+
+.cta-btn-brand {
+  --cta-bg: linear-gradient(135deg, #8b5cf6 0%, #60a5fa 60%, #38bdf8 100%);
+  --cta-glow: 99, 140, 246;
+}
+
+.cta-btn-lg {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+}
+
+// Kilau menyapu berkala + glow berdenyut halus.
+@keyframes ctaShine {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes ctaGlow {
+  50% {
+    box-shadow:
+      0 8px 26px rgba(var(--cta-glow), 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn,
+  .cta-btn::before,
+  .cta-btn-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -24,7 +24,4 @@ export const getProjects = () => api.get("/projects").then((res) => res.data.dat
 export const sendContactMessage = (payload) =>
   api.post("/contact", payload).then((res) => res.data);
 
-export const getSpotifyNowPlaying = () =>
-  api.get("/spotify/now-playing").then((res) => res.data.data);
-
 export default api;

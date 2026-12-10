@@ -68,6 +68,19 @@
         ]
       }
     </script>
+    <!-- Terapkan tema sebelum halaman digambar (mencegah kilatan tema salah):
+         pilihan manual > tema sistem > gelap. Logika yang sama ada di ThemeToggle. -->
+    <script>
+      (function () {
+        var theme = "dark";
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          if (stored === "light" || stored === "dark") theme = stored;
+          else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

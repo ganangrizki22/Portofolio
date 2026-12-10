@@ -56,13 +56,14 @@ function Navbar() {
               ))}
             </ul>
             <a
-              className="btn btn-light btn-sm app-navbar-cta"
+              className="cta-btn cta-btn-whatsapp"
               href={waLink(CONSULT_MESSAGE)}
               target="_blank"
               rel="noreferrer"
             >
-              <i className="bi bi-whatsapp me-2"></i>
-              Konsultasi
+              <i className="bi bi-whatsapp"></i>
+              <span>Hubungi Saya</span>
+              <i className="bi bi-arrow-right cta-btn-arrow"></i>
             </a>
           </nav>
 
@@ -115,13 +116,14 @@ function Navbar() {
             ))}
           </ul>
           <a
-            className="btn btn-light w-100 mt-3"
+            className="cta-btn cta-btn-whatsapp cta-btn-lg w-100 justify-content-center mt-3"
             href={waLink(CONSULT_MESSAGE)}
             target="_blank"
             rel="noreferrer"
           >
-            <i className="bi bi-whatsapp me-2"></i>
-            Konsultasi via WhatsApp
+            <i className="bi bi-whatsapp"></i>
+            <span>Hubungi Saya</span>
+            <i className="bi bi-arrow-right cta-btn-arrow"></i>
           </a>
         </div>
       </div>

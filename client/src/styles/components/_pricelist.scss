@@ -1,505 +1,82 @@
 // =========================================
-// HALAMAN PRICELIST (/pricelist) -- lihat components/Pricelist/Pricelist.jsx
-// Semua warna memakai variabel tema (--surface, --text-body, dst.), jadi
-// otomatis mengikuti mode terang/gelap.
+// HALAMAN PRICELIST (/pricelist)
+// Layout memakai grid & utility Bootstrap langsung di JSX; file ini hanya
+// berisi gaya yang tidak tersedia di Bootstrap (tema, gradien, hover).
 // =========================================
 
-$pl-glow: linear-gradient(135deg, #c084fc, #f472b6, #38bdf8);
-$pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
 .pricelist {
-  padding-top: 6.5rem; // ruang untuk navbar fixed
-  color: var(--text-body);
+  padding-top: 5rem; // ruang untuk navbar fixed
   overflow-x: clip;
-}
 
-.pl-section {
-  padding: 3.5rem 0;
+  // Komponen Bootstrap ikut tema terang/gelap situs.
+  --bs-body-bg: var(--surface);
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--border-subtle);
+  --bs-tertiary-color: var(--ink-faint);
 
-  &-last {
-    padding-bottom: 5rem;
+  .accordion {
+    --bs-accordion-bg: var(--surface);
+    --bs-accordion-color: var(--text-body);
+    --bs-accordion-border-color: var(--border-subtle);
+    --bs-accordion-btn-color: var(--text-body);
+    --bs-accordion-btn-bg: var(--surface);
+    --bs-accordion-active-color: var(--text-body);
+    --bs-accordion-active-bg: var(--surface);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem var(--ink-soft);
+    --bs-accordion-border-radius: 1rem;
+    --bs-accordion-inner-border-radius: calc(1rem - 1px);
   }
 }
 
-// --- Hero ---
-.pl-hero {
-  padding: 2.5rem 0 1.5rem;
+// Ikon kecil bergradien (ungu muda -> biru), sama dengan kotak ikon.
+.icon-gradient {
+  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
-.pl-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.4rem 0.95rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background-color: var(--surface-alt);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
-  i {
-    color: #a855f7;
-  }
-}
-
-.pl-title {
-  max-width: 20ch;
-  margin: 1.25rem auto 1rem;
-  font-size: clamp(2rem, 5.2vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.pl-lead {
-  max-width: 60ch;
-  margin: 0 auto 1.75rem;
-  color: var(--text-muted);
-  font-size: clamp(1rem, 2vw, 1.15rem);
-}
-
-.pl-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.pl-highlight {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background-color: var(--surface);
-  font-size: 0.9rem;
-  font-weight: 600;
-
-  i {
-    color: #a855f7;
-  }
-}
-
-// --- Tab kategori (indikator geser) ---
-.pl-tabs {
-  position: relative;
+// Kotak ikon: ungu -> biru dominan, pink hanya semburat di sudut.
+.icon-box {
   display: grid;
-  grid-template-columns: repeat(var(--tab-count), 1fr);
-  max-width: 640px;
-  margin: 0 auto 2.5rem;
-  padding: 0.3rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background-color: var(--surface);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 68%, #f472b6 125%);
+  color: #fff;
+  font-size: 1.3rem;
 }
 
-.pl-tabs-indicator {
-  position: absolute;
-  top: 0.3rem;
-  bottom: 0.3rem;
-  left: 0.3rem;
-  width: calc((100% - 0.6rem) / var(--tab-count));
-  border-radius: 999px;
-  background-color: var(--text-body);
-  transform: translateX(calc(100% * var(--tab-index)));
-  transition: transform 0.45s $pl-ease;
-}
-
-.pl-tab {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 0.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  font-weight: 700;
-  transition: color 0.3s ease;
-
-  &.is-active {
-    color: var(--surface);
-  }
-
-  &:not(.is-active):hover {
-    color: var(--text-body);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--text-body);
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 575.98px) {
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.75rem;
-    padding: 0.55rem 0.25rem;
-    text-align: center;
-    line-height: 1.15;
-  }
-}
-
-.pl-panel {
-  animation: pl-panel-in 0.5s $pl-ease both;
-}
-
-.pl-panel-head {
-  max-width: 640px;
-  margin: 0 auto 2rem;
-  text-align: center;
-}
-
-.pl-section-title {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
-  font-weight: 800;
-  letter-spacing: -0.015em;
-}
-
-.pl-section-text {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-// --- Kartu paket ---
-.plan-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
-.plan-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 1.75rem 1.5rem 1.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  background-color: var(--surface);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  transition: transform 0.35s $pl-ease, box-shadow 0.35s ease, border-color 0.3s ease;
+.hover-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 
   &:hover {
     transform: translateY(-6px);
-    border-color: var(--ink-faint);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.12);
-  }
-
-  // Paket unggulan: border gradien (warna yang sama dengan kartu proyek).
-  &.is-popular {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      $pl-glow border-box;
-    box-shadow: 0 22px 60px rgba(168, 85, 247, 0.2);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.12) !important;
   }
 }
 
-.plan-badge {
-  position: absolute;
-  top: -0.8rem;
-  left: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.8rem;
-  border-radius: 999px;
-  background: $pl-glow;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-}
-
-.plan-name {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.plan-price-wrap {
-  min-height: 3.6rem;
-  margin-bottom: 0.75rem;
-}
-
-.plan-price {
-  margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-
-  &.is-custom {
-    font-size: 1.2rem;
-    line-height: 1.35;
-    padding-top: 0.35rem;
-  }
-}
-
-.plan-price-note {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.plan-desc {
-  min-height: 3.2rem;
-  margin: 0 0 1.1rem;
-  color: var(--text-muted);
-  font-size: 0.93rem;
-}
-
-.plan-features {
-  flex: 1;
-  margin: 0 0 1.5rem;
-  padding: 1.1rem 0 0;
-  border-top: 1px dashed var(--ink-faint);
-  list-style: none;
-
-  li {
-    display: flex;
-    gap: 0.6rem;
-    margin-bottom: 0.65rem;
-    font-size: 0.92rem;
-    line-height: 1.4;
-  }
-
-  i {
-    flex: 0 0 auto;
-    margin-top: 0.1rem;
-    color: #a855f7;
-  }
-}
-
-.plan-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-// --- Yang didapat ---
-.included-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
-}
-
-.included-card {
-  padding: 1.35rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background-color: var(--surface);
-  transition: transform 0.3s $pl-ease, border-color 0.3s ease;
-
-  &:hover {
-    transform: translateY(-4px);
-    border-color: var(--ink-faint);
-  }
-
-  h3 {
-    margin: 0.9rem 0 0.3rem;
-    font-size: 1.02rem;
-    font-weight: 800;
-  }
-
-  p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-}
-
-.included-icon,
-.step-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 0.85rem;
-  background-color: var(--ink-soft);
-  font-size: 1.2rem;
-}
-
-// --- Proses ---
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.step-card {
-  position: relative;
-  padding: 1.5rem 1.25rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background-color: var(--surface);
-
-  h3 {
-    margin: 0.9rem 0 0.3rem;
-    font-size: 1.05rem;
-    font-weight: 800;
-  }
-
-  p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-}
-
-.step-number {
-  position: absolute;
-  top: 1rem;
-  right: 1.1rem;
-  color: var(--ink-faint);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-// --- FAQ ---
-.faq-container {
-  max-width: 760px;
-}
-
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.faq-item {
-  border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
-  background-color: var(--surface);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-
-  &[data-open="true"] {
-    border-color: var(--ink-faint);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
-  }
-}
-
-.faq-heading {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.faq-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  padding: 1rem 1.25rem;
-  border: 0;
-  border-radius: inherit;
-  background: none;
-  color: var(--text-body);
-  font-weight: 700;
-  text-align: start;
-
-  &:focus-visible {
-    outline: 2px solid var(--text-body);
-    outline-offset: 2px;
-  }
-}
-
-.faq-icon {
-  flex: 0 0 auto;
-  transition: transform 0.4s $pl-ease;
-
-  .faq-item[data-open="true"] & {
-    transform: rotate(135deg);
-  }
-}
-
-.faq-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.45s $pl-ease, visibility 0s linear 0.45s;
-
-  .faq-item[data-open="true"] & {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition-delay: 0s;
-  }
-}
-
-.faq-panel-inner {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.faq-answer {
-  margin: 0;
-  padding: 0 1.25rem 1.1rem;
-  color: var(--text-muted);
-}
-
-// --- CTA penutup ---
+// Kartu CTA penutup: border gradien.
 .pl-cta {
-  padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
   border: 1px solid transparent;
-  border-radius: 1.5rem;
   background:
     linear-gradient(var(--surface), var(--surface)) padding-box,
-    $pl-glow border-box;
-  box-shadow: 0 24px 70px rgba(168, 85, 247, 0.18);
-  text-align: center;
-
-  h2 {
-    margin: 0 0 0.6rem;
-    font-size: clamp(1.4rem, 3.4vw, 2rem);
-    font-weight: 800;
-  }
+    linear-gradient(135deg, #a78bfa, #38bdf8 70%, #f472b6 130%) border-box;
+  box-shadow: 0 24px 70px rgba(99, 140, 246, 0.18);
 
   p {
     max-width: 56ch;
-    margin: 0 auto 1.5rem;
-    color: var(--text-muted);
-  }
-}
-
-.pl-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-@keyframes pl-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pl-panel {
-    animation: none;
-  }
+  .hover-lift {
+    transition: none;
 
-  .pl-tabs-indicator,
-  .plan-card,
-  .included-card,
-  .faq-panel,
-  .faq-icon {
-    transition-duration: 0.01ms !important;
+    &:hover {
+      transform: none;
+    }
   }
 }

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import useReveal from "../../hooks/useReveal.js";
 import { waLink } from "../../data/contact.js";
@@ -6,78 +5,91 @@ import { CATEGORIES, FAQ, INCLUDED, PRICELIST_HERO, STEPS } from "../../data/pri
 
 const formatRupiah = (value) => `Rp${value.toLocaleString("id-ID")}`;
 
-function PlanCard({ plan, categoryLabel }) {
-  const message = `Halo Ganang, saya tertarik dengan paket "${plan.name}" (${categoryLabel}). Boleh saya berkonsultasi?`;
-  return (
-    <article className={`plan-card${plan.popular ? " is-popular" : ""}`}>
-      {plan.popular && (
-        <span className="plan-badge">
-          <i className="bi bi-stars me-1"></i>Paling populer
-        </span>
-      )}
-      <h3 className="plan-name">{plan.name}</h3>
-      <div className="plan-price-wrap">
-        {plan.price ? (
-          <>
-            {plan.priceNote === "mulai dari" && <span className="plan-price-note">mulai dari</span>}
-            <p className="plan-price">{formatRupiah(plan.price)}</p>
-            {plan.priceNote && plan.priceNote !== "mulai dari" && (
-              <span className="plan-price-note">{plan.priceNote}</span>
-            )}
-          </>
-        ) : (
-          <p className="plan-price is-custom">Penawaran sesuai kebutuhan</p>
-        )}
-      </div>
-      <p className="plan-desc">{plan.description}</p>
-      <ul className="plan-features">
-        {plan.features.map((feature) => (
-          <li key={feature}>
-            <i className="bi bi-check2-circle"></i>
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <a
-        className={`btn plan-cta ${plan.popular ? "btn-primary" : "btn-outline-secondary"}`}
-        href={waLink(message)}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Konsultasi {plan.name}
-        <i className="bi bi-arrow-up-right ms-2"></i>
-      </a>
-    </article>
-  );
-}
+// Tiap kartu = satu jenis website, menampilkan paket TERMURAH-nya saja.
+const cheapestPlan = (category) =>
+  category.plans.reduce((min, plan) => (plan.price < min.price ? plan : min));
 
-function FaqItem({ item, open, onToggle, id }) {
+function SectionHead({ title, text }) {
   return (
-    <div className="faq-item" data-open={open}>
-      <h3 className="faq-heading">
-        <button
-          type="button"
-          className="faq-trigger"
-          aria-expanded={open}
-          aria-controls={`faq-panel-${id}`}
-          onClick={onToggle}
-        >
-          <span>{item.q}</span>
-          <i className="bi bi-plus-lg faq-icon"></i>
-        </button>
-      </h3>
-      <div id={`faq-panel-${id}`} className="faq-panel" role="region" {...(open ? {} : { inert: "" })}>
-        <div className="faq-panel-inner">
-          <p className="faq-answer">{item.a}</p>
-        </div>
+    <div className="row justify-content-center mb-4 mb-lg-5">
+      <div className="col-lg-7 text-center">
+        <h2 className="fw-bold">{title}</h2>
+        {text && <p className="text-secondary mb-0">{text}</p>}
       </div>
     </div>
   );
 }
 
+function PlanCard({ category }) {
+  const plan = cheapestPlan(category);
+  const message = `Halo Ganang, saya tertarik membuat website ${category.label}. Boleh saya berkonsultasi?`;
+  return (
+    <div className="col">
+      <article className="card hover-lift h-100 rounded-4 shadow-sm">
+        <div className="card-body d-flex flex-column p-4">
+          <span className="icon-box mb-3">
+            <i className={`bi ${category.icon}`}></i>
+          </span>
+          <h3 className="h5 fw-bold">{category.label}</h3>
+          <p className="text-secondary small">{category.description}</p>
+          <small className="text-secondary fw-semibold">mulai dari</small>
+          <p className="fs-2 fw-bold mb-3">{formatRupiah(plan.price)}</p>
+          <ul className="list-unstyled border-top pt-3 mb-4 flex-grow-1">
+            {plan.features.map((feature) => (
+              <li key={feature} className="d-flex gap-2 mb-2 small">
+                <i className="bi bi-check2-circle icon-gradient"></i>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            className="cta-btn cta-btn-brand w-100 justify-content-center"
+            href={waLink(message)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Konsultasi {category.label}</span>
+            <i className="bi bi-arrow-right cta-btn-arrow"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+// Accordion Bootstrap murni (data-bs-toggle="collapse"): animasi & ARIA
+// ditangani Bootstrap, tanpa state React.
+function Faq() {
+  return (
+    <div className="accordion" id="faqAccordion">
+      {FAQ.map((item, index) => (
+        <div className="accordion-item" key={item.q}>
+          <h3 className="accordion-header">
+            <button
+              className={`accordion-button${index === 0 ? "" : " collapsed"}`}
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target={`#faq-${index}`}
+              aria-expanded={index === 0}
+              aria-controls={`faq-${index}`}
+            >
+              {item.q}
+            </button>
+          </h3>
+          <div
+            id={`faq-${index}`}
+            className={`accordion-collapse collapse${index === 0 ? " show" : ""}`}
+            data-bs-parent="#faqAccordion"
+          >
+            <div className="accordion-body text-secondary">{item.a}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Pricelist() {
-  const [activeKey, setActiveKey] = useState(CATEGORIES[0].key);
-  const [openFaq, setOpenFaq] = useState(0);
   const heroRef = useReveal();
   const plansRef = useReveal();
   const includedRef = useReveal();
@@ -85,24 +97,24 @@ function Pricelist() {
   const faqRef = useReveal();
   const ctaRef = useReveal();
 
-  const activeIndex = CATEGORIES.findIndex((c) => c.key === activeKey);
-  const active = CATEGORIES[activeIndex];
-
   return (
     <div className="pricelist">
-      {/* --- Hero --- */}
-      <section className="pl-hero reveal" ref={heroRef}>
+      <section className="py-5 reveal" ref={heroRef}>
         <div className="container text-center">
-          <span className="pl-eyebrow">
-            <i className="bi bi-lightning-charge-fill me-2"></i>
+          <span className="badge rounded-pill bg-body border text-body px-3 py-2 text-uppercase">
+            <i className="bi bi-window-fullscreen icon-gradient me-2"></i>
             {PRICELIST_HERO.eyebrow}
           </span>
-          <h1 className="pl-title">{PRICELIST_HERO.title}</h1>
-          <p className="pl-lead">{PRICELIST_HERO.text}</p>
-          <div className="pl-highlights">
+          <div className="row justify-content-center">
+            <div className="col-lg-9 col-xl-8">
+              <h1 className="display-5 fw-bold my-4">{PRICELIST_HERO.title}</h1>
+              <p className="lead text-secondary mb-4">{PRICELIST_HERO.text}</p>
+            </div>
+          </div>
+          <div className="d-flex flex-wrap justify-content-center gap-2">
             {PRICELIST_HERO.highlights.map((h) => (
-              <span key={h.text} className="pl-highlight">
-                <i className={`bi ${h.icon}`}></i>
+              <span key={h.text} className="badge rounded-pill bg-body border text-body fw-semibold px-3 py-2">
+                <i className={`bi ${h.icon} icon-gradient me-2`}></i>
                 {h.text}
               </span>
             ))}
@@ -110,128 +122,99 @@ function Pricelist() {
         </div>
       </section>
 
-      {/* --- Paket harga --- */}
-      <section className="pl-section reveal" id="paket" ref={plansRef}>
+      <section className="py-5 reveal" id="paket" ref={plansRef}>
         <div className="container">
-          <div
-            className="pl-tabs"
-            role="tablist"
-            aria-label="Jenis website"
-            style={{ "--tab-count": CATEGORIES.length, "--tab-index": activeIndex }}
-          >
-            <span className="pl-tabs-indicator" aria-hidden="true"></span>
+          <SectionHead
+            title="Pilih jenis website Anda"
+            text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Harga belum termasuk domain dan hosting, dan biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
+          />
+          <div className="row row-cols-1 row-cols-lg-3 g-4">
             {CATEGORIES.map((category) => (
-              <button
-                key={category.key}
-                type="button"
-                role="tab"
-                aria-selected={category.key === activeKey}
-                className={`pl-tab${category.key === activeKey ? " is-active" : ""}`}
-                onClick={() => setActiveKey(category.key)}
-              >
-                <i className={`bi ${category.icon}`}></i>
-                <span>{category.label}</span>
-              </button>
+              <PlanCard key={category.key} category={category} />
             ))}
-          </div>
-
-          <div className="pl-panel" key={active.key} role="tabpanel">
-            <div className="pl-panel-head">
-              <h2 className="pl-section-title">{active.title}</h2>
-              <p className="pl-section-text">{active.description}</p>
-            </div>
-            <div className="plan-grid">
-              {active.plans.map((plan) => (
-                <PlanCard key={plan.name} plan={plan} categoryLabel={active.label} />
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* --- Yang didapat --- */}
-      <section className="pl-section reveal" ref={includedRef}>
+      <section className="py-5 reveal" ref={includedRef}>
         <div className="container">
-          <div className="pl-panel-head text-center">
-            <h2 className="pl-section-title">Yang Anda dapatkan di setiap paket</h2>
-            <p className="pl-section-text">Standar kualitas yang sama, berapa pun ukuran proyeknya.</p>
-          </div>
-          <div className="included-grid">
+          <SectionHead
+            title="Yang Anda dapatkan di setiap paket"
+            text="Standar kualitas yang sama, berapa pun ukuran proyeknya."
+          />
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             {INCLUDED.map((item) => (
-              <div className="included-card" key={item.title}>
-                <span className="included-icon">
-                  <i className={`bi ${item.icon}`}></i>
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+              <div className="col" key={item.title}>
+                <div className="card hover-lift h-100 rounded-4">
+                  <div className="card-body p-4">
+                    <span className="icon-box mb-3">
+                      <i className={`bi ${item.icon}`}></i>
+                    </span>
+                    <h3 className="h6 fw-bold">{item.title}</h3>
+                    <p className="text-secondary small mb-0">{item.text}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* --- Proses kerja --- */}
-      <section className="pl-section reveal" ref={stepsRef}>
+      <section className="py-5 reveal" ref={stepsRef}>
         <div className="container">
-          <div className="pl-panel-head text-center">
-            <h2 className="pl-section-title">Bagaimana prosesnya</h2>
-            <p className="pl-section-text">Empat langkah sederhana dari ide sampai website Anda online.</p>
-          </div>
-          <ol className="steps-grid">
+          <SectionHead title="Bagaimana prosesnya" text="Empat langkah sederhana dari ide sampai website Anda online." />
+          <ol className="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0">
             {STEPS.map((step, index) => (
-              <li className="step-card" key={step.title}>
-                <span className="step-number">{index + 1}</span>
-                <span className="step-icon">
-                  <i className={`bi ${step.icon}`}></i>
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+              <li className="col" key={step.title}>
+                <div className="card h-100 rounded-4 position-relative">
+                  <div className="card-body p-4">
+                    <span className="position-absolute top-0 end-0 p-3 fs-2 fw-bold text-body-tertiary lh-1">
+                      {index + 1}
+                    </span>
+                    <span className="icon-box mb-3">
+                      <i className={`bi ${step.icon}`}></i>
+                    </span>
+                    <h3 className="h6 fw-bold">{step.title}</h3>
+                    <p className="text-secondary small mb-0">{step.text}</p>
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* --- FAQ --- */}
-      <section className="pl-section reveal" ref={faqRef}>
-        <div className="container faq-container">
-          <div className="pl-panel-head text-center">
-            <h2 className="pl-section-title">Pertanyaan yang sering diajukan</h2>
-          </div>
-          <div className="faq-list">
-            {FAQ.map((item, index) => (
-              <FaqItem
-                key={item.q}
-                id={index}
-                item={item}
-                open={openFaq === index}
-                onToggle={() => setOpenFaq(openFaq === index ? -1 : index)}
-              />
-            ))}
+      <section className="py-5 reveal" ref={faqRef}>
+        <div className="container">
+          <SectionHead title="Pertanyaan yang sering diajukan" />
+          <div className="row justify-content-center">
+            <div className="col-lg-8">
+              <Faq />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* --- CTA penutup --- */}
-      <section className="pl-section pl-section-last reveal" ref={ctaRef}>
+      <section className="pt-5 pb-5 reveal" ref={ctaRef}>
         <div className="container">
-          <div className="pl-cta">
-            <h2>Belum yakin paket mana yang cocok?</h2>
-            <p>
+          <div className="pl-cta card rounded-5 text-center p-4 p-md-5">
+            <h2 className="fw-bold">Belum yakin paket mana yang cocok?</h2>
+            <p className="text-secondary mx-auto mb-4">
               Ceritakan sedikit tentang bisnis Anda dan apa yang ingin dicapai lewat website. Saya bantu pilihkan
               paket dan fitur yang sesuai.
             </p>
-            <div className="pl-cta-actions">
+            <div className="d-flex flex-wrap justify-content-center gap-3">
               <a
-                className="btn btn-primary btn-lg"
+                className="cta-btn cta-btn-whatsapp cta-btn-lg"
                 href={waLink("Halo Ganang, saya ingin berkonsultasi soal pembuatan website untuk bisnis saya.")}
                 target="_blank"
                 rel="noreferrer"
               >
-                <i className="bi bi-whatsapp me-2"></i>
-                Konsultasi via WhatsApp
+                <i className="bi bi-whatsapp"></i>
+                <span>Konsultasi via WhatsApp</span>
+                <i className="bi bi-arrow-right cta-btn-arrow"></i>
               </a>
-              <Link className="btn btn-outline-secondary btn-lg" to="/#projects">
+              <Link className="btn btn-outline-secondary btn-lg rounded-pill" to="/#projects">
                 <i className="bi bi-kanban me-2"></i>
                 Lihat hasil kerja saya
               </Link>
