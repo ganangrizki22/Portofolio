@@ -2,6 +2,7 @@ import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getExperience } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
+import LazyImage from "../LazyImage/LazyImage.jsx";
 
 function Experience() {
   const { data: experience, loading, error } = useFetch(getExperience, []);
@@ -41,13 +42,12 @@ function Experience() {
               <p className="d-flex flex-wrap align-items-center gap-2 fw-semibold mb-2">
                 {item.companyLogo ? (
                   <span className="experience-company-logo-plate d-inline-flex align-items-center flex-shrink-0">
-                    <img
+                    <LazyImage
                       src={item.companyLogo}
                       alt={item.company}
                       className="experience-company-logo"
                       width="360"
                       height="75"
-                      loading="lazy"
                     />
                   </span>
                 ) : (

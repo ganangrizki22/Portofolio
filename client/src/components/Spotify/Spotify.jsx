@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSpotifyNowPlaying } from "../../services/api.js";
+import LazyImage from "../LazyImage/LazyImage.jsx";
 
 const POLL_INTERVAL_MS = 30000;
 
@@ -38,7 +39,7 @@ function Spotify() {
     <>
       <div className="spotify-widget-art position-relative flex-shrink-0 d-flex align-items-center justify-content-center overflow-hidden rounded-2">
         {track.albumArt ? (
-          <img
+          <LazyImage
             src={track.albumArt}
             alt={`${track.title} album art`}
             className="w-100 h-100 object-fit-cover"

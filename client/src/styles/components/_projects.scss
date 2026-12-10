@@ -18,7 +18,7 @@
   align-items: center;
   color: var(--text-muted);
   font-family: $font-family-script;
-  font-size: 1.35rem;
+  font-size: 0.95rem;
 
   i {
     font-family: bootstrap-icons !important;
@@ -233,4 +233,264 @@
   background-color: var(--ink-soft);
   color: var(--text-body);
   font-weight: 500;
+}
+
+// =========================================
+// MODAL SNAPSHOT (galeri tangkapan layar proyek yang butuh login)
+// Dirender lewat portal ke <body>, jadi gaya tidak bergantung pada kartu.
+// =========================================
+.snapshot-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  animation: snapshot-fade 0.25s ease both;
+
+  @media (max-width: 575.98px) {
+    padding: 0.5rem;
+  }
+}
+
+.snapshot-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  background-color: var(--surface);
+  color: var(--text-body);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: snapshot-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (max-width: 575.98px) {
+    padding: 0.85rem;
+    border-radius: 1rem;
+  }
+}
+
+.snapshot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.snapshot-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.snapshot-sub {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.snapshot-close,
+.snapshot-nav {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text-body);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: var(--text-body);
+    color: var(--surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-body);
+    outline-offset: 2px;
+  }
+}
+
+.snapshot-close {
+  width: 38px;
+  height: 38px;
+}
+
+.snapshot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.snapshot-tab {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: var(--text-body);
+    border-color: var(--ink-faint);
+  }
+
+  &.is-active {
+    background-color: var(--text-body);
+    border-color: var(--text-body);
+    color: var(--surface);
+  }
+}
+
+.snapshot-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  flex: 1 1 auto;
+  border-radius: 0.85rem;
+  background-color: var(--surface-alt);
+  overflow: hidden;
+}
+
+.snapshot-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: min(62vh, 640px);
+  padding: 0.5rem;
+  position: relative;
+
+  img {
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &.is-loaded img {
+    opacity: 1;
+    transform: none;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    user-select: none;
+  }
+}
+
+// Skeleton selama gambar utama modal dimuat
+.snapshot-skeleton {
+  position: absolute;
+  inset: 0.5rem;
+  width: auto;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.snapshot-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+  &.is-prev { left: 0.6rem; }
+  &.is-next { right: 0.6rem; }
+
+  @media (max-width: 575.98px) {
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
+    &.is-prev { left: 0.3rem; }
+    &.is-next { right: 0.3rem; }
+  }
+}
+
+.snapshot-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.snapshot-count {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--ink-soft);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.snapshot-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.snapshot-thumb {
+  flex: 0 0 auto;
+  width: 88px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  background-color: var(--surface-alt);
+  opacity: 0.55;
+  overflow: hidden;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover { opacity: 0.9; }
+
+  &.is-active {
+    opacity: 1;
+    border-color: var(--text-body);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@keyframes snapshot-fade {
+  from { opacity: 0; }
+}
+
+@keyframes snapshot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snapshot-modal,
+  .snapshot-dialog,
+  .snapshot-figure {
+    animation: none;
+    transition: none;
+  }
 }

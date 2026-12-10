@@ -18,15 +18,13 @@ $dark: $color-dark;
 $light: $color-light;
 
 // Tipografi
-// Karla dipakai sebagai font utama (body & heading), menyesuaikan referensi
-// sharon-yi.com. "Segoe UI" dkk tetap dipertahankan sebagai fallback jika
-// Google Font gagal dimuat.
-$font-family-base: "Karla", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+// Poppins dipakai untuk semua teks (body, heading, dan catatan kecil);
+// sans-serif generik jadi fallback jika font gagal dimuat.
+$font-family-base: "Poppins", sans-serif;
 $headings-font-weight: 700;
 
-// Font aksen bergaya tulisan tangan, dipakai terbatas untuk catatan/hint
-// kecil (mengikuti pola di referensi), bukan untuk judul atau body utama.
-$font-family-script: "Nanum Pen Script", cursive;
+// Catatan/hint kecil memakai font yang sama (Poppins).
+$font-family-script: $font-family-base;
 
 // Spacing tambahan untuk section
 $section-padding-y: 6rem;

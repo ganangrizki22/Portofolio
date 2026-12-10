@@ -6,6 +6,8 @@ import ScrollStack, { ScrollStackItem } from "../ScrollStack/ScrollStack.jsx";
 import BorderGlow from "../BorderGlow/BorderGlow.jsx";
 import useSiteTheme from "../../hooks/useSiteTheme.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
+import LazyImage from "../LazyImage/LazyImage.jsx";
+import SnapshotModal from "../SnapshotModal/SnapshotModal.jsx";
 
 // Tiap proyek jadi satu kartu ScrollStack: kartu menempel di atas saat
 // di-scroll dan kartu berikutnya menumpuk di atasnya. Animasi masuknya
@@ -20,6 +22,8 @@ const CARD_BG = {
 
 function ProjectPanel({ project, index }) {
   const theme = useSiteTheme();
+  const [showSnapshots, setShowSnapshots] = useState(false);
+  const hasSnapshots = project.snapshots?.length > 0;
   const cardBg = CARD_BG[theme][index % 2];
   const hasLinks = project.demoUrl || project.repoUrl;
   // internalUrl bisa berupa halaman di situs sendiri atau link keluar (mis.
@@ -47,26 +51,36 @@ function ProjectPanel({ project, index }) {
                   <span></span>
                   <span></span>
                 </div>
-                <img
+                <LazyImage
                   src={project.image}
                   alt={`Tampilan ${project.title}`}
                   loading="lazy"
                 />
 
-                {project.internalUrl && (
+                {(hasSnapshots || project.internalUrl) && (
                   <div className="project-panel-overlay">
                     <div className="project-panel-overlay-inner">
                       <i className="bi bi-box-arrow-up-right"></i>
                       <p className="project-panel-overlay-title">{project.title}</p>
-                      <a
-                        href={project.internalUrl}
-                        className="btn btn-primary"
-                        {...(isExternalInternalUrl
-                          ? { target: "_blank", rel: "noreferrer" }
-                          : {})}
-                      >
-                        Pergi Ke <i className="bi bi-arrow-right ms-1"></i>
-                      </a>
+                      {hasSnapshots ? (
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          onClick={() => setShowSnapshots(true)}
+                        >
+                          <i className="bi bi-images me-1"></i> Lihat Snapshot
+                        </button>
+                      ) : (
+                        <a
+                          href={project.internalUrl}
+                          className="btn btn-primary"
+                          {...(isExternalInternalUrl
+                            ? { target: "_blank", rel: "noreferrer" }
+                            : {})}
+                        >
+                          Pergi Ke <i className="bi bi-arrow-right ms-1"></i>
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}
@@ -135,7 +149,7 @@ function ProjectPanel({ project, index }) {
                   Kode Sumber
                 </a>
               )}
-              {!hasLinks && project.company && (
+              {!hasLinks && !hasSnapshots && !project.internalUrl && project.company && (
                 <span className="badge project-panel-internal-badge">
                   <i className="bi bi-building-lock me-1"></i>
                   Proyek Perusahaan &middot; Tidak Dipublikasikan
@@ -145,6 +159,9 @@ function ProjectPanel({ project, index }) {
           </div>
         </div>
       </BorderGlow>
+      {showSnapshots && (
+        <SnapshotModal project={project} onClose={() => setShowSnapshots(false)} />
+      )}
     </ScrollStackItem>
   );
 }

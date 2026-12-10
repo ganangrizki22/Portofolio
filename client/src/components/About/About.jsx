@@ -1,14 +1,17 @@
+import { useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile } from "../../services/api.js";
 import FlipCard from "../FlipCard/FlipCard.jsx";
 import useAutoFlip from "../../hooks/useAutoFlip.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
+import LazyImage from "../LazyImage/LazyImage.jsx";
 
 function About() {
   const { data: profile, loading, error } = useFetch(getProfile, []);
   const revealRef = useReveal();
   const { flipped, setFlipped, pauseProps } = useAutoFlip(2000);
+  const [open, setOpen] = useState(false);
 
   return (
     <section id="about" className="section about-section reveal" ref={revealRef}>
@@ -37,6 +40,35 @@ function About() {
         )}
 
         {profile && (
+          <div className="about-accordion-wrap" data-open={open}>
+            <button
+              type="button"
+              className="about-accordion-trigger"
+              aria-expanded={open}
+              aria-controls="about-accordion-panel"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="about-accordion-icon">
+                <i className="bi bi-person-lines-fill"></i>
+              </span>
+              <span className="about-accordion-label">
+                <span className="about-accordion-title">Informasi tentang saya</span>
+                <span className="about-accordion-hint">
+                  Profil, kontak, pendidikan &amp; bahasa
+                </span>
+              </span>
+              <i className="bi bi-chevron-down about-accordion-chevron"></i>
+            </button>
+            <div
+              id="about-accordion-panel"
+              className="about-accordion-panel"
+              role="region"
+              aria-hidden={!open}
+              {...(open ? {} : { inert: "" })}
+            >
+              <div className="about-accordion-panel-inner">
+                <div className="about-accordion-content">
+        {profile && (
           <div className="row align-items-center g-4 my-3">
             {profile.aboutPhoto && (
               <div className="col-lg-4 d-flex justify-content-center">
@@ -45,7 +77,7 @@ function About() {
                   flipped={flipped}
                   onFlipChange={setFlipped}
                   front={
-                    <img
+                    <LazyImage
                       src={profile.aboutPhoto}
                       alt={profile.name}
                       className="about-flip-img"
@@ -53,12 +85,11 @@ function About() {
                     />
                   }
                   back={
-                    <img
+                    <LazyImage
                       src={profile.aboutPhotoBack || profile.aboutPhoto}
                       alt={`${profile.name} (foto kedua)`}
                       className="about-flip-img"
                       draggable={false}
-                      loading="lazy"
                     />
                   }
                   axis="y"
@@ -113,7 +144,7 @@ function About() {
                   {profile.education.map((edu) => (
                     <div className="d-flex align-items-center gap-3 mb-2" key={edu.school}>
                       {edu.logo && (
-                        <img
+                        <LazyImage
                           src={edu.logo}
                           alt={edu.school}
                           className="education-logo"
@@ -148,6 +179,11 @@ function About() {
               )}
             </div>
           )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
