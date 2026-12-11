@@ -370,6 +370,25 @@
   height: min(62vh, 640px);
   padding: 0.5rem;
   position: relative;
+  overflow: hidden;
+  touch-action: none; // gestur geser/cubit ditangani sendiri
+
+  &.is-zoomed { cursor: grab; }
+  &.is-dragging { cursor: grabbing; }
+
+  // Pembungkus yang diskalakan/digeser; transisi dimatikan saat digeser
+  // supaya gambar mengikuti jari tanpa lag.
+  .snapshot-zoom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+  }
+
+  &.is-dragging .snapshot-zoom { transition: none; }
 
   img {
     opacity: 0;
@@ -419,6 +438,56 @@
     margin-top: -18px;
     &.is-prev { left: 0.3rem; }
     &.is-next { right: 0.3rem; }
+  }
+}
+
+// Kontrol zoom melayang di bawah gambar.
+.snapshot-zoombar {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+  padding: 0.2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+  button {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--text-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: var(--text-body);
+      color: var(--surface);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text-body);
+      outline-offset: 1px;
+    }
+  }
+
+  .snapshot-zoom-level {
+    min-width: 52px;
   }
 }
 

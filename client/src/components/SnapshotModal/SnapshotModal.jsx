@@ -17,11 +17,25 @@ const DEVICES = [
   { key: "mobile", label: "Ponsel", icon: "bi-phone" },
 ];
 
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const ZOOM_STEP = 0.5;
+const RESET_VIEW = { s: 1, x: 0, y: 0 };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
 function SnapshotModal({ project, onClose }) {
   const [device, setDevice] = useState("all");
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  // Zoom: s = skala, x/y = geser (px) dari posisi tengah.
+  const [view, setView] = useState(RESET_VIEW);
+  const [dragging, setDragging] = useState(false);
   const closeRef = useRef(null);
+  const figureRef = useRef(null);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const pointers = useRef(new Map());
+  const gesture = useRef(null);
 
   const available = useMemo(
     () => DEVICES.filter((d) => d.key === "all" || project.snapshots.some((s) => s.device === d.key)),
@@ -41,7 +55,93 @@ function SnapshotModal({ project, onClose }) {
     startedRef.current = performance.now();
     currentIdRef.current = current?.id;
     setLoaded(false);
+    setView(RESET_VIEW);
   }, [current?.id]);
+
+  // Ubah skala dengan titik (cx, cy) -- relatif terhadap tengah gambar --
+  // tetap berada di bawah kursor/jari. Geseran dibatasi agar gambar tidak
+  // bisa ditarik keluar dari bingkai.
+  const zoomTo = useCallback((next, cx = 0, cy = 0) => {
+    setView((v) => {
+      const s = clamp(next, MIN_ZOOM, MAX_ZOOM);
+      if (s === MIN_ZOOM) return RESET_VIEW;
+      const rect = figureRef.current?.getBoundingClientRect();
+      const r = s / v.s;
+      const maxX = rect ? ((s - 1) * rect.width) / 2 : Infinity;
+      const maxY = rect ? ((s - 1) * rect.height) / 2 : Infinity;
+      return {
+        s,
+        x: clamp(cx - r * (cx - v.x), -maxX, maxX),
+        y: clamp(cy - r * (cy - v.y), -maxY, maxY),
+      };
+    });
+  }, []);
+
+  // Scroll mouse / pinch trackpad = zoom. Harus listener native non-passive
+  // agar preventDefault bekerja.
+  useEffect(() => {
+    const el = figureRef.current;
+    if (!el) return undefined;
+    function onWheel(e) {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const cx = e.clientX - rect.left - rect.width / 2;
+      const cy = e.clientY - rect.top - rect.height / 2;
+      zoomTo(viewRef.current.s * Math.exp(-e.deltaY * 0.0015), cx, cy);
+    }
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [zoomTo, current?.id]);
+
+  function onPointerDown(e) {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      gesture.current = { type: "pinch", dist: Math.hypot(a.x - b.x, a.y - b.y), s: view.s };
+    } else if (view.s > 1) {
+      gesture.current = { type: "pan", x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+      setDragging(true);
+    }
+  }
+
+  function onPointerMove(e) {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = gesture.current;
+    if (!g) return;
+    const rect = figureRef.current.getBoundingClientRect();
+    if (g.type === "pinch" && pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      const cx = (a.x + b.x) / 2 - rect.left - rect.width / 2;
+      const cy = (a.y + b.y) / 2 - rect.top - rect.height / 2;
+      zoomTo(g.s * (Math.hypot(a.x - b.x, a.y - b.y) / g.dist), cx, cy);
+    } else if (g.type === "pan") {
+      const maxX = ((view.s - 1) * rect.width) / 2;
+      const maxY = ((view.s - 1) * rect.height) / 2;
+      setView((v) => ({
+        ...v,
+        x: clamp(g.vx + e.clientX - g.x, -maxX, maxX),
+        y: clamp(g.vy + e.clientY - g.y, -maxY, maxY),
+      }));
+    }
+  }
+
+  function onPointerUp(e) {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2 && gesture.current?.type === "pinch") gesture.current = null;
+    if (pointers.current.size === 0) {
+      gesture.current = null;
+      setDragging(false);
+    }
+  }
+
+  // Klik dua kali: perbesar ke titik yang diklik, atau kembali ke ukuran pas.
+  function onDoubleClick(e) {
+    if (view.s > 1) return setView(RESET_VIEW);
+    const rect = figureRef.current.getBoundingClientRect();
+    zoomTo(2.5, e.clientX - rect.left - rect.width / 2, e.clientY - rect.top - rect.height / 2);
+  }
 
   function handleMainLoad(event) {
     const id = current.id;
@@ -84,10 +184,13 @@ function SnapshotModal({ project, onClose }) {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "+" || e.key === "=") zoomTo(viewRef.current.s + ZOOM_STEP);
+      else if (e.key === "-") zoomTo(viewRef.current.s - ZOOM_STEP);
+      else if (e.key === "0") setView(RESET_VIEW);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, onClose]);
+  }, [go, onClose, zoomTo]);
 
   // Muat gambar berikutnya lebih awal agar pindah slide terasa instan.
   useEffect(() => {
@@ -149,16 +252,57 @@ function SnapshotModal({ project, onClose }) {
               <i className="bi bi-chevron-left"></i>
             </button>
           )}
-          <div className={`snapshot-figure${loaded ? " is-loaded" : ""}`}>
+          <div
+            ref={figureRef}
+            className={`snapshot-figure${loaded ? " is-loaded" : ""}${view.s > 1 ? " is-zoomed" : ""}${dragging ? " is-dragging" : ""}`}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onDoubleClick={onDoubleClick}
+          >
             {!loaded && <span className="snapshot-skeleton lazy-placeholder" role="status" aria-label="Gambar sedang dimuat" aria-hidden="true"></span>}
-            <img
-              key={current.id}
-              src={cdn(current, "f_auto,q_auto,w_1600,c_limit")}
-              alt={current.caption}
-              onLoad={handleMainLoad}
-              onError={() => setLoaded(true)}
-              draggable={false}
-            />
+            <div
+              className="snapshot-zoom"
+              style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})` }}
+            >
+              <img
+                key={current.id}
+                src={cdn(current, "f_auto,q_auto,w_1600,c_limit")}
+                alt={current.caption}
+                onLoad={handleMainLoad}
+                onError={() => setLoaded(true)}
+                draggable={false}
+              />
+            </div>
+          </div>
+          <div className="snapshot-zoombar" role="group" aria-label="Zoom gambar">
+            <button
+              type="button"
+              onClick={() => zoomTo(view.s - ZOOM_STEP)}
+              disabled={view.s <= MIN_ZOOM}
+              aria-label="Perkecil"
+            >
+              <i className="bi bi-dash-lg"></i>
+            </button>
+            <button
+              type="button"
+              className="snapshot-zoom-level"
+              onClick={() => setView(RESET_VIEW)}
+              disabled={view.s === 1}
+              aria-label="Kembalikan ukuran semula"
+              title="Kembalikan ukuran semula"
+            >
+              {Math.round(view.s * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => zoomTo(view.s + ZOOM_STEP)}
+              disabled={view.s >= MAX_ZOOM}
+              aria-label="Perbesar"
+            >
+              <i className="bi bi-plus-lg"></i>
+            </button>
           </div>
           {items.length > 1 && (
             <button type="button" className="snapshot-nav is-next" onClick={() => go(1)} aria-label="Berikutnya">

@@ -128,6 +128,86 @@
   }
 }
 
+// Baris tombol aksi. Ponsel: tombol utama selebar penuh, dua tombol
+// sekunder berdampingan di bawahnya (tidak ada teks yang terpotong jadi dua
+// baris). Mulai sm: satu baris sejajar, rata tengah (rata kiri di desktop).
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+      background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    i {
+      font-size: 1.05em;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // Tombol utama: lebar penuh + bayangan lembut.
+  .btn-light {
+    grid-column: 1 / -1;
+    box-shadow: 0 8px 22px rgba(var(--text-rgb), 0.18);
+
+    &:hover {
+      box-shadow: 0 12px 28px rgba(var(--text-rgb), 0.26);
+    }
+  }
+
+  // Sekunder: kaca tipis dengan garis halus.
+  .btn-outline-light {
+    background-color: rgba(var(--text-rgb), 0.05);
+    backdrop-filter: blur(8px);
+  }
+
+  // Hanya dua tombol: yang kedua ikut selebar penuh.
+  .btn-outline-light:nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
+
+  @include media-breakpoint-up(sm) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+
+    .btn {
+      padding: 0.8rem 1.4rem;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    justify-content: flex-start;
+
+    .btn-light {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+  }
+}
+
 // Tombol Hero: ponsel/tablet mengikuti tema; desktop (di atas foto gelap)
 // selalu putih / outline putih.
 .hero {

@@ -113,13 +113,13 @@ function Hero() {
                   </span>
                 </h2>
                 <p className="hero-tagline text-body-secondary mb-4">{profile?.tagline}</p>
-                <div className="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                <div className="hero-actions">
                   <a href="#projects" className="btn btn-light btn-lg">
-                    <i className="bi bi-kanban me-2"></i>
+                    <i className="bi bi-kanban"></i>
                     Lihat Proyek
                   </a>
                   <a href="#contact" className="btn btn-outline-light btn-lg">
-                    <i className="bi bi-envelope me-2"></i>
+                    <i className="bi bi-envelope"></i>
                     Hubungi Saya
                   </a>
                   {profile?.resumeUrl && (
@@ -136,7 +136,7 @@ function Hero() {
                       {isDownloading ? (
                         <>
                           <span
-                            className="spinner-border spinner-border-sm me-2"
+                            className="spinner-border spinner-border-sm"
                             role="status"
                             aria-label="Sedang memproses unduhan CV"
                           ></span>
@@ -144,7 +144,7 @@ function Hero() {
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-download me-2"></i>
+                          <i className="bi bi-download"></i>
                           Unduh CV
                         </>
                       )}

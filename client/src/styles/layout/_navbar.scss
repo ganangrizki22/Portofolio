@@ -29,6 +29,11 @@
     border-color: rgba($color-secondary, 0.6) !important;
   }
 
+  .navbar-avatar-loading {
+    background-color: rgba($color-light, 0.08);
+    color: rgba($color-light, 0.85);
+  }
+
   .navbar-menu-toggle {
     width: 44px;
     height: 44px;

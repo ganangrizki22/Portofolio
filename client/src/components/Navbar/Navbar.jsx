@@ -25,7 +25,7 @@ const linkClass = ({ isActive }) =>
   `position-relative d-flex align-items-center text-decoration-none fw-medium${isActive ? " active" : ""}`;
 
 function Navbar() {
-  const { data: profile } = useFetch(getProfile, []);
+  const { data: profile, loading } = useFetch(getProfile, []);
 
   return (
     <>
@@ -40,6 +40,16 @@ function Navbar() {
                 alt={profile.name || "Portofolio"}
                 className="navbar-avatar rounded-circle object-fit-cover border border-2"
               />
+            ) : loading ? (
+              // Data profil belum datang: lingkaran berputar seukuran avatar,
+              // bukan teks "Portofolio" yang lalu berganti jadi foto.
+              <span
+                className="navbar-avatar navbar-avatar-loading rounded-circle d-inline-flex align-items-center justify-content-center border border-2"
+                role="status"
+                aria-label="Memuat profil"
+              >
+                <span className="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              </span>
             ) : (
               <span className="fw-bold">{profile?.name || "Portofolio"}</span>
             )}
