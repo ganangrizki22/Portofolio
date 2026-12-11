@@ -125,10 +125,11 @@
 }
 
 // Slider biaya pihak ketiga: scroll-snap horizontal, 1 / 2 / 3 kartu per layar.
+// Ponsel: satu kartu selebar penuh, berhenti tepat di tengah.
 .cost-slider {
   display: flex;
   gap: 1rem;
-  padding: 0.5rem 0.25rem 1rem;
+  padding: 0.5rem 0 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -145,15 +146,47 @@
 }
 
 .cost-slide {
-  flex: 0 0 85%;
-  scroll-snap-align: start;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 
   @media (min-width: 768px) {
     flex-basis: calc((100% - 1rem) / 2);
+    scroll-snap-align: start;
   }
 
   @media (min-width: 992px) {
     flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+// Titik penunjuk posisi, rata tengah di bawah slider.
+.cost-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.cost-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ink-faint, rgba(128, 128, 128, 0.5));
+  opacity: 0.5;
+  transition: width 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+
+  &.is-active {
+    width: 22px;
+    background-color: var(--text-body);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-body);
+    outline-offset: 2px;
   }
 }
 

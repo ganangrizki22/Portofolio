@@ -120,7 +120,7 @@ export const CATEGORIES = [
 // Biaya pihak ketiga: dibayar klien langsung ke penyedia (bukan ke saya).
 // Angka sengaja berupa perkiraan; harga resmi bisa berubah, jadi cek di penyedianya.
 export const THIRD_PARTY = {
-  eyebrow: "Hal yang harus diketahui sebelum bertransaksi",
+  eyebrow: "Perlu Anda ketahui",
   title: "Biaya di luar paket, tanpa kejutan",
   text: "Biaya pembuatan website dibayar ke saya sekali. Beberapa layanan pendukung dibayar langsung ke penyedianya atas nama Anda, tanpa selisih harga atau keuntungan untuk saya. Perkiraannya saya tulis di penawaran sebelum Anda memutuskan.",
   toMe: {

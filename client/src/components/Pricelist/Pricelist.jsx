@@ -164,46 +164,115 @@ function TermsAccordion() {
   );
 }
 
-// Slider geser (scroll-snap) untuk kartu biaya pihak ketiga. Tombol panah
-// menggeser satu "halaman"; tombol nonaktif di ujung.
+// Jeda antar kartu pada putaran otomatis, dan lamanya putaran ditahan setelah
+// pengunjung menyentuh/memakai tombol sendiri.
+const AUTO_MS = 7000;
+const RESUME_DELAY_MS = 10000;
+
+// Slider biaya pihak ketiga (scroll-snap): 1 kartu di ponsel, 2 di tablet,
+// 3 di desktop. Berputar sendiri satu kartu tiap 7 detik dan kembali ke awal
+// setelah kartu terakhir. Putaran berhenti saat kursor di atasnya, saat
+// disentuh, saat fokus keyboard, saat di luar layar, dan jika pengunjung
+// memilih "kurangi gerakan".
 function CostSlider({ items }) {
   const trackRef = useRef(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [pos, setPos] = useState({ active: 0, pages: items.length });
+  const pausedRef = useRef(false);
+  const resumeAtRef = useRef(0);
+  const inViewRef = useRef(true);
 
-  const updateEdge = useCallback(() => {
+  // Ukuran satu langkah (lebar kartu + jarak), jumlah kartu yang terlihat,
+  // jumlah "halaman" (posisi berhenti), dan halaman aktif.
+  const measure = useCallback(() => {
     const el = trackRef.current;
-    if (!el) return;
-    setEdge({
-      start: el.scrollLeft <= 4,
-      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    const first = el?.firstElementChild;
+    if (!first) return null;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = first.offsetWidth + gap;
+    const perView = Math.max(1, Math.round((el.clientWidth + gap) / step));
+    const pages = Math.max(1, items.length - perView + 1);
+    const active = Math.min(pages - 1, Math.max(0, Math.round(el.scrollLeft / step)));
+    return { el, step, pages, active };
+  }, [items.length]);
+
+  const sync = useCallback(() => {
+    const m = measure();
+    if (!m) return;
+    setPos((prev) => (prev.active === m.active && prev.pages === m.pages ? prev : { active: m.active, pages: m.pages }));
+  }, [measure]);
+
+  useEffect(() => {
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, [sync]);
+
+  const goTo = useCallback(
+    (index) => {
+      const m = measure();
+      if (m) m.el.scrollTo({ left: index * m.step, behavior: "smooth" });
+    },
+    [measure]
+  );
+
+  // Maju/mundur satu kartu; melewati ujung = lompat ke ujung seberang.
+  const move = useCallback(
+    (direction) => {
+      const m = measure();
+      if (m) goTo((m.active + direction + m.pages) % m.pages);
+    },
+    [measure, goTo]
+  );
+
+  // Hanya berputar selagi slider terlihat di layar.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      inViewRef.current = entry.isIntersecting;
     });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    updateEdge();
-    window.addEventListener("resize", updateEdge);
-    return () => window.removeEventListener("resize", updateEdge);
-  }, [updateEdge]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = setInterval(() => {
+      if (pausedRef.current || document.hidden || !inViewRef.current) return;
+      if (Date.now() < resumeAtRef.current) return;
+      move(1);
+    }, AUTO_MS);
+    return () => clearInterval(timer);
+  }, [move]);
 
-  const slide = (direction) => {
-    const el = trackRef.current;
-    el?.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: "smooth" });
+  const pause = () => (pausedRef.current = true);
+  const resume = (delay = 0) => {
+    pausedRef.current = false;
+    resumeAtRef.current = Date.now() + delay;
   };
 
   return (
-    <div>
-      <div className="d-flex justify-content-between align-items-center mb-2">
+    <div
+      className="cost-carousel"
+      onMouseEnter={pause}
+      onMouseLeave={() => resume()}
+      onTouchStart={pause}
+      onTouchEnd={() => resume(RESUME_DELAY_MS)}
+      onTouchCancel={() => resume(RESUME_DELAY_MS)}
+      onFocus={(e) => e.target.matches(":focus-visible") && pause()}
+      onBlur={() => resume()}
+    >
+      <div className="d-flex justify-content-between align-items-center gap-3 mb-3">
         <small className="text-body">
           <i className="bi bi-arrow-left-right me-1"></i>
-          Geser untuk melihat {items.length} layanan
+          {items.length} layanan pendukung
         </small>
         <div className="d-flex gap-2">
           <button
             type="button"
             className="btn btn-outline-secondary btn-sm rounded-circle cost-slider-btn"
             aria-label="Layanan sebelumnya"
-            disabled={edge.start}
-            onClick={() => slide(-1)}
+            onClick={() => { resume(RESUME_DELAY_MS); move(-1); }}
           >
             <i className="bi bi-chevron-left"></i>
           </button>
@@ -211,8 +280,7 @@ function CostSlider({ items }) {
             type="button"
             className="btn btn-outline-secondary btn-sm rounded-circle cost-slider-btn"
             aria-label="Layanan berikutnya"
-            disabled={edge.end}
-            onClick={() => slide(1)}
+            onClick={() => { resume(RESUME_DELAY_MS); move(1); }}
           >
             <i className="bi bi-chevron-right"></i>
           </button>
@@ -221,7 +289,7 @@ function CostSlider({ items }) {
       <div
         className="cost-slider"
         ref={trackRef}
-        onScroll={updateEdge}
+        onScroll={sync}
         role="region"
         aria-label="Daftar biaya layanan pihak ketiga"
         tabIndex={0}
@@ -256,6 +324,21 @@ function CostSlider({ items }) {
           </div>
         ))}
       </div>
+      <div className="cost-dots" role="group" aria-label="Pilih posisi slider">
+        {Array.from({ length: pos.pages }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`cost-dot${i === pos.active ? " is-active" : ""}`}
+            aria-label={`Ke layanan ${i + 1}`}
+            aria-current={i === pos.active}
+            onClick={() => {
+              resume(RESUME_DELAY_MS);
+              goTo(i);
+            }}
+          ></button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -273,8 +356,8 @@ function Pricelist() {
     <div className="pricelist">
       <section className="py-5 reveal" ref={heroRef}>
         <div className="container text-center">
-          <span className="badge rounded-pill bg-body border text-body px-4 py-2 fs-6 text-uppercase">
-            <i className="bi bi-window-fullscreen icon-gradient fs-4 align-middle me-2"></i>
+          <span className="badge text-wrap rounded-pill bg-body border text-body px-3 px-sm-4 py-2 fs-6 text-uppercase">
+            <i className="bi bi-window-fullscreen icon-gradient fs-5 align-middle me-1 me-sm-2"></i>
             {PRICELIST_HERO.eyebrow}
           </span>
           <div className="row justify-content-center">
@@ -285,8 +368,8 @@ function Pricelist() {
           </div>
           <div className="d-flex flex-wrap justify-content-center gap-2">
             {PRICELIST_HERO.highlights.map((h) => (
-              <span key={h.text} className="badge rounded-pill bg-body border text-body fw-semibold px-4 py-2 fs-6">
-                <i className={`bi ${h.icon} icon-gradient fs-4 align-middle me-2`}></i>
+              <span key={h.text} className="badge text-wrap rounded-pill bg-body border text-body fw-semibold px-3 px-sm-4 py-2 fs-6">
+                <i className={`bi ${h.icon} icon-gradient fs-5 align-middle me-1 me-sm-2`}></i>
                 {h.text}
               </span>
             ))}
@@ -311,8 +394,8 @@ function Pricelist() {
       <section className="py-5 reveal" id="biaya-pihak-ketiga" ref={thirdPartyRef}>
         <div className="container">
           <div className="text-center mb-3">
-            <span className="badge rounded-pill bg-body border text-body px-4 py-2 fs-6 fw-semibold">
-              <i className="bi bi-exclamation-circle icon-gradient fs-5 align-middle me-2"></i>
+            <span className="badge d-inline-flex align-items-center rounded-pill bg-body border text-body px-3 px-sm-4 py-2 fs-6 fw-semibold">
+              <i className="bi bi-exclamation-circle icon-gradient fs-5 align-middle me-1 me-sm-2"></i>
               {THIRD_PARTY.eyebrow}
             </span>
           </div>
@@ -323,7 +406,7 @@ function Pricelist() {
               <div className="col-md-6 col-lg-5" key={box.label}>
                 <div className={`card h-100 rounded-4${index === 0 ? " border-2 shadow-sm" : ""}`}>
                   <div className="card-body p-4">
-                    <span className="badge rounded-pill bg-body border text-body fw-semibold mb-3">{box.label}</span>
+                    <span className="badge text-wrap rounded-pill bg-body border text-body fw-semibold mb-3">{box.label}</span>
                     <p className="fs-3 fw-bold lh-sm mb-1">{box.price}</p>
                     <p className="text-body small mb-3">{box.text}</p>
                     <ul className="list-unstyled border-top pt-3 mb-0">

@@ -13,6 +13,10 @@ import TechText from "../TechText/TechText.jsx";
 // pengguna, bukan cuma kedip sekilas.
 const DOWNLOAD_FEEDBACK_MS = 900;
 
+// Gaya dasar tombol hero (utility Bootstrap): isi di tengah, teks tidak turun baris.
+const BTN =
+  "d-inline-flex align-items-center justify-content-center gap-2 px-3 px-sm-4 py-2 rounded-3 fw-semibold text-nowrap";
+
 // Breakpoint "lg" Bootstrap: di atas ini layout Hero rata kiri, di bawahnya
 // rata tengah (lihat class text-center text-lg-start). Dipakai supaya nama
 // TechText (canvas) mengikuti perataan yang sama.
@@ -113,21 +117,19 @@ function Hero() {
                   </span>
                 </h2>
                 <p className="hero-tagline text-body-secondary mb-4">{profile?.tagline}</p>
-                <div className="hero-actions">
-                  <a href="#projects" className="btn btn-light btn-lg">
+                <div className="hero-actions d-grid d-sm-flex flex-wrap gap-2 gap-sm-3 justify-content-center justify-content-lg-start">
+                  <a href="#projects" className={`btn btn-light ${BTN}`}>
                     <i className="bi bi-kanban"></i>
                     Lihat Proyek
                   </a>
-                  <a href="#contact" className="btn btn-outline-light btn-lg">
+                  <a href="#contact" className={`btn btn-outline-light ${BTN}`}>
                     <i className="bi bi-envelope"></i>
                     Hubungi Saya
                   </a>
                   {profile?.resumeUrl && (
                     <a
                       href={profile.resumeUrl}
-                      className={`btn btn-outline-light btn-lg${
-                        isDownloading ? " disabled" : ""
-                      }`}
+                      className={`btn btn-outline-light ${BTN}${isDownloading ? " disabled" : ""}`}
                       download={`Resume ${profile.name}.pdf`}
                       onClick={handleDownloadResume}
                       aria-disabled={isDownloading}
