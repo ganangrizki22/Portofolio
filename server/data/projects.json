@@ -36,7 +36,7 @@
     "description": "Panel admin untuk website Ovelia Creative: login dengan kata sandi, dashboard ringkasan, kelola banner hero (unggah atau ganti gambar, atur urutan dan kolom, sembunyikan), serta kelola katalog produk dan kategori (galeri sampai 8 foto, penanda unggulan, pagination). Gambar diunggah langsung ke Cloudinary dan otomatis dikecilkan ke WebP, perubahan langsung tampil di website lewat revalidate, dilengkapi lazy-load dengan skeleton dan responsif sampai layar ponsel. Cocok untuk pemilik usaha pre-order yang ingin mengubah isi website sendiri tanpa menyentuh kode.",
     "tags": ["Next.js", "React", "TypeScript", "Bootstrap"],
     "secondtags": ["Neon PostgreSQL", "Cloudinary", "REST API", "Sass", "Vercel"],
-    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-creative-admin",
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/v1797072955/portfolio/thumbnails/ovelia-creative-admin",
     "demoUrl": "",
     "repoUrl": "",
     "snapshots": [
