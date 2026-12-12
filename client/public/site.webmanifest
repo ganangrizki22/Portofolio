@@ -1,0 +1,15 @@
+{
+  "name": "Ganang Rizki Haryadi — Website Developer",
+  "short_name": "Ganang",
+  "description": "Portofolio dan jasa pembuatan website oleh Ganang Rizki Haryadi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -4,13 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicon: diamond biru sederhana, dibuat langsung sebagai SVG data URI
-         supaya tidak perlu file terpisah. -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 96,50 50,96 4,50' fill='%232563eb'/%3E%3C/svg%3E"
-    />
+    <!-- Favicon (file di /public). favicon.ico dipakai browser lama dan
+         sebagai cadangan; PNG untuk browser modern; apple-touch-icon untuk
+         iOS/Safari; manifest untuk Android/Chrome (PWA); browserconfig untuk
+         tile Windows/Edge lama. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="msapplication-TileColor" content="#121212" />
 
     <title>Ganang Rizki Haryadi — Website Developer</title>
     <meta
