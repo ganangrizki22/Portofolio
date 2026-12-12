@@ -118,7 +118,7 @@
     "description": "Platform e-commerce full-stack untuk busana muslim & perlengkapan ibadah: autentikasi akun dengan verifikasi email, wishlist dan keranjang belanja tersimpan per akun, checkout terintegrasi Midtrans (Virtual Account & QRIS), serta ongkos kirim real-time lewat RajaOngkir. Cocok untuk kamu yang ingin memulai bisnis toko online sungguhan dengan pembayaran otomatis dan ongkos kirim real-time.",
     "tags": ["React", "Node.js", "Express", "PostgreSQL"],
     "secondtags": ["Midtrans", "Rajaongkir", "SMTP", "Fonnte"],
-    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-store/thumbnail",
+    "image": "/assets/projects/ovelia-store-thumbnail.webp",
     "demoUrl": "",
     "repoUrl": "",
     "internalUrl": "https://ovelia.my.id"
