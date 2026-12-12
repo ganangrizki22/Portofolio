@@ -21,6 +21,25 @@
     object-position: center 30%;
   }
 
+  // Foto di dalam bingkai logam ReflectiveCard, nama/peran di strip bawah.
+  .about-rc-photo {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--rc-rim), 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .about-rc-caption {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 0.35rem 0.15rem;
+    line-height: 1.25;
+
+    strong { font-size: 0.95rem; font-weight: 600; }
+    span { font-size: 0.78rem; color: var(--rc-muted); }
+  }
+
   .education-logo {
     width: 3rem;
     height: 3rem;

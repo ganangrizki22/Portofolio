@@ -5,6 +5,36 @@ import FlipCard from "../FlipCard/FlipCard.jsx";
 import useAutoFlip from "../../hooks/useAutoFlip.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 import LazyImage from "../LazyImage/LazyImage.jsx";
+import useSiteTheme from "../../hooks/useSiteTheme.js";
+import ReflectiveCard from "../ReflectiveCard/ReflectiveCard.jsx";
+
+// Satu sisi kartu foto: bingkai logam yang memantulkan cahaya (ReflectiveCard)
+// berisi foto + nama/peran. Tilt & cahaya diurus ReflectiveCard, flip diurus FlipCard.
+function PhotoFace({ src, alt, name, role }) {
+  const theme = useSiteTheme(); // logam gelap/terang mengikuti tema situs
+  return (
+    <ReflectiveCard
+      theme={theme}
+      width="100%"
+      height="100%"
+      radius={20}
+      intro={false}
+      tiltStrength={9}
+      shine={1.1}
+      glare={0.6}
+      bevel={4}
+      style={{ "--rc-pad": "10px" }}
+    >
+      <div className="about-rc-photo">
+        <LazyImage src={src} alt={alt} className="about-flip-img" draggable={false} />
+      </div>
+      <div className="about-rc-caption">
+        <strong>{name}</strong>
+        <span>{role}</span>
+      </div>
+    </ReflectiveCard>
+  );
+}
 
 function About() {
   const { data: profile, loading, error } = useFetch(getProfile, []);
@@ -45,29 +75,22 @@ function About() {
                 <FlipCard
                   flipped={flipped}
                   onFlipChange={setFlipped}
-                  front={
-                    <LazyImage
-                      src={profile.aboutPhoto}
-                      alt={profile.name}
-                      className="about-flip-img"
-                      draggable={false}
-                    />
-                  }
+                  front={<PhotoFace src={profile.aboutPhoto} alt={profile.name} name={profile.name} role={profile.title || profile.role} />}
                   back={
-                    <LazyImage
+                    <PhotoFace
                       src={profile.aboutPhotoBack || profile.aboutPhoto}
                       alt={`${profile.name} (foto kedua)`}
-                      className="about-flip-img"
-                      draggable={false}
+                      name={profile.name}
+                      role={profile.title || profile.role}
                     />
                   }
                   axis="y"
                   width={300}
                   height={381}
                   radius={20}
-                  tiltMax={10}
-                  glareOpacity={0.2}
-                  background="#18181b"
+                  tilt={false}
+                  glare={false}
+                  background="transparent"
                   ariaLabel="Balik kartu foto"
                 />
                 </div>
