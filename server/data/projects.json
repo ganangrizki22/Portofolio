@@ -31,9 +31,49 @@
     "company": "Indonetwork.co.id"
   },
   {
+    "id": 12,
+    "title": "Ovelia Creative Admin — Panel Pengelola Banner & Katalog",
+    "description": "Panel admin untuk website Ovelia Creative: login dengan kata sandi, dashboard ringkasan, kelola banner hero (unggah atau ganti gambar, atur urutan dan kolom, sembunyikan), serta kelola katalog produk dan kategori (galeri sampai 8 foto, penanda unggulan, pagination). Gambar diunggah langsung ke Cloudinary dan otomatis dikecilkan ke WebP, perubahan langsung tampil di website lewat revalidate, dilengkapi lazy-load dengan skeleton dan responsif sampai layar ponsel. Cocok untuk pemilik usaha pre-order yang ingin mengubah isi website sendiri tanpa menyentuh kode.",
+    "tags": ["Next.js", "React", "TypeScript", "Bootstrap"],
+    "secondtags": ["Neon PostgreSQL", "Cloudinary", "REST API", "Sass", "Vercel"],
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-creative-admin",
+    "demoUrl": "",
+    "repoUrl": "",
+    "snapshots": [
+      { "id": "portfolio/ovelia-creative-admin/login-desktop", "device": "desktop", "caption": "Halaman masuk panel admin", "v": 1797072530 },
+      { "id": "portfolio/ovelia-creative-admin/dashboard-desktop", "device": "desktop", "caption": "Dashboard: ringkasan banner dan produk beserta pratinjau banner beranda", "v": 1797072532 },
+      { "id": "portfolio/ovelia-creative-admin/banner-desktop", "device": "desktop", "caption": "Kelola banner hero: dua kolom, urutan, tampil/sembunyikan", "v": 1797072535 },
+      { "id": "portfolio/ovelia-creative-admin/katalog-desktop", "device": "desktop", "caption": "Daftar produk katalog dengan filter kategori dan pagination", "v": 1797072536 },
+      { "id": "portfolio/ovelia-creative-admin/ubah-produk-desktop", "device": "desktop", "caption": "Ubah produk: galeri hingga 8 foto, kategori, harga, dan status", "v": 1797072538 },
+      { "id": "portfolio/ovelia-creative-admin/kategori-desktop", "device": "desktop", "caption": "Kelola kategori: tambah, ganti nama, atur urutan, hapus", "v": 1797072539 },
+      { "id": "portfolio/ovelia-creative-admin/ubah-banner-desktop", "device": "desktop", "caption": "Ubah banner: ganti gambar, judul, dan kolom tampil", "v": 1797072540 },
+      { "id": "portfolio/ovelia-creative-admin/login-tablet", "device": "tablet", "caption": "Halaman masuk di tablet", "v": 1797072541 },
+      { "id": "portfolio/ovelia-creative-admin/dashboard-tablet", "device": "tablet", "caption": "Dashboard di tablet", "v": 1797072542 },
+      { "id": "portfolio/ovelia-creative-admin/banner-tablet", "device": "tablet", "caption": "Kelola banner di tablet", "v": 1797072543 },
+      { "id": "portfolio/ovelia-creative-admin/katalog-tablet", "device": "tablet", "caption": "Katalog produk di tablet", "v": 1797072545 },
+      { "id": "portfolio/ovelia-creative-admin/login-mobile", "device": "mobile", "caption": "Halaman masuk di ponsel", "v": 1797072546 },
+      { "id": "portfolio/ovelia-creative-admin/menu-mobile", "device": "mobile", "caption": "Menu navigasi geser di ponsel", "v": 1797072546 },
+      { "id": "portfolio/ovelia-creative-admin/dashboard-mobile", "device": "mobile", "caption": "Dashboard di ponsel", "v": 1797072547 },
+      { "id": "portfolio/ovelia-creative-admin/banner-mobile", "device": "mobile", "caption": "Kelola banner di ponsel", "v": 1797072548 },
+      { "id": "portfolio/ovelia-creative-admin/katalog-mobile", "device": "mobile", "caption": "Katalog produk di ponsel", "v": 1797072549 },
+      { "id": "portfolio/ovelia-creative-admin/ubah-produk-mobile", "device": "mobile", "caption": "Formulir ubah produk di ponsel", "v": 1797072551 }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Ovelia Creative — Website Merchandise & Digital Printing Pre-Order",
+    "description": "Website katalog merchandise dan digital printing dengan sistem pre-order lewat WhatsApp: hero dua panel dengan efek flip, katalog dengan pencarian, filter kategori berbentuk dropdown, dan pagination, modal rincian produk dengan galeri foto, halaman Cara Pre-Order dan FAQ, serta lazy-load gambar dengan skeleton dan transisi halaman yang halus. Banner dan katalog dikelola dari panel admin terpisah. Cocok untuk kamu yang ingin memulai bisnis website atau digital dengan sistem pre-order (merchandise, printing, kerajinan, makanan pesanan, dan sejenisnya): tanpa payment gateway dan ongkir yang rumit, pesanan cukup diselesaikan lewat chat WhatsApp.",
+    "tags": ["Next.js", "React", "TypeScript", "Bootstrap"],
+    "secondtags": ["Sass", "Cloudinary", "REST API", "Vercel"],
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-creative",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": "https://ovelia-creative.vercel.app"
+  },
+  {
     "id": 10,
     "title": "Ovelia Lounge Kasir/Admin",
-    "description": "Dasbor kasir untuk Ovelia Lounge: login dengan kata sandi, pesanan hari ini muncul otomatis dengan bunyi notifikasi saat pesanan baru dibayar, lalu diproses lewat alur Baru, Diproses, Siap diantar, dan Selesai. Dilengkapi ringkasan pendapatan, penanda \"N pesanan baru masuk\", reset harian pukul 00:00 (data tetap tersimpan), tema terang/gelap, dan responsif sampai layar ponsel.",
+    "description": "Dasbor kasir untuk Ovelia Lounge: login dengan kata sandi, pesanan hari ini muncul otomatis dengan bunyi notifikasi saat pesanan baru dibayar, lalu diproses lewat alur Baru, Diproses, Siap diantar, dan Selesai. Dilengkapi ringkasan pendapatan, penanda \"N pesanan baru masuk\", reset harian pukul 00:00 (data tetap tersimpan), tema terang/gelap, dan responsif sampai layar ponsel. Cocok untuk kafe, restoran, atau kedai yang ingin kasirnya menerima dan memproses pesanan dari meja secara langsung tanpa kertas.",
     "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
     "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Web Audio", "Vercel"],
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-lounge-admin",
@@ -53,7 +93,7 @@
   {
     "id": 9,
     "title": "Ovelia Lounge — Sistem Order F&B",
-    "description": "Sistem pemesanan makanan dan minuman lewat QR meja: pelanggan scan barcode, memesan tanpa akun, lalu membayar dengan QRIS atau Virtual Account (Midtrans) dan mengikuti status pesanan sampai diantar. Dilengkapi dasbor kasir dengan bunyi notifikasi pesanan masuk, alur Baru sampai Selesai, dan tema terang/gelap.",
+    "description": "Sistem pemesanan makanan dan minuman lewat QR meja: pelanggan scan barcode, memesan tanpa akun, lalu membayar dengan QRIS atau Virtual Account (Midtrans) dan mengikuti status pesanan sampai diantar. Dilengkapi dasbor kasir dengan bunyi notifikasi pesanan masuk, alur Baru sampai Selesai, dan tema terang/gelap. Cocok untuk kafe, restoran, dan food court yang ingin pelanggannya memesan dan membayar sendiri lewat QR meja, tanpa aplikasi atau akun.",
     "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
     "secondtags": ["Next.js", "Neon PostgreSQL", "REST API", "Midtrans", "Cloudinary", "jsPDF", "Vercel"],
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-lounge",
@@ -64,7 +104,7 @@
   {
     "id": 7,
     "title": "Ovelia Toys — Company Profile Mainan Rakit",
-    "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel.",
+    "description": "Website company profile untuk brand mainan rakit: katalog 25 produk dengan filter kategori, pencarian, dan pagination, kartu dengan efek zoom saat disorot, modal rincian produk, serta formulir kontak yang tersimpan ke database. Tampilannya responsif sampai layar ponsel. Cocok untuk brand atau UMKM yang ingin mulai hadir secara online lewat company profile dan katalog produk, tanpa fitur toko online yang rumit.",
     "tags": ["React", "TypeScript", "Vite", "Next.js"],
     "secondtags": ["Neon PostgreSQL", "REST API", "Vercel"],
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-toys",
@@ -75,7 +115,7 @@
   {
     "id": 6,
     "title": "Ovelia Store — Busana Muslim",
-    "description": "Platform e-commerce full-stack untuk busana muslim & perlengkapan ibadah: autentikasi akun dengan verifikasi email, wishlist dan keranjang belanja tersimpan per akun, checkout terintegrasi Midtrans (Virtual Account & QRIS), serta ongkos kirim real-time lewat RajaOngkir.",
+    "description": "Platform e-commerce full-stack untuk busana muslim & perlengkapan ibadah: autentikasi akun dengan verifikasi email, wishlist dan keranjang belanja tersimpan per akun, checkout terintegrasi Midtrans (Virtual Account & QRIS), serta ongkos kirim real-time lewat RajaOngkir. Cocok untuk kamu yang ingin memulai bisnis toko online sungguhan dengan pembayaran otomatis dan ongkos kirim real-time.",
     "tags": ["React", "Node.js", "Express", "PostgreSQL"],
     "secondtags": ["Midtrans", "Rajaongkir", "SMTP", "Fonnte"],
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-store",
@@ -86,7 +126,7 @@
   {
     "id": 8,
     "title": "Ovelia Admin — Dashboard Pengelola Toko Online",
-    "description": "Dashboard admin untuk toko online Ovelia: kelola produk (tambah, edit, hapus, sortir, filter kategori, dan unggah gambar ke Cloudinary), proses pesanan sampai resi pengiriman, serta notifikasi pesanan real-time lewat Web Push. Sidebar bisa diciutkan, mendukung tema gelap dan terang, dan responsif sampai layar ponsel.",
+    "description": "Dashboard admin untuk toko online Ovelia: kelola produk (tambah, edit, hapus, sortir, filter kategori, dan unggah gambar ke Cloudinary), proses pesanan sampai resi pengiriman, serta notifikasi pesanan real-time lewat Web Push. Sidebar bisa diciutkan, mendukung tema gelap dan terang, dan responsif sampai layar ponsel. Cocok untuk pemilik toko online yang butuh dasbor sendiri untuk mengelola produk dan pesanan sampai resi pengiriman.",
     "tags": ["React", "Vite", "SCSS", "Bootstrap"],
     "secondtags": ["Node.js", "Express", "PostgreSQL", "Cloudinary", "Web Push", "Vercel"],
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/thumbnails/ovelia-admin",
