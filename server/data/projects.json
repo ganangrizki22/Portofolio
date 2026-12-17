@@ -31,6 +31,17 @@
     "company": "Indonetwork.co.id"
   },
   {
+    "id": 13,
+    "title": "Ovelia Invitations — Undangan Digital Pernikahan & Khitanan",
+    "description": "Layanan undangan digital untuk pernikahan dan khitanan, dengan landing page sebagai brosur bagi calon pelanggan. Pilihan tema siap pakai (Biru Lembut, Lilac Amplop, Tirai Marun, Hijau Masjid, Tasyakuran, dan Mauve Lentera), masing-masing dengan animasi pembuka khas seperti amplop yang terbuka atau tirai manik yang tersingkap, hitung mundur acara, galeri foto dengan zoom cubit, peta lokasi, amplop digital, musik latar, serta halaman Bismillah dan aksen islami untuk khitanan. Link undangan dipersonalisasi dengan nama tamu lewat ?to=Nama Tamu, lengkap dengan daftar tamu yang bisa diunggah untuk membuat link massal. Dimuat cepat dengan lazy-load dan responsif sampai layar ponsel. Cocok untuk kamu yang ingin undangan elegan yang cukup dibagikan lewat satu link tanpa aplikasi.",
+    "tags": ["React", "TypeScript", "Vite", "Bootstrap"],
+    "secondtags": ["Express", "Neon PostgreSQL", "Cloudinary", "Sass", "Vercel"],
+    "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-invitations/thumbnail",
+    "demoUrl": "",
+    "repoUrl": "",
+    "internalUrl": "https://ovelia-invitations.vercel.app"
+  },
+  {
     "id": 12,
     "title": "Ovelia Creative Admin — Panel Pengelola Banner & Katalog",
     "description": "Panel admin untuk website Ovelia Creative: login dengan kata sandi, dashboard ringkasan, kelola banner hero (unggah atau ganti gambar, atur urutan dan kolom, sembunyikan), serta kelola katalog produk dan kategori (galeri sampai 8 foto, penanda unggulan, pagination). Gambar diunggah langsung ke Cloudinary dan otomatis dikecilkan ke WebP, perubahan langsung tampil di website lewat revalidate, dilengkapi lazy-load dengan skeleton dan responsif sampai layar ponsel. Cocok untuk pemilik usaha pre-order yang ingin mengubah isi website sendiri tanpa menyentuh kode.",
