@@ -1,4 +1,5 @@
 import useFetch from "../../hooks/useFetch.js";
+import { initialExperience, initialProjects, initialSkills } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getExperience, getProjects, getSkills } from "../../services/api.js";
 
@@ -28,9 +29,9 @@ function yearsSince(periodText) {
 }
 
 function Highlights() {
-  const { data: experience } = useFetch(getExperience, []);
-  const { data: projects } = useFetch(getProjects, []);
-  const { data: skills } = useFetch(getSkills, []);
+  const { data: experience } = useFetch(getExperience, [], initialExperience);
+  const { data: projects } = useFetch(getProjects, [], initialProjects);
+  const { data: skills } = useFetch(getSkills, [], initialSkills);
   const revealRef = useReveal();
 
   const years = yearsSince(experience?.[0]?.period);

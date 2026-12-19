@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import useFetch from "../../hooks/useFetch.js";
 import useReveal from "../../hooks/useReveal.js";
-import { getProjects } from "../../services/api.js";
 import ScrollStack, { ScrollStackItem } from "../ScrollStack/ScrollStack.jsx";
 import BorderGlow from "../BorderGlow/BorderGlow.jsx";
 import useSiteTheme from "../../hooks/useSiteTheme.js";
-import Skeleton from "../Skeleton/Skeleton.jsx";
 import LazyImage from "../LazyImage/LazyImage.jsx";
 import SnapshotModal from "../SnapshotModal/SnapshotModal.jsx";
 
@@ -191,47 +188,38 @@ function useIsWide() {
   return isWide;
 }
 
-function Projects() {
-  const { data: projects, loading, error } = useFetch(getProjects, []);
+// Satu section proyek (tumpukan kartu). Data dan judulnya dikirim dari halaman
+// /proyek, yang memisahkan proyek perusahaan dan proyek demo.
+function Projects({ id, title, hint, projects }) {
   const revealRef = useReveal();
   const isWide = useIsWide();
 
+  if (!projects?.length) return null;
+
   return (
     <section
-      id="projects"
+      id={id}
       className="section projects-section reveal"
       ref={revealRef}
     >
       <div className="container">
-        <h2 className="section-title mb-2">Proyek</h2>
-        <p className="projects-hint mb-4">
-          Beberapa proyek yang pernah saya kerjakan.
-        </p>
+        <h2 className="section-title mb-2">{title}</h2>
+        <p className="projects-hint mb-4">{hint}</p>
 
-        {loading && (
-          <div aria-busy="true" aria-label="Memuat data proyek">
-            <Skeleton className="skeleton-card" />
-            <Skeleton className="skeleton-card" />
-          </div>
-        )}
-        {error && <p className="text-danger">Gagal memuat data proyek.</p>}
-
-        {projects?.length > 0 && (
-          <ScrollStack
-            className="projects-stack"
-            useWindowScroll
-            smoothScroll={false}
-            itemScale={0.04}
-            baseScale={0.88}
-            dimAmount={0.22}
-            holdDistance={80}
-            {...stackSettings[isWide ? "wide" : "narrow"]}
-          >
-            {projects.map((project, index) => (
-              <ProjectPanel project={project} index={index} key={project.id} />
-            ))}
-          </ScrollStack>
-        )}
+        <ScrollStack
+          className="projects-stack"
+          useWindowScroll
+          smoothScroll={false}
+          itemScale={0.04}
+          baseScale={0.88}
+          dimAmount={0.22}
+          holdDistance={80}
+          {...stackSettings[isWide ? "wide" : "narrow"]}
+        >
+          {projects.map((project, index) => (
+            <ProjectPanel project={project} index={index} key={project.id} />
+          ))}
+        </ScrollStack>
       </div>
     </section>
   );

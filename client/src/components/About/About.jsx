@@ -1,4 +1,5 @@
 import useFetch from "../../hooks/useFetch.js";
+import { initialProfile } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile } from "../../services/api.js";
 import FlipCard from "../FlipCard/FlipCard.jsx";
@@ -37,7 +38,7 @@ function PhotoFace({ src, alt, name, role }) {
 }
 
 function About() {
-  const { data: profile, loading, error } = useFetch(getProfile, []);
+  const { data: profile, loading, error } = useFetch(getProfile, [], initialProfile);
   const revealRef = useReveal();
   const { flipped, setFlipped, pauseProps } = useAutoFlip(2000);
 

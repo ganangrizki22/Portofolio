@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import useFetch from "../../hooks/useFetch.js";
+import { initialProfile } from "../../data/initial.js";
 import { getProfile } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 import LazyImage from "../LazyImage/LazyImage.jsx";
@@ -38,7 +40,7 @@ function useIsDesktop() {
 }
 
 function Hero() {
-  const { data: profile, loading } = useFetch(getProfile, []);
+  const { data: profile, loading } = useFetch(getProfile, [], initialProfile);
   const isDesktop = useIsDesktop();
   const [isDownloading, setIsDownloading] = useState(false);
   const [toast, setToast] = useState({ show: false, tone: "success", message: "" });
@@ -118,10 +120,10 @@ function Hero() {
                 </h2>
                 <p className="hero-tagline text-body-secondary mb-4">{profile?.tagline}</p>
                 <div className="hero-actions d-grid d-sm-flex flex-wrap gap-2 gap-sm-3 justify-content-center justify-content-lg-start">
-                  <a href="#projects" className={`btn btn-light ${BTN}`}>
+                  <Link to="/proyek" className={`btn btn-light ${BTN}`}>
                     <i className="bi bi-kanban"></i>
-                    Lihat Proyek
-                  </a>
+                    Proyek & Demo
+                  </Link>
                   <a href="#contact" className={`btn btn-outline-light ${BTN}`}>
                     <i className="bi bi-envelope"></i>
                     Hubungi Saya

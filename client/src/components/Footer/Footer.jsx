@@ -1,8 +1,9 @@
 import useFetch from "../../hooks/useFetch.js";
+import { initialProfile } from "../../data/initial.js";
 import { getProfile } from "../../services/api.js";
 
 function Footer() {
-  const { data: profile } = useFetch(getProfile, []);
+  const { data: profile } = useFetch(getProfile, [], initialProfile);
   const year = new Date().getFullYear();
 
   return (

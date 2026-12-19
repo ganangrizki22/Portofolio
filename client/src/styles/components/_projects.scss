@@ -563,3 +563,29 @@
     transition: none;
   }
 }
+
+// Halaman /proyek: ruang untuk navbar melayang di atas section pertama.
+.projects-page {
+  padding-top: 5rem;
+}
+
+// Transisi antarhalaman: konten baru masuk dengan fade + geser naik.
+// fill-mode "backwards" (bukan "both") supaya tidak ada transform tersisa
+// setelah selesai -- transform di <main> akan merusak position: sticky
+// milik ScrollStack.
+.page-transition {
+  animation: page-enter 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}

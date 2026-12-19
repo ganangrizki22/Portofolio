@@ -1,4 +1,5 @@
 import useFetch from "../../hooks/useFetch.js";
+import { initialTestimonials } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getTestimonials } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
@@ -52,7 +53,7 @@ function TestimonialCard({ testimonial, index }) {
 }
 
 function Testimonials() {
-  const { data: testimonials, loading, error } = useFetch(getTestimonials, []);
+  const { data: testimonials, loading, error } = useFetch(getTestimonials, [], initialTestimonials);
   const revealRef = useReveal();
 
   return (

@@ -1,11 +1,12 @@
 import useFetch from "../../hooks/useFetch.js";
+import { initialExperience } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getExperience } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
 import LazyImage from "../LazyImage/LazyImage.jsx";
 
 function Experience() {
-  const { data: experience, loading, error } = useFetch(getExperience, []);
+  const { data: experience, loading, error } = useFetch(getExperience, [], initialExperience);
   const revealRef = useReveal();
 
   return (

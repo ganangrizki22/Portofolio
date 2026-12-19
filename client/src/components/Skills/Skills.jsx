@@ -13,6 +13,7 @@ import {
   SiVuedotjs,
 } from "react-icons/si";
 import useFetch from "../../hooks/useFetch.js";
+import { initialSkills } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getSkills } from "../../services/api.js";
 import LogoLoop from "../LogoLoop/LogoLoop.jsx";
@@ -108,7 +109,7 @@ function useLoopSize() {
 }
 
 function Skills() {
-  const { data: skills, loading, error } = useFetch(getSkills, []);
+  const { data: skills, loading, error } = useFetch(getSkills, [], initialSkills);
   const revealRef = useReveal();
   const size = useLoopSize();
 

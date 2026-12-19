@@ -1,12 +1,14 @@
 import { Link, NavLink } from "react-router-dom";
 import useFetch from "../../hooks/useFetch.js";
+import { initialProfile } from "../../data/initial.js";
 import { getProfile } from "../../services/api.js";
 import { waLink } from "../../data/contact.js";
 import LazyImage from "../LazyImage/LazyImage.jsx";
 
-// Dua halaman: portofolio dan jasa pembuatan website (pricelist).
+// Tiga halaman: portofolio, proyek, dan jasa pembuatan website (pricelist).
 const navLinks = [
   { to: "/", label: "Portfolio", icon: "bi-kanban-fill", end: true },
+  { to: "/proyek", label: "Proyek & Demo", icon: "bi-folder2-open" },
   { to: "/pricelist", label: "Jasa & Harga", icon: "bi-tags-fill" },
 ];
 
@@ -25,7 +27,7 @@ const linkClass = ({ isActive }) =>
   `position-relative d-flex align-items-center text-decoration-none fw-medium${isActive ? " active" : ""}`;
 
 function Navbar() {
-  const { data: profile, loading } = useFetch(getProfile, []);
+  const { data: profile, loading } = useFetch(getProfile, [], initialProfile);
 
   return (
     <>

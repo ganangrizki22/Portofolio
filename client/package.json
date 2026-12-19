@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync-data": "node -e \"for(const f of ['profile','skills','experience','projects','testimonials'])require('fs').copyFileSync('../server/data/'+f+'.json','src/data/content/'+f+'.json')\""
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.1",

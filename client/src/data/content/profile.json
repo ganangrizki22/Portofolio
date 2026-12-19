@@ -1,0 +1,31 @@
+{
+  "name": "Ganang Rizki Haryadi",
+  "title": "Website Developer",
+  "tagline": "Membangun antarmuka yang rapi dan API yang solid.",
+  "about": "Frontend Developer dengan pengalaman lebih dari 6 tahun merancang dan membangun antarmuka web yang responsif, dengan Vue.js sebagai fondasi utama dalam bekerja. Tidak terbatas pada satu stack, saya juga mampu pada React.js, C#, serta Node.js/Express.js dan Neon PostgreSQL untuk kebutuhan backend. Berpengalaman menangani berbagai jenis website, mulai dari website marketplace, dashboard admin, hingga personal website, dengan perhatian khusus pada kerapian UI, performa, dan kenyamanan pengguna.",
+  "location": "Jakarta Timur, DKI Jakarta",
+  "email": "radenmasganang22@gmail.com",
+  "phone": "0813-1964-9074",
+  "avatar": "/assets/avatar.jpg",
+  "aboutPhoto": "/assets/about-me.webp",
+  "aboutPhotoBack": "/assets/about-me-2.webp",
+  "socials": {
+    "github": "https://github.com/ganangrizki22",
+    "linkedin": "https://www.linkedin.com/in/ganang-rizki-haryadi-37ba40238/",
+    "instagram": "https://instagram.com/delita.hy",
+    "facebook": "https://www.facebook.com/ganangrizki.haryadi/"
+  },
+  "education": [
+    {
+      "school": "Universitas Dirgantara Marsekal Suryadarma",
+      "degree": "Sistem Informasi",
+      "period": "2014 - 2019",
+      "logo": "/assets/unsurya-logo.png"
+    }
+  ],
+  "languages": [
+    { "name": "Bahasa Indonesia", "level": "Fasih" },
+    { "name": "Bahasa Inggris", "level": "Cukup Fasih" }
+  ],
+  "resumeUrl": "/assets/resume.pdf"
+}

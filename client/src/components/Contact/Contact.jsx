@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useFetch from "../../hooks/useFetch.js";
+import { initialProfile } from "../../data/initial.js";
 import useReveal from "../../hooks/useReveal.js";
 import { getProfile, sendContactMessage } from "../../services/api.js";
 import Skeleton from "../Skeleton/Skeleton.jsx";
@@ -20,7 +21,7 @@ function socialIcon(platform) {
 const initialForm = { name: "", email: "", phone: "", message: "" };
 
 function Contact() {
-  const { data: profile, loading: profileLoading } = useFetch(getProfile, []);
+  const { data: profile, loading: profileLoading } = useFetch(getProfile, [], initialProfile);
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ state: "idle", message: "" });
   const revealRef = useReveal();

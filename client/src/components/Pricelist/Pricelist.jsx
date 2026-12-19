@@ -510,7 +510,7 @@ function Pricelist() {
                 <span>Konsultasi via WhatsApp</span>
                 <i className="bi bi-arrow-right cta-btn-arrow"></i>
               </a>
-              <Link className="btn btn-outline-secondary btn-lg rounded-pill" to="/#projects">
+              <Link className="btn btn-outline-secondary btn-lg rounded-pill" to="/proyek">
                 <i className="bi bi-kanban me-2"></i>
                 Lihat hasil kerja saya
               </Link>
