@@ -21,7 +21,7 @@ function App() {
       <Navbar />
       {/* key=pathname: tiap pindah halaman, konten masuk dengan animasi halus */}
       <main key={location.pathname} className="page-transition">
-        <Routes location={location}>
+        <Routes>
           <Route path="/" element={<PortfolioPage />} />
           <Route path="/proyek" element={<ProjectsPage />} />
           <Route path="/pricelist" element={<PricelistPage />} />

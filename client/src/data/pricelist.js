@@ -115,6 +115,43 @@ export const CATEGORIES = [
       },
     ],
   },
+  {
+    key: "invitation",
+    label: "Undangan Digital",
+    cta: "Konsultasi Undangan Digital",
+    icon: "bi-envelope-heart",
+    description:
+      "Undangan pernikahan atau khitanan yang cukup dibagikan lewat satu link, tanpa aplikasi. Harga bisa menyesuaikan kebutuhan dan hasil negosiasi.",
+    plans: [
+      {
+        name: "Undangan Digital Plus",
+        tab: "Template Plus",
+        price: 150000,
+        priceLabel: "mulai dari",
+        features: [
+          "Beberapa tema siap pakai",
+          "Hitung mundur",
+          "Galeri foto",
+          "Link personal untuk kirim undangan",
+          "Domain undangan (atau bisa menggunakan domain Anda sendiri, bisa dibantu instalasi pada domain Anda)",
+        ],
+      },
+      {
+        name: "Undangan Digital Custom",
+        tab: "Desain Custom",
+        price: 400000,
+        priceLabel: "mulai dari",
+        features: [
+          "Desain dirancang khusus sesuai tema pengantin (warna, motif, dan suasana)",
+          "Semua fitur paket Template Plus",
+          "Animasi pembuka disesuaikan dengan konsep Anda",
+          "Revisi desain 2x",
+          "Link undangan gratis; domain sendiri opsional (dibeli atas nama Anda, saya bantu memasangnya)",
+          "Garansi perbaikan bug 14 hari",
+        ],
+      },
+    ],
+  },
 ];
 
 // Biaya pihak ketiga: dibayar klien langsung ke penyedia (bukan ke saya).

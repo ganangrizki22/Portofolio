@@ -52,7 +52,7 @@ function PlanCard({ category }) {
               ))}
             </div>
           )}
-          <small className="text-body fw-semibold">{category.plans.length > 1 ? "harga paket" : "mulai dari"}</small>
+          <small className="text-body fw-semibold">{plan.priceLabel ?? (category.plans.length > 1 ? "harga paket" : "mulai dari")}</small>
           <p className="fs-2 fw-bold mb-1">{formatRupiah(plan.price)}</p>
           <a className="small text-body mb-3 align-self-start" href="#biaya-pihak-ketiga">
             + biaya di luar paket <i className="bi bi-arrow-down-short"></i>
@@ -383,7 +383,7 @@ function Pricelist() {
             title="Pilih jenis website Anda"
             text="Paket dasar untuk tiap jenis website, cocok untuk memulai. Biaya pembuatan dibayar sekali ke saya. Domain dan layanan pendukung dibayar langsung ke penyedianya, rinciannya di bawah. Biaya akhir ditentukan setelah konsultasi sesuai kebutuhan Anda."
           />
-          <div className="row row-cols-1 row-cols-lg-3 g-4">
+          <div className="row row-cols-1 row-cols-lg-2 row-cols-xxl-4 g-4">
             {CATEGORIES.map((category) => (
               <PlanCard key={category.key} category={category} />
             ))}

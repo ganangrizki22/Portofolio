@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-// Pindah halaman = mulai dari atas. Kalau URL punya hash (mis. /#projects),
+// Pindah halaman = mulai dari atas. Kalau URL punya hash (mis. /#contact),
 // scroll ke elemen tujuannya setelah halaman selesai dirender.
 function ScrollManager() {
   const { pathname, hash } = useLocation();
