@@ -24,7 +24,7 @@ function ProjectPanel({ project, index }) {
   const cardBg = CARD_BG[theme][index % 2];
   const hasLinks = project.demoUrl || project.repoUrl;
   // internalUrl bisa berupa halaman di situs sendiri atau link keluar (mis.
-  // https://ovelia.my.id) -- kalau bentuknya URL lengkap, buka di tab baru
+  // https://store.ovelia.my.id) -- kalau bentuknya URL lengkap, buka di tab baru
   // supaya pengunjung tidak "kelempar" keluar dari portofolio tanpa sadar.
   const isExternalInternalUrl = /^https?:\/\//.test(project.internalUrl || "");
 

@@ -39,7 +39,7 @@
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-invitations/thumbnail",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-invitations.vercel.app"
+    "internalUrl": "https://invitations.ovelia.my.id"
   },
   {
     "id": 12,
@@ -79,7 +79,7 @@
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-creative/thumbnail",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-creative.vercel.app"
+    "internalUrl": "https://creative.ovelia.my.id"
   },
   {
     "id": 10,
@@ -110,7 +110,7 @@
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-lounge/thumbnail",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-lounge.vercel.app/meja/1-49575bae52b7"
+    "internalUrl": "https://lounge.ovelia.my.id/meja/1-49575bae52b7"
   },
   {
     "id": 7,
@@ -121,7 +121,7 @@
     "image": "https://res.cloudinary.com/porcbjxm/image/upload/f_auto,q_auto,w_1000/portfolio/ovelia-toys/thumbnail",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia-toys.vercel.app"
+    "internalUrl": "https://toys.ovelia.my.id"
   },
   {
     "id": 6,
@@ -132,7 +132,7 @@
     "image": "/assets/projects/ovelia-store-thumbnail.webp",
     "demoUrl": "",
     "repoUrl": "",
-    "internalUrl": "https://ovelia.my.id"
+    "internalUrl": "https://store.ovelia.my.id"
   },
   {
     "id": 8,
