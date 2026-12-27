@@ -136,8 +136,9 @@ function Skills() {
       <div className="container">
         <h2 className="section-title mb-2">Toolkit Saya</h2>
         <p className="text-body-secondary mb-4">
-          Kumpulan bahasa, framework dan tools yang biasa saya pakai
-          sehari-hari.
+          Vue.js adalah framework utama saya, sedangkan React.js framework
+          kedua yang masih terus saya dalami. Berikut bahasa, framework dan
+          tools yang saya pakai.
         </p>
 
         {loading && (

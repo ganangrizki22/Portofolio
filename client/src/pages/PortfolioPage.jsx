@@ -11,7 +11,7 @@ import usePageTitle from "../hooks/usePageTitle.js";
 function PortfolioPage() {
   usePageTitle(
     "Ganang Rizki Haryadi — Website Developer",
-    "Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif dengan React, Vue.js, dan Node.js.",
+    "Portofolio Ganang Rizki Haryadi, Website Developer berpengalaman membangun website modern dan responsif dengan Vue.js sebagai framework utama, serta React.js dan Node.js.",
     "/",
   );
   return (

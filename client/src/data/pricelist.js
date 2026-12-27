@@ -11,7 +11,7 @@
 export const PRICELIST_HERO = {
   eyebrow: "Jasa Pembuatan Website",
   title: "Website yang rapi, cepat, dan siap tumbuh bersama bisnis Anda",
-  text: "Dari landing page sampai toko online dan dashboard admin. Dikerjakan langsung oleh developer berpengalaman 6+ tahun dengan React, Vue.js, dan Node.js.",
+  text: "Dari landing page sampai toko online dan dashboard admin. Dikerjakan langsung oleh developer berpengalaman 6+ tahun dengan Vue.js, React.js, dan Node.js.",
   highlights: [
     { icon: "bi-award", text: "Pengalaman 6+ tahun" },
     { icon: "bi-phone", text: "Responsif di semua perangkat" },

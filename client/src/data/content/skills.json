@@ -1,11 +1,11 @@
 [
-  { "id": 1, "category": "Frontend", "name": "React.js", "level": 80 },
   {
     "id": 2,
     "category": "Frontend",
     "name": "Vue.js 3 (Composition API)",
     "level": 85
   },
+  { "id": 1, "category": "Frontend", "name": "React.js", "level": 60 },
   { "id": 3, "category": "Frontend", "name": "SCSS / Sass", "level": 75 },
   { "id": 4, "category": "Frontend", "name": "Bootstrap 5", "level": 80 },
   { "id": 5, "category": "Frontend", "name": "JavaScript (ES6+)", "level": 78 },
